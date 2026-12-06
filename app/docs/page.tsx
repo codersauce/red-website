@@ -21,9 +21,10 @@ export const metadata: Metadata = {
 const topics = [
   {
     title: "Editor",
-    description: "Files, editing, search, windows, Markdown, code explore, language tools, and Git.",
+    description: "Files, Vim or Helix editing, search, windows, Markdown, code explore, language tools, and Git.",
     links: [
       ["Navigate and edit", "/docs/editor/navigation"],
+      ["Helix editing", "/docs/editor/helix"],
       ["Search and replace", "/docs/editor/search"],
       ["Buffers and windows", "/docs/editor/windows"],
       ["Read and edit Markdown", "/docs/editor/markdown"],
@@ -35,17 +36,18 @@ const topics = [
   },
   {
     title: "Agent",
-    description: "Codex setup, full Agent work, inline assist, review, and history.",
+    description: "Codex or Claude Code setup, full Agent work, inline assist, review, and history.",
     links: [["Agent and inline assist", "/docs/agent"]],
   },
   {
     title: "Customize",
-    description: "Configuration, keybindings, themes, plugins, and Husk.",
+    description: "Configuration, keybindings, themes, and plugins in Lua, JSON-RPC, or Husk.",
     links: [
       ["Configuration", "/docs/configuration"],
       ["Keybindings", "/docs/keybindings"],
       ["Themes", "/docs/themes"],
       ["Plugins", "/docs/plugins"],
+      ["Lua plugins", "/docs/plugins/lua"],
       ["JSON-RPC plugins", "/docs/plugins/json-rpc"],
       ["Husk", "/docs/husk"],
     ],

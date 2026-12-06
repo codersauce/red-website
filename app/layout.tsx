@@ -16,20 +16,20 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(canonicalOrigin),
     title: "red — the modal editor for the agent era",
-    description: "Vim-style terminal editor with a Codex agent pane, focused inline assistance, language intelligence, Git, and one self-contained Rust binary.",
+    description: "Vim-style terminal editor with an optional Helix mode, a Codex or Claude Code agent pane, focused inline assistance, language intelligence, Git, and one self-contained Rust binary.",
     alternates: { canonical: "/" },
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
     other: { "theme-color": "#fdfcfb" },
     openGraph: {
       title: "red — the modal editor for the agent era",
-      description: "Vim muscle memory. Editor-aware Codex agents. One self-contained Rust binary.",
+      description: "Vim muscle memory. Editor-aware Codex and Claude Code agents. One self-contained Rust binary.",
       type: "website",
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "Red modal editor with editor-aware Codex agent workflows" }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: "Red modal editor with editor-aware agent workflows" }],
     },
     twitter: {
       card: "summary_large_image",
       title: "red — the modal editor for the agent era",
-      description: "Vim muscle memory, an editor-aware Codex agent, and focused inline assistance.",
+      description: "Vim muscle memory, an editor-aware Codex or Claude Code agent, and focused inline assistance.",
       images: [socialImage],
     },
   };
@@ -46,7 +46,7 @@ const structuredData = {
   downloadUrl: "https://github.com/codersauce/red/releases/latest",
   license: "https://github.com/codersauce/red/blob/main/LICENSE",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  description: "Vim-style modal terminal editor with Codex Agent conversations, focused inline assistance, language servers, Git, and Tree-sitter. Built in Rust.",
+  description: "Vim-style modal terminal editor with an optional Helix mode, Codex or Claude Code agent conversations, focused inline assistance, language servers, Git, and Tree-sitter. Built in Rust.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

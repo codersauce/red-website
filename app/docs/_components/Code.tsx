@@ -6,6 +6,7 @@ export type SyntaxLanguage =
   | "husk"
   | "javascript"
   | "json"
+  | "lua"
   | "powershell"
   | "python"
   | "red-command"
@@ -25,6 +26,7 @@ const grammarByLanguage: Record<Exclude<SyntaxLanguage, "text">, string> = {
   husk: "rust",
   javascript: "javascript",
   json: "json",
+  lua: "lua",
   powershell: "powershell",
   python: "python",
   "red-command": "vimscript",
@@ -37,6 +39,7 @@ const languageLabels: Record<SyntaxLanguage, string> = {
   husk: "Husk",
   javascript: "JavaScript",
   json: "JSON",
+  lua: "Lua",
   powershell: "PowerShell",
   python: "Python",
   "red-command": "Red command",

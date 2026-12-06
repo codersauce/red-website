@@ -14,7 +14,7 @@ export const docManifest = [
     "href": "/docs/getting-started/install",
     "section": "Getting started",
     "title": "Install Red",
-    "description": "Install the Red binary for your platform, then check that its bundled runtime is ready."
+    "description": "Install Red with a script, Homebrew, Nix, Scoop, or a Linux package, then check that its bundled runtime is ready."
   },
   {
     "id": "updating",
@@ -57,12 +57,21 @@ export const docManifest = [
     "description": "Move through a project with Red's file tools and use its Vim-style editing model without guessing which commands are available."
   },
   {
+    "id": "helix",
+    "slug": "editor/helix",
+    "href": "/docs/editor/helix",
+    "section": "Editor",
+    "title": "Edit with Helix keys",
+    "description": "Turn on Red's optional Helix editing model: select first, then act, with multiple selections, syntax-tree selection, and the Space menu.",
+    "minVersion": "v0.13.0"
+  },
+  {
     "id": "search",
     "slug": "editor/search",
     "href": "/docs/editor/search",
     "section": "Editor",
     "title": "Search and replace",
-    "description": "Search one buffer, the whole project, or the file tree, and make controlled replacements with Red's regular-expression syntax."
+    "description": "Search one buffer, the whole project, or the file tree, keep your search filters, and make controlled replacements with Red's regular-expression syntax."
   },
   {
     "id": "windows",
@@ -78,7 +87,7 @@ export const docManifest = [
     "href": "/docs/editor/markdown",
     "section": "Editor",
     "title": "Read and edit Markdown",
-    "description": "See tables as grids, links without their URLs, and images in the buffer, while every line stays editable source. Follow links and tick tasks.",
+    "description": "See tables, alerts, diagrams, and images rendered in the buffer, while every line stays editable source. Jump through headings, follow links, and tick tasks.",
     "minVersion": "v0.11.0"
   },
   {
@@ -113,7 +122,7 @@ export const docManifest = [
     "href": "/docs/git",
     "section": "Editor",
     "title": "Work with Git",
-    "description": "Review changes, stage hunks or lines, write commits, and use repository operations without leaving Red."
+    "description": "Review changes, stage hunks or lines, compare revisions side by side, write commits, and use repository operations without leaving Red."
   },
   {
     "id": "agent",
@@ -121,7 +130,7 @@ export const docManifest = [
     "href": "/docs/agent",
     "section": "Agent",
     "title": "Agent and inline assist",
-    "description": "Set up Codex, use the full Agent workspace or a bounded inline request, and know when a change is saved to disk."
+    "description": "Set up Codex or Claude Code, use the full Agent workspace or a bounded inline request, and know when a change is saved to disk."
   },
   {
     "id": "configuration",
@@ -145,7 +154,7 @@ export const docManifest = [
     "href": "/docs/themes",
     "section": "Customize",
     "title": "Choose and edit themes",
-    "description": "Preview bundled themes, keep a selection, or eject a JSON theme into your configuration directory."
+    "description": "Preview bundled themes, follow your terminal between light and dark, or build a theme on top of another one."
   },
   {
     "id": "plugins",
@@ -154,6 +163,15 @@ export const docManifest = [
     "section": "Customize",
     "title": "Manage plugins",
     "description": "Inspect bundled plugins, install external packages, control their lifecycle, and keep native grammar approval explicit."
+  },
+  {
+    "id": "lua-plugins",
+    "slug": "plugins/lua",
+    "href": "/docs/plugins/lua",
+    "section": "Customize",
+    "title": "Write a Lua plugin",
+    "description": "Scaffold a Lua plugin with Red's SDK, look up the API, and test commands in a disposable editor before you install them.",
+    "minVersion": "v0.13.0"
   },
   {
     "id": "json-rpc-plugins",
@@ -170,7 +188,7 @@ export const docManifest = [
     "href": "/docs/husk",
     "section": "Customize",
     "title": "Write a Husk plugin",
-    "description": "Use Red's embedded Husk language to register commands, keep private state, and request editor-owned operations."
+    "description": "Maintain plugins written in Red's embedded Husk language. Husk plugins still run, but new plugins should use Lua."
   },
   {
     "id": "sessions",
@@ -178,7 +196,7 @@ export const docManifest = [
     "href": "/docs/sessions",
     "section": "Sessions",
     "title": "Detach and recover",
-    "description": "Keep a live editor across terminal disconnects on macOS and Linux, or restore an atomic snapshot after the editor stops."
+    "description": "Keep a live editor across terminal disconnects on macOS and Linux, reopen your scratchpads, or restore an atomic snapshot after the editor stops."
   },
   {
     "id": "cli",
@@ -186,7 +204,7 @@ export const docManifest = [
     "href": "/docs/reference/cli",
     "section": "Reference",
     "title": "Command-line reference",
-    "description": "Look up Red's editor, validation, runtime asset, Agent, session, plugin, language, and keyboard commands."
+    "description": "Look up Red's editor, validation, runtime asset, Agent, session, plugin authoring, language, completion, and keyboard commands."
   },
   {
     "id": "vim",
@@ -242,6 +260,7 @@ export const docNavigation = [
     label: "Editor",
     items: [
       { ...docMetadata("navigation"), label: "Navigate and edit" },
+      { ...docMetadata("helix"), label: "Helix editing" },
       { ...docMetadata("search"), label: "Search and replace" },
       { ...docMetadata("windows"), label: "Buffers and windows" },
       { ...docMetadata("markdown"), label: "Read and edit Markdown" },
@@ -264,6 +283,7 @@ export const docNavigation = [
       { ...docMetadata("keybindings"), label: "Keybindings" },
       { ...docMetadata("themes"), label: "Themes" },
       { ...docMetadata("plugins"), label: "Plugins" },
+      { ...docMetadata("lua-plugins"), label: "Lua plugins" },
       { ...docMetadata("json-rpc-plugins"), label: "JSON-RPC plugins" },
       { ...docMetadata("husk"), label: "Husk" },
     ],

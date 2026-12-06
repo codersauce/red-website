@@ -12,6 +12,7 @@
   <url><loc>https://getred.dev/docs/getting-started/agent-docs</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://getred.dev/docs/for-agents</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://getred.dev/docs/editor/navigation</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://getred.dev/docs/editor/helix</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://getred.dev/docs/editor/search</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://getred.dev/docs/editor/windows</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://getred.dev/docs/editor/markdown</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -24,6 +25,7 @@
   <url><loc>https://getred.dev/docs/keybindings</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://getred.dev/docs/themes</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://getred.dev/docs/plugins</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://getred.dev/docs/plugins/lua</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://getred.dev/docs/plugins/json-rpc</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://getred.dev/docs/husk</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://getred.dev/docs/sessions</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>

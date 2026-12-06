@@ -44,7 +44,7 @@ export default function AgentDocs() {
     <section>
       <h2 id="how-the-markdown-stays-current">How the Markdown stays current</h2>
       <p>The exports are generated from these pages every time the site is built, and the build fails if a link, anchor, or code example doesn&apos;t survive the conversion. Each export names its HTML page, the website revision it came from, and the Red release it documents.</p>
-      <p>When your agent configures or extends Red, have it read <Link href="/docs/for-agents">For coding agents</Link>, which is written for agents rather than people.</p>
+      <p>When your agent configures or extends Red, have it read <Link href="/docs/for-agents">For coding agents</Link>, which is written for agents rather than people. To write a plugin for Red v0.13.0 or later, point it at <Link href="/docs/plugins/lua">Write a Lua plugin</Link>, or have it run <code>red plugin skill show author</code> for the guide that matches the installed Red.</p>
     </section>
   </>;
 }

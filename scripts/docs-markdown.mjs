@@ -255,8 +255,8 @@ const discoveryGroups = [
   ["Start here", ["for-agents", "overview"]],
   ["Install and update", ["install", "updating", "first-session"]],
   ["Configure Red and language servers", ["configuration", "languages", "typescript-eslint", "keybindings", "themes"]],
-  ["Develop plugins", ["plugins", "json-rpc-plugins", "husk"]],
-  ["Use editor commands and sessions", ["navigation", "search", "windows", "git", "agent", "sessions", "cli", "vim"]],
+  ["Develop plugins", ["plugins", "lua-plugins", "json-rpc-plugins", "husk"]],
+  ["Use editor commands and sessions", ["navigation", "helix", "search", "windows", "git", "agent", "sessions", "cli", "vim"]],
   ["Diagnose problems", ["troubleshooting"]],
 ];
 

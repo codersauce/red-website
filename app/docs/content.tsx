@@ -23,7 +23,7 @@ export const docPages: DocPageDefinition[] = [
     render: ({ origin }) => <>
       <section>
         <h2 id="choose-an-installation-method">Choose an installation method</h2>
-        <p>The install scripts support Apple Silicon and Intel Macs, x86-64 glibc Linux, and 64-bit x86-64 Windows. Homebrew is also available on macOS and Linux.</p>
+        <p>The install scripts support Apple Silicon and Intel Macs, x86-64 glibc Linux, and 64-bit x86-64 Windows. Homebrew is also available on macOS and Linux. From Red v0.12.0, Nix, Scoop, and DEB and RPM packages are available too; see <a className="text-link" href="#install-with-a-package-manager">Install with a package manager</a>.</p>
         <HighlightedInstallPicker origin={origin} wide />
       </section>
 
@@ -35,14 +35,28 @@ export const docPages: DocPageDefinition[] = [
           <li>On macOS and Linux, the default destination is <code>~/.local/bin/red</code>.</li>
           <li>On Windows, the default destination is <code>%LOCALAPPDATA%\Programs\Red\bin\red.exe</code>. The installer adds that directory to your user PATH.</li>
         </ul>
-        <Callout title="Linux support">The release archive targets x86-64 glibc Linux. Linux ARM64 and musl-based distributions currently require a source build.</Callout>
+        <Callout title="Linux support">The release archive and the DEB and RPM packages target x86-64 glibc Linux. On ARM64 Linux, use the Nix flake. musl-based distributions currently require a source build.</Callout>
+      </section>
+
+      <section>
+        <h2 id="install-with-a-package-manager">Install with a package manager</h2>
+        <p>These packages install the command as <code>red-editor</code>, because other software already uses the name <code>red</code> in those ecosystems. Wherever these guides show <InlineCode language="shell">red</InlineCode>, run <InlineCode language="shell">red-editor</InlineCode> instead. Homebrew and the install scripts still install <code>red</code>.</p>
+        <h3>Nix</h3>
+        <p>Run Red directly from its repository, or add the <code>red-editor</code> command to your profile. The flake supports x86-64 Linux, ARM64 Linux, and Apple Silicon macOS.</p>
+        <CodeBlock language="shell">{`nix run github:codersauce/red\nnix profile add github:codersauce/red`}</CodeBlock>
+        <h3>Scoop</h3>
+        <CodeBlock language="powershell">{`scoop bucket add codersauce https://github.com/codersauce/red\nscoop install codersauce/red-editor`}</CodeBlock>
+        <h3>DEB and RPM</h3>
+        <p>Download the x86-64 package from a <a className="text-link" href="https://github.com/codersauce/red/releases" target="_blank" rel="noreferrer">Red release</a> that includes it, then install the file. Both packages need glibc 2.34 or later.</p>
+        <CodeBlock language="shell">{`# Debian and Ubuntu\nsudo apt install ./red-editor_*_amd64.deb\n# Fedora\nsudo dnf install ./red-editor-*.x86_64.rpm`}</CodeBlock>
+        <p>Upgrade packaged installations with the same package manager. Red&apos;s standalone updater doesn&apos;t replace them.</p>
       </section>
 
       <section>
         <h2 id="check-the-installation">Check the installation</h2>
         <p>Open a new terminal if the <InlineCode language="shell">red</InlineCode> command is not available immediately, then run:</p>
         <CodeBlock language="shell">{`red --version\nred --self-check`}</CodeBlock>
-        <p>The self-check lists the bundled plugins and finishes with <code>red self-check ok</code>. Agent support is optional and has its own setup check.</p>
+        <p>With a Nix, Scoop, DEB, or RPM installation, run the same checks with <InlineCode language="shell">red-editor</InlineCode>. The self-check lists the bundled plugins and finishes with <code>red self-check ok</code>. Agent support is optional and has its own setup check. It needs either Codex or Claude Code; see <Link href="/docs/agent">Agent and inline assist</Link>.</p>
       </section>
 
       <section>
@@ -77,16 +91,18 @@ export const docPages: DocPageDefinition[] = [
         <p>Run <InlineCode language="shell">red --version</InlineCode> and <InlineCode language="shell">red update --check</InlineCode> to verify your installation.</p>
       </section>
       <section>
-        <h2 id="homebrew-and-source-builds">Homebrew and source builds</h2>
+        <h2 id="homebrew-packages-and-source-builds">Homebrew, packages, and source builds</h2>
         <p>For Homebrew, run:</p>
         <CodeBlock language="shell">{`brew update\nbrew upgrade codersauce/tap/red`}</CodeBlock>
-        <p>Source builds use your existing build and install process. The standalone updater refuses to replace executables it doesn't own.</p>
+        <p>For Scoop, run:</p>
+        <CodeBlock language="powershell">scoop update red-editor</CodeBlock>
+        <p>Upgrade Nix, DEB, and RPM installations with the same package manager you installed them with. Source builds use your existing build and install process. The standalone updater refuses to replace executables it doesn't own.</p>
       </section>
       <section>
         <h2 id="choose-when-updates-install">Choose when updates install</h2>
         <Callout title="Available in Red v0.10.0 and later">Red v0.10.0 and later install updates in the background by default. Red v0.9.1 and earlier only notify you.</Callout>
         <p>Red checks for a newer stable release at most once per day. By default it installs that release in the background, with the same verification as <InlineCode language="shell">red update</InlineCode>, and tells you to restart. Sessions that are already running keep their version until you restart them.</p>
-        <p>If another update or a detached session holds the installation, Red tries again at the next day's check. If an automatic installation fails, Red shows a warning, keeps the current version, and tries again the next day. Homebrew and source builds aren't replaced; Red only tells you a release is available.</p>
+        <p>If another update or a detached session holds the installation, Red tries again at the next day's check. If an automatic installation fails, Red shows a warning, keeps the current version, and tries again the next day. Homebrew, package-manager, and source builds aren't replaced; Red only tells you a release is available.</p>
         <p>To choose when updates install, set <code>mode</code> in <code>~/.config/red/config.toml</code> and restart Red. Use <code>"notify"</code> to only announce new releases, or <code>"off"</code> to stop checking:</p>
         <CodeBlock language="toml">{`[updates]\nmode = "notify" # "auto" (default), "notify", or "off"`}</CodeBlock>
         <p><InlineCode language="shell">red update --check</InlineCode>, <InlineCode language="shell">red update</InlineCode>, and <kbd>:update</kbd> remain available in every mode, including <code>mode = "off"</code>.</p>
@@ -131,6 +147,7 @@ export const docPages: DocPageDefinition[] = [
             <tr><td>Command</td><td><kbd>:</kbd></td><td>Named editor commands</td></tr>
           </tbody>
         </table></div>
+        <p>These are Red&apos;s default Vim-style modes. From Red v0.13.0, you can switch document editing to Helix keys instead; see <Link href="/docs/editor/helix">Edit with Helix keys</Link>.</p>
       </section>
 
       <section>
@@ -198,6 +215,51 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="edit-repeated-text-with-multiple-cursors">Edit repeated text with multiple cursors</h2>
         <p>Press <kbd>Ctrl-n</kbd> on a word to select it, then press it again to add the next occurrence. Use <kbd>q</kbd> to skip one match, <kbd>Q</kbd> to remove the active selection, and <kbd>n</kbd> or <kbd>N</kbd> to move through matches. Press <kbd>c</kbd>, type the replacement, and press <kbd>Esc</kbd>; one <kbd>u</kbd> undoes the complete multi-cursor edit.</p>
         <p><kbd>Ctrl-Up</kbd> and <kbd>Ctrl-Down</kbd> add vertical cursors while preserving display columns across tabs and spaces.</p>
+        <p>The keys on this page are Red&apos;s default Vim editing model. To select first and act second with Helix keys, see <Link href="/docs/editor/helix">Edit with Helix keys</Link>.</p>
+      </section>
+    </>,
+  },
+  {
+    ...docMetadata("helix"),
+    render: () => <>
+      <section>
+        <h2 id="turn-on-helix-editing">Turn on Helix editing</h2>
+        <Callout title="Vim stays the default">Every Red build from v0.13.0 includes Helix editing, turned off. Nothing changes unless you opt in.</Callout>
+        <p>Add this to <code>config.toml</code> and restart Red:</p>
+        <CodeBlock language="toml">editing_model = "helix"</CodeBlock>
+        <p>Or try it for one session:</p>
+        <CodeBlock language="shell">red -c editing_model=helix</CodeBlock>
+        <p>The editing model applies to every window and changes only after a restart. Remove the line, or set <InlineCode language="toml">editing_model = &quot;vim&quot;</InlineCode>, to go back.</p>
+      </section>
+
+      <section>
+        <h2 id="what-changes">What changes</h2>
+        <p>Document windows follow Helix 25.07.1: select first, then act. That covers multiple selections, <kbd>m</kbd> matching and text objects, <kbd>g</kbd> goto, syntax-tree selection with <kbd>Alt-o</kbd> and <kbd>Alt-i</kbd>, Helix registers and macros, <kbd>Space</kbd> pickers and clipboard commands, and <kbd>Ctrl-w</kbd> window commands. Helix typed commands such as <kbd>:sort</kbd>, <kbd>:reflow</kbd>, <kbd>:pipe</kbd>, <kbd>:insert-output</kbd>, <kbd>:earlier</kbd>, and <kbd>:later</kbd> run from the command line.</p>
+        <p>Red&apos;s own pickers, file tree, Git workspace, and Agent pane keep working, and the Space menu opens them:</p>
+        <div className="docs-key-grid">
+          <div><kbd>Space f</kbd><span>Find a file</span></div>
+          <div><kbd>Space b</kbd><span>Open buffers</span></div>
+          <div><kbd>Space /</kbd><span>Find in Files</span></div>
+          <div><kbd>Space e / Space E</kbd><span>File tree, or the tree at the current file&apos;s directory</span></div>
+          <div><kbd>Space G</kbd><span>Open the Git workspace</span></div>
+          <div><kbd>Space A</kbd><span>Open the Agent pane</span></div>
+          <div><kbd>Space i</kbd><span>Inline assist</span></div>
+          <div><kbd>Space y / Space p</kbd><span>Copy to or paste from the system clipboard</span></div>
+          <div><kbd>Space t</kbd><span>Browse themes</span></div>
+          <div><kbd>Space ?</kbd><span>Open the command palette</span></div>
+        </div>
+        <p>Code explore moves to the <kbd>Space o</kbd> group, so <kbd>Space o e</kbd> opens its sidebar.</p>
+      </section>
+
+      <section>
+        <h2 id="how-closely-it-matches-helix">How closely it matches Helix</h2>
+        <p>Red checks Helix mode against a pinned Helix 25.07.1 build in CI, comparing selections, text, mode, and registers after each key. Intentional differences include Red&apos;s own file pickers and file tree in place of Helix&apos;s.</p>
+        <p>Vim users can keep reading <Link href="/docs/editor/navigation">Navigate and edit</Link> and the <Link href="/docs/reference/vim">Vim compatibility</Link> reference; neither changes when Helix mode is off.</p>
+      </section>
+
+      <section>
+        <h2 id="build-from-source-without-helix">Build from source without Helix</h2>
+        <p>Release builds and a plain <InlineCode language="shell">cargo build</InlineCode> include Helix editing. <InlineCode language="shell">cargo build --no-default-features</InlineCode> leaves it out. That build reports an error when the configuration selects Helix instead of falling back to Vim.</p>
       </section>
     </>,
   },
@@ -213,12 +275,27 @@ export const docPages: DocPageDefinition[] = [
           <div><kbd>*</kbd><span>Search for the word under the cursor</span></div>
           <div><kbd>:noh</kbd><span>Clear search highlighting</span></div>
         </div>
-        <p>Search patterns use Rust regular-expression syntax. Search history is shared between <kbd>/</kbd> and <kbd>?</kbd> and persists across restarts.</p>
+        <p>Search patterns use Rust regular-expression syntax. Search history is shared between <kbd>/</kbd> and <kbd>?</kbd> and persists across restarts. In the search and <kbd>:</kbd> prompts, <kbd>Left</kbd> and <kbd>Right</kbd> move the caret, so you can fix a typo without retyping the pattern.</p>
       </section>
 
       <section>
         <h2 id="search-the-project">Search the project</h2>
-        <p>Press <kbd>Space g</kbd> to open project search. Type a query, move through matches with the arrow keys or <kbd>Ctrl-n</kbd>/<kbd>Ctrl-p</kbd>, and press <kbd>Enter</kbd> to open a result. Project search runs <InlineCode language="shell">rg</InlineCode>, so install ripgrep if Red reports that the process is unavailable.</p>
+        <p>Press <kbd>Space g</kbd> to open Find in Files. Type a query, move through matches with the arrow keys or <kbd>Ctrl-n</kbd>/<kbd>Ctrl-p</kbd>, and press <kbd>Enter</kbd> to open a result.</p>
+        <Callout title="No ripgrep needed from Red v0.12.0">Find in Files uses Red&apos;s bundled FFF index, so it works out of the box without <InlineCode language="shell">rg</InlineCode> on <code>PATH</code>. You can remove an existing <code>plugin_config.project_search.backend</code> setting.</Callout>
+      </section>
+
+      <section>
+        <h2 id="filter-project-search">Filter project search</h2>
+        <div className="docs-key-grid">
+          <div><kbd>Alt-r</kbd><span>Switch between regex and literal search</span></div>
+          <div><kbd>Alt-h</kbd><span>Include hidden files</span></div>
+          <div><kbd>Alt-i</kbd><span>Include ignored files</span></div>
+          <div><kbd>Alt-f</kbd><span>Follow symbolic links</span></div>
+          <div><kbd>Ctrl-e</kbd><span>Include hidden and ignored files together</span></div>
+          <div><kbd>F6</kbd><span>Reset filters to the defaults</span></div>
+        </div>
+        <p>Active filters appear as badges at the start of the picker&apos;s divider: <code>+hidden</code>, <code>+ignored</code>, <code>+symlinks</code>, and <code>literal</code>. With the default filters, the divider shows no badges. In the file picker, <kbd>Ctrl-e</kbd> toggles hidden and ignored files and shows the same badges.</p>
+        <p>From Red v0.13.0, Find in Files and the file picker each remember their own filters across restarts. Folders in the same Git checkout share those settings, linked worktrees keep their own, and outside Git they follow the search folder. Click <strong>Reset filters</strong> or press <kbd>F6</kbd> to restore the current picker&apos;s defaults; your query stays in place.</p>
       </section>
 
       <section>
@@ -296,7 +373,7 @@ export const docPages: DocPageDefinition[] = [
           <div><kbd>:markdown-tables</kbd><span>Toggle table grids in the current split</span></div>
           <div><kbd>:markdown-conceal</kbd><span>Toggle hidden markup in the current split</span></div>
         </div>
-        <p>Set <code>markdown_tables = false</code> or <code>markdown_conceal = false</code> in your configuration to start with source. Hidden markup applies while wrapping is on, and paragraphs wrap on the words you can see, so <kbd>gj</kbd> and <kbd>gk</kbd> move over visible rows. Code fences, escapes, and link reference definitions are never hidden.</p>
+        <p>Set <code>markdown_tables = false</code> or <code>markdown_conceal = false</code> in your configuration to start with source. <a className="text-link" href="https://github.com/codersauce/red/blob/v0.13.0/docs/MARKDOWN.md" target="_blank" rel="noreferrer">See every Markdown setting and limit</a>. Hidden markup applies while wrapping is on, and paragraphs wrap on the words you can see, so <kbd>gj</kbd> and <kbd>gk</kbd> move over visible rows. Code fences, escapes, and link reference definitions are never hidden.</p>
       </section>
 
       <section>
@@ -315,7 +392,39 @@ export const docPages: DocPageDefinition[] = [
           <div><kbd>gT</kbd><span>Toggle the task on this line</span></div>
         </div>
         <p>Web links open in your browser and email links in your mail app. Local files open relative to the Markdown file, <code>#heading</code> and <code>guide.md#heading</code> jump to headings, and <code>src/main.rs:42:3</code> or <code>src/main.rs#L42</code> jump to a line. <kbd>Ctrl-w x</kbd> reuses the same split for later links from that document, and focus stays in the document unless you set <code>markdown_link_split_focus = "target"</code>.</p>
-        <p>Tables, images, links, and tasks apply to Markdown documents up to 2 MiB.</p>
+        <p>Tables, images, diagrams, frontmatter, math, links, and tasks apply to Markdown documents up to 2 MiB.</p>
+      </section>
+
+      <section>
+        <h2 id="alerts-html-and-highlights">Alerts, HTML, and highlights</h2>
+        <Callout title="Available in Red v0.13.0 and later">Alerts, inline HTML, highlights, diagrams, frontmatter, math, the outline, and <kbd>:ycb</kbd> require Red v0.13.0 or later.</Callout>
+        <CodeBlock language="text">{`> [!NOTE]\n> The buffer underneath is still the source.\n\nSome <b>bold</b>, <kbd>Ctrl</kbd>, and ==highlighted== text.`}</CodeBlock>
+        <p>A quote that opens with <code>[!NOTE]</code>, <code>[!TIP]</code>, <code>[!IMPORTANT]</code>, <code>[!WARNING]</code>, or <code>[!CAUTION]</code> shows a colored label instead of the marker. Balanced inline tags such as <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;sub&gt;</code>, and <code>&lt;sup&gt;</code> hide their tags and style the text. <code>==highlight==</code> paints the text like <code>&lt;mark&gt;</code>; it&apos;s a Red extension to CommonMark that you can turn off with <code>markdown_extended_marks = false</code> or <kbd>:markdown-extended-marks</kbd>.</p>
+        <p>These follow <code>markdown_conceal</code>. Move onto the line, or enter Insert, Visual, or search there, and the raw markup comes back. Raw HTML blocks and <code>html</code> fences are highlighted with the bundled HTML grammar, and a line that holds only an <code>&lt;img&gt;</code> tag draws as an image, with <code>width</code> and <code>height</code> in CSS pixels or a percentage of the window.</p>
+      </section>
+
+      <section>
+        <h2 id="diagrams-frontmatter-and-math">Diagrams, frontmatter, and math</h2>
+        <p>Some constructs draw as one block in Normal mode. Move the cursor into the block, or leave Normal mode there, and its source lines return. <kbd>j</kbd> and <kbd>k</kbd> step over the whole block.</p>
+        <div className="docs-table-wrap"><table>
+          <thead><tr><th>Source</th><th>What you see</th><th>Setting and command</th></tr></thead>
+          <tbody>
+            <tr><td>A <code>mermaid</code> fence</td><td>A text diagram for flowcharts and sequence, class, state, and pie charts</td><td><code>markdown_mermaid = true</code>, <kbd>:markdown-mermaid</kbd></td></tr>
+            <tr><td>Leading <code>---</code> YAML</td><td>A key and value table, when the block is flat pairs</td><td><code>markdown_frontmatter = true</code>, <kbd>:markdown-frontmatter</kbd></td></tr>
+            <tr><td><code>$...$</code> and <code>$$...$$</code></td><td>Unicode math, so <code>$E = mc^2$</code> shows <code>E = mc²</code></td><td><code>markdown_math = false</code>, <kbd>:markdown-math</kbd></td></tr>
+          </tbody>
+        </table></div>
+        <p>Math is off by default because dollar signs are common in prose and shell snippets. A price such as <code>$5</code> or an unknown command stays as source. A Mermaid fence that can&apos;t be parsed stays on screen with one muted error line.</p>
+      </section>
+
+      <section>
+        <h2 id="jump-through-headings">Jump through headings</h2>
+        <p>In a Markdown buffer, press <kbd>Space o</kbd> or run <kbd>:MarkdownOutline</kbd> to list its headings. Type to filter, and the preview shows the heading in place, including unsaved edits. <kbd>Enter</kbd> jumps there and <kbd>Ctrl-o</kbd> comes back. With <Link href="/docs/editor/explore">code explore</Link> open, a Markdown file shows the same outline in the sidebar.</p>
+      </section>
+
+      <section>
+        <h2 id="copy-a-code-block">Copy a code block</h2>
+        <p>Run <kbd>:ycb</kbd>, short for <kbd>:yank-code-block</kbd>, with the cursor anywhere in a fenced block. Red copies the lines between the fences, without the fences or language tag, to the default register and, with clipboard sync on yank, the system clipboard. Bind it in a keymap as <code>yank-code-block</code>.</p>
       </section>
     </>,
   },
@@ -341,7 +450,8 @@ export const docPages: DocPageDefinition[] = [
           <div><kbd>Space e p</kbd><span>Index only this branch's changed files</span></div>
           <div><kbd>Space e ?</kbd><span>Show every explore key</span></div>
         </div>
-        <p>While explore is on, double-clicking a name follows it, and clicking a reference or definition jumps there. Jumps are recorded on the trail.</p>
+        <p>While explore is on, double-clicking a name follows it, and clicking a reference or definition jumps there. Jumps are recorded on the trail. In a Markdown file, the sidebar shows the document&apos;s headings instead of the code index.</p>
+        <p>With <Link href="/docs/editor/helix">Helix editing</Link>, the explore keys move from <kbd>Space e</kbd> to <kbd>Space o</kbd>, so <kbd>Space o e</kbd> opens the sidebar. <kbd>Space e</kbd> opens the file tree, as in Helix.</p>
       </section>
 
       <section>
@@ -560,9 +670,28 @@ export const docPages: DocPageDefinition[] = [
       </section>
 
       <section>
+        <h2 id="compare-revisions-side-by-side">Compare revisions side by side</h2>
+        <Callout title="Available in Red v0.13.0 and later"><kbd>:GitDiff</kbd> requires Red v0.13.0 or later.</Callout>
+        <CodeBlock language="red-command">{`:GitDiff working\n:GitDiff staged\n:GitDiff main..feature\n:GitDiff HEAD~2 -- src/lib.rs`}</CodeBlock>
+        <p><kbd>:GitDiff</kbd> opens the Git workspace on a comparison. <code>working</code> shows unstaged changes and <code>staged</code> or <code>cached</code> shows the index. A revision such as <code>HEAD~2</code>, a range such as <code>main..feature</code>, or two revisions select that comparison. Put paths after <code>--</code>, and quote a path that contains spaces.</p>
+        <div className="docs-table-wrap"><table>
+          <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>Tab</kbd></td><td>Focus the diff</td></tr>
+            <tr><td><kbd>v</kbd></td><td>Switch between paired columns and unified rows</td></tr>
+            <tr><td><kbd>h</kbd>, <kbd>l</kbd></td><td>Choose the old or new column</td></tr>
+            <tr><td><kbd>p</kbd></td><td>Open the focused version in a read-only split</td></tr>
+            <tr><td><kbd>:q</kbd></td><td>Close the preview and return to the diff</td></tr>
+            <tr><td><kbd>q</kbd></td><td>Return to the regular workspace</td></tr>
+          </tbody>
+        </table></div>
+        <p>Comparison views never stage or write anything. Use the regular workspace to stage changes. Very narrow panes show unified rows even in the paired layout.</p>
+      </section>
+
+      <section>
         <h2 id="create-a-commit">Create a commit</h2>
         <p>Press <kbd>Space c c</kbd> to open the commit editor. Its first lines show the current branch and staged files. Write the message, then use <kbd>:w</kbd> or <kbd>:wq</kbd> to submit it. <kbd>:q</kbd> cancels.</p>
-        <p>The commit menu can draft a message from the staged diff when Codex is installed and authenticated. Red places the draft in the editor so you can change it before committing.</p>
+        <p>The commit menu can draft a message from the staged diff when Codex is installed and authenticated. This uses Codex even when the Agent pane uses Claude Code. Red places the draft in the editor so you can change it before committing.</p>
       </section>
 
       <section>
@@ -575,10 +704,35 @@ export const docPages: DocPageDefinition[] = [
     ...docMetadata("agent"),
     render: () => <>
       <section>
+        <h2 id="choose-a-provider">Choose a provider</h2>
+        <p>The Agent pane runs on Codex by default. From Red v0.13.0, it can run on Claude Code instead. You choose the provider when Red starts. The models and conversation history belong to that provider, and both use the same Red editor tools and save decisions.</p>
+        <div className="docs-table-wrap"><table>
+          <thead><tr><th>Feature</th><th>Codex</th><th>Claude Code</th></tr></thead>
+          <tbody>
+            <tr><td>Agent pane</td><td>Yes, the default</td><td>Yes, with <InlineCode language="toml">backend = &quot;claude&quot;</InlineCode></td></tr>
+            <tr><td>Inline assist (<kbd>Space i</kbd>)</td><td>Yes</td><td>No, uses Codex</td></tr>
+            <tr><td>Git commit messages</td><td>Yes</td><td>No, uses Codex</td></tr>
+          </tbody>
+        </table></div>
+        <p>The Claude Code pane works without Codex installed. Inline assist and generated commit messages still need Codex.</p>
+      </section>
+
+      <section>
         <h2 id="set-up-codex">Set up Codex</h2>
-        <p>Agent features require Codex CLI 0.144.1 or newer. Install Codex, authenticate it, and run Red's offline prerequisite check:</p>
+        <p>Codex requires Codex CLI 0.144.1 or newer. Install Codex, authenticate it, and run Red's offline prerequisite check:</p>
         <CodeBlock language="shell">{`codex login\nred --agent-check --strict`}</CodeBlock>
         <p>Red starts <InlineCode language="shell">codex app-server --stdio</InlineCode> when the first Agent session needs it. If startup fails, Red keeps your prompt so you can fix the setup and retry.</p>
+      </section>
+
+      <section>
+        <h2 id="set-up-claude-code">Set up Claude Code</h2>
+        <Callout title="Available in Red v0.13.0 and later">Use <strong>Red v0.13.0 or later</strong> and Claude Code 2.1.322 or newer.</Callout>
+        <p>Sign in, check the setup, and try it for one launch:</p>
+        <CodeBlock language="shell">{`claude auth login\nred --agent-check --strict -c agent.backend=claude\nred -c agent.backend=claude`}</CodeBlock>
+        <p>To keep the choice, add it to <code>config.toml</code> and restart Red:</p>
+        <CodeBlock language="toml">{`[agent]\nbackend = "claude"\n# claude_command = "/absolute/path/to/claude"`}</CodeBlock>
+        <p><InlineCode language="shell">red --agent-check</InlineCode> checks the selected executable and version offline. If a prompt fails to sign in, run <InlineCode language="shell">claude auth status</InlineCode>. Red uses the CLI&apos;s login or inherited API credentials. From your Claude user settings it forwards only <code>apiKeyHelper</code>, <code>env</code>, and <code>model</code>. User and project hooks are disabled; managed organization settings still apply.</p>
+        <p>The <code>command</code>, <code>args</code>, <code>env</code>, <code>enabled_mcp_servers</code>, and <code>enabled_codex_features</code> agent settings apply to Codex only.</p>
       </section>
 
       <section>
@@ -589,16 +743,16 @@ export const docPages: DocPageDefinition[] = [
           <li><span>3</span><div><strong>Follow the work.</strong><p>The transcript streams the response and groups tool activity for the turn. Press <kbd>Ctrl-c</kbd> to interrupt.</p></div></li>
           <li><span>4</span><div><strong>Inspect the result.</strong><p>Agent file writes pass through Red's revision-checked editor tools and are saved to disk. Use <kbd>:AgentHistory</kbd> to inspect attributed transactions.</p></div></li>
         </ol>
-        <p>Press <kbd>Alt+m</kbd> in the Agent pane or run <kbd>:AgentModel</kbd> to choose the model and reasoning effort for that conversation. This doesn't change your global Codex settings.</p>
+        <p>Press <kbd>Alt+m</kbd> in the Agent pane or run <kbd>:AgentModel</kbd> to choose the model and reasoning effort for that conversation. This works with both providers. With Codex, it doesn't change your global Codex settings.</p>
         <p>The pane docks on the left, between the file tree and the editor, and sizes itself to the terminal. On a terminal too narrow to share, it covers the screen while you use it. With the pane focused, <kbd>Ctrl-w L</kbd> moves it to the right; Red remembers the side for each workspace. The row under the composer lists <kbd>Alt-s</kbd> sessions, <kbd>Alt-n</kbd> new, and <kbd>Alt-c</kbd> clear.</p>
-        <p>When the agent edits a file you've changed but not saved, Red asks before saving your changes. Agent edits change only the lines they need, so your cursor stays on its text, and one <kbd>u</kbd> undoes the whole edit.</p>
+        <p>When the agent edits a file you've changed but not saved, Red asks before saving your changes. With Claude Code, you can apply the edit without saving, apply and save, or decline it. Agent edits change only the lines they need, so your cursor stays on its text, and one <kbd>u</kbd> undoes the whole edit.</p>
       </section>
 
       <section>
         <h2 id="continue-a-previous-conversation">Continue a previous conversation</h2>
         <Callout title="Available in Red v0.10.0 and later">Use <strong>Red v0.10.0 or later</strong> to resume conversations after relaunching and to browse previous Codex sessions.</Callout>
-        <p>Quitting Red doesn't end the conversation. The next time you open Red in the same workspace, the pane picks up the same Codex thread. Run <kbd>:AgentNew</kbd> to start fresh instead. Only one Red at a time drives a workspace's conversation; a second editor opened in the same workspace starts its own thread.</p>
-        <p>Press <kbd>Alt-s</kbd> in the Agent pane or run <kbd>:AgentSessions</kbd> to browse previous sessions. The tabs under the search field choose what's listed:</p>
+        <p>Quitting Red doesn't end the conversation. The next time you open Red in the same workspace with the same provider, the pane picks up the same conversation. Codex and Claude Code keep separate histories. Run <kbd>:AgentNew</kbd> to start fresh instead. Only one Red at a time drives a workspace's conversation; a second editor opened in the same workspace starts its own thread.</p>
+        <p>Press <kbd>Alt-s</kbd> in the Agent pane or run <kbd>:AgentSessions</kbd> to browse previous sessions. With Claude Code, the list holds the Claude conversations Red created in this workspace; Red leaves your other Claude conversations alone. With Codex, the tabs under the search field choose what's listed:</p>
         <div className="docs-table-wrap"><table>
           <thead><tr><th>Tab</th><th>Lists</th></tr></thead>
           <tbody>
@@ -608,27 +762,27 @@ export const docPages: DocPageDefinition[] = [
           </tbody>
         </table></div>
         <p>Press <kbd>Tab</kbd> or <kbd>Shift-Tab</kbd> to switch tabs. Type to search session titles; Red then searches conversation text, which takes longer. Press <kbd>Alt-p</kbd> to peek at the selected session's latest exchange and <kbd>Enter</kbd> to continue it. A Red session from this workspace resumes in place; any other session continues in a new thread that starts from its recent history. <kbd>Esc</kbd> returns to your conversation and its unsent draft.</p>
-        <p>If Codex stops in the middle of a reply, the pane keeps what already streamed and holds queued follow-ups. Choose <strong>Retry the message</strong>, <strong>Ask Codex to continue where it stopped</strong>, or <strong>Leave it here</strong>, or run <kbd>:AgentRecover</kbd>. Edits the interrupted turn made stay applied.</p>
+        <p>If the provider stops in the middle of a reply, the pane keeps what already streamed and holds queued follow-ups. Choose <strong>Retry the message</strong>, <strong>Ask Codex to continue where it stopped</strong> (the label names your provider), or <strong>Leave it here</strong>, or run <kbd>:AgentRecover</kbd>. <kbd>:AgentSendQueued</kbd> sends held prompts. Edits the interrupted turn made stay applied.</p>
       </section>
 
       <section>
         <h2 id="ask-about-the-current-code">Ask about the current code</h2>
         <p>Press <kbd>Space i</kbd> for inline assist. In Normal mode, Red targets the enclosing function when syntax information is available and otherwise uses the current line. Visual and Visual Line modes use the exact selection. Visual Block isn't supported.</p>
-        <p>An exact edit can apply immediately while its original popup remains in the foreground. The result is one <strong>unsaved, undoable</strong> editor transaction. Background results and wider same-file proposals wait for review. In the diff, press <kbd>a</kbd> to apply or <kbd>d</kbd> to decline; <kbd>Enter</kbd> opens the review but doesn't approve it.</p>
+        <p>Inline assist always uses Codex, even when the Agent pane uses Claude Code. An exact edit can apply immediately while its original popup remains in the foreground. The result is one <strong>unsaved, undoable</strong> editor transaction. Background results and wider same-file proposals wait for review. In the diff, press <kbd>a</kbd> to apply or <kbd>d</kbd> to decline; <kbd>Enter</kbd> opens the review but doesn't approve it.</p>
         <Callout title="Full Agent and inline assist write differently" tone="warning">Full Agent file tools save their editor changes to disk. Inline code edits remain unsaved until you save the buffer. Comments and explanations don't change source text.</Callout>
       </section>
 
       <section>
         <h2 id="understand-the-boundary">Understand the boundary</h2>
-        <p>Agent threads run with a read-only Codex sandbox and no native shell or direct file-edit path. Red supplies bounded tools for workspace files, open-buffer state, diagnostics, navigation, annotations, and revision-checked edits. Reads use the latest Red buffer contents, including unsaved changes.</p>
+        <p>Codex threads run with a read-only Codex sandbox, and Claude Code runs with its native tools and hooks disabled. Neither has a native shell or direct file-edit path. Red supplies bounded tools for workspace files, open-buffer state, diagnostics, navigation, annotations, and revision-checked edits. Reads use the latest Red buffer contents, including unsaved changes.</p>
         <p>Paths must remain inside the physical workspace. Red rejects traversal, symlinks, special files, protected paths, stale revisions, and unsafe writes. Secret-like paths are excluded unless you set <InlineCode language="toml">allow_sensitive_paths = true</InlineCode> under <InlineCode language="toml">[agent]</InlineCode>.</p>
-        <p>Configured MCP servers and Codex features are disabled unless you name them in <code>enabled_mcp_servers</code> or <code>enabled_codex_features</code>.</p>
+        <p>Configured Codex MCP servers and Codex features are disabled unless you name them in <code>enabled_mcp_servers</code> or <code>enabled_codex_features</code>.</p>
       </section>
 
       <section>
         <h2 id="return-to-earlier-work">Return to earlier work</h2>
         <p>Press <kbd>Space H</kbd> or run <kbd>:InlineHistory</kbd> to browse inline prompts, answers, ready edits, and applied changes. Press <kbd>Space N</kbd> to reopen the latest completed inline result.</p>
-        <p>Agent conversation state and inline history participate in Red's recovery snapshots. After a restart, Red resumes a persisted Codex thread when possible. If it can't, the old transcript remains visible as archived context and the next prompt begins a new session. To return to an older Agent conversation, see <a className="text-link" href="#continue-a-previous-conversation">Continue a previous conversation</a>.</p>
+        <p>Agent conversation state and inline history participate in Red's recovery snapshots. After a restart, Red resumes the persisted Codex or Claude Code conversation when possible. If it can't, the old transcript remains visible as archived context and the next prompt begins a new session. To return to an older Agent conversation, see <a className="text-link" href="#continue-a-previous-conversation">Continue a previous conversation</a>.</p>
       </section>
     </>,
   },
@@ -653,10 +807,11 @@ export const docPages: DocPageDefinition[] = [
         <div className="docs-table-wrap"><table>
           <thead><tr><th>Section</th><th>Controls</th></tr></thead>
           <tbody>
-            <tr><td>Top level</td><td>Theme, wrapping, scrolling, line numbers, release notes, diagnostics, and disabled plugins</td></tr>
+            <tr><td>Top level</td><td>Editing model, theme, tab stops, wrapping, scrolling, line numbers, Markdown rendering, release notes, diagnostics, and disabled plugins</td></tr>
             <tr><td><InlineCode language="toml">[search]</InlineCode></td><td>Incremental search, highlighting, wrapping, and case behavior</td></tr>
             <tr><td><InlineCode language="toml">[completion]</InlineCode></td><td>Automatic completion, buffer words, prefix length, and menu timing</td></tr>
-            <tr><td><InlineCode language="toml">[agent]</InlineCode></td><td>Codex command, inline review behavior, followed tool calls, and explicitly enabled integrations</td></tr>
+            <tr><td><InlineCode language="toml">[agent]</InlineCode></td><td>Agent provider (Codex or Claude Code), executable paths, inline review behavior, followed tool calls, plugin commands granted to the agent, and explicitly enabled Codex integrations</td></tr>
+            <tr><td><InlineCode language="toml">[appearance]</InlineCode></td><td>A light and dark theme pair that follows the terminal</td></tr>
             <tr><td><InlineCode language="toml">[updates]</InlineCode></td><td>Whether Red installs updates in the background, only announces them, or doesn't check</td></tr>
             <tr><td><InlineCode language="toml">[clipboard]</InlineCode></td><td>Where yanks and copies go: the native clipboard, OSC 52 through the terminal, or nowhere</td></tr>
             <tr><td><InlineCode language="toml">[keys.MODE]</InlineCode></td><td>Mode-specific keybindings and chords</td></tr>
@@ -665,6 +820,29 @@ export const docPages: DocPageDefinition[] = [
           </tbody>
         </table></div>
         <p><a className="text-link" href="https://github.com/codersauce/red/blob/main/default_config.toml" target="_blank" rel="noreferrer">Open the commented default configuration</a></p>
+      </section>
+
+      <section>
+        <h2 id="choose-the-editing-model">Choose the editing model</h2>
+        <CodeBlock language="toml">{`editing_model = "helix" # "vim" (default) or "helix"`}</CodeBlock>
+        <p>From Red v0.13.0, <code>editing_model</code> selects Vim or Helix keys for document windows. It takes effect after a restart. See <Link href="/docs/editor/helix">Edit with Helix keys</Link>.</p>
+      </section>
+
+      <section>
+        <h2 id="set-tab-stops-and-indentation">Set tab stops and indentation</h2>
+        <Callout title="Available in Red v0.13.0 and later">Earlier releases use one <code>indent_width</code> per language for tabs and indentation. Existing <code>indent_width</code> settings keep working as the default widths.</Callout>
+        <p>Set how wide a literal tab looks separately from how far an indent moves. These options work at the top level, under <InlineCode language="toml">[languages.ID]</InlineCode>, and with <InlineCode language="shell">-c</InlineCode>. Unset widths use Red&apos;s language defaults.</p>
+        <CodeBlock language="toml">{`tabstop = 8       # Display width of a literal tab\nshiftwidth = 4    # Indent step; 0 follows tabstop\nsofttabstop = -1  # Tab and Backspace step; negative follows shiftwidth\nexpandtab = true  # Write spaces for new indentation\n\n[languages.go]\nexpandtab = false`}</CodeBlock>
+        <div className="docs-table-wrap"><table>
+          <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>vartabstop</code>, <code>varsofttabstop</code></td><td>Variable hard or soft stop widths, such as <code>[4, 8]</code>; the final width repeats</td></tr>
+            <tr><td><code>smarttab</code></td><td>Use <code>shiftwidth</code> for Tab and Backspace in leading whitespace</td></tr>
+            <tr><td><code>shiftround</code></td><td>Shift to an indentation boundary</td></tr>
+            <tr><td><code>copyindent</code>, <code>preserveindent</code></td><td>Copy or keep existing indentation characters</td></tr>
+          </tbody>
+        </table></div>
+        <p>Run <kbd>:languages reload</kbd> to apply changed language settings without restarting. Formatters receive the shift width.</p>
       </section>
 
       <section>
@@ -713,6 +891,27 @@ export const docPages: DocPageDefinition[] = [
       <section>
         <h2 id="browse-themes">Browse themes</h2>
         <p>Press <kbd>Space t</kbd> or choose <strong>Browse themes</strong> from the command palette. Moving through the picker previews each theme. <kbd>Esc</kbd> restores the original; <kbd>Enter</kbd> selects and persists the highlighted theme.</p>
+        <p>Red&apos;s own theme comes in two versions: <code>red.json</code>, the dark default, and <code>red-light.json</code>, added in Red v0.13.0.</p>
+      </section>
+
+      <section>
+        <h2 id="follow-the-terminal-between-light-and-dark">Follow the terminal between light and dark</h2>
+        <Callout title="Available in Red v0.13.0 and later">Automatic light and dark switching requires Red v0.13.0 or later.</Callout>
+        <ol className="docs-steps">
+          <li><span>1</span><div><strong>Open the pair setup.</strong><p>Press <kbd>Space t</kbd>, then <kbd>Ctrl+t</kbd>.</p></div></li>
+          <li><span>2</span><div><strong>Turn it on.</strong><p>Check <strong>Enable automatic switching</strong>. Red keeps your current theme in the slot that matches its background and suggests <code>red-light</code> or <code>red</code> for the other.</p></div></li>
+          <li><span>3</span><div><strong>Pick each theme.</strong><p><kbd>Tab</kbd> switches between the Light and Dark slots, <kbd>Ctrl+r</kbd> switches between matching and all themes, and <kbd>Enter</kbd> saves the selected theme for that slot. <kbd>Alt+/</kbd> shows the shortcuts.</p></div></li>
+        </ol>
+        <p>The picker saves the pair in <code>config.toml</code>:</p>
+        <CodeBlock language="toml">{`theme = "red.json"\n\n[appearance]\nmode = "terminal"\nlight_theme = "red-light.json"\ndark_theme = "red.json"`}</CodeBlock>
+        <p>Red uses <code>theme</code> at startup and switches when the terminal reports an appearance change. If the terminal stays silent or a theme can&apos;t load, Red keeps the last working theme. Reports through a multiplexer or remote connection depend on that connection.</p>
+      </section>
+
+      <section>
+        <h2 id="build-on-another-theme">Build on another theme</h2>
+        <p>From Red v0.13.0, a theme can inherit another with <code>extends</code>, so it only lists what changes:</p>
+        <CodeBlock language="json" title="themes/my-red.json">{`{\n  "name": "my-red",\n  "extends": "red.json",\n  "colors": { "editor.background": "#FFFFFF" }\n}`}</CodeBlock>
+        <p>Red finds the parent like any theme: your configuration directory first, then the bundled themes. <code>colors</code> merge key by key, the child&apos;s <code>tokenColors</code> override the same scopes from the parent, and <code>type</code> comes from the parent unless the child sets it. Inheritance follows at most four parents. <InlineCode language="shell">red --print-config</InlineCode> prints the resolved theme after the configuration.</p>
       </section>
 
       <section>
@@ -734,7 +933,7 @@ export const docPages: DocPageDefinition[] = [
       <section>
         <h2 id="inspect-what-red-loaded">Inspect what Red loaded</h2>
         <CodeBlock language="shell">{`red --runtime-files\nred --self-check\nred plugin list`}</CodeBlock>
-        <p><InlineCode language="shell">--runtime-files</InlineCode> shows visible plugins and themes with their source. <InlineCode language="shell">--self-check</InlineCode> reports the activation status of bundled plugins. <InlineCode language="shell">red plugin list</InlineCode> lists installed external packages.</p>
+        <p>From Red v0.13.0, all 13 bundled plugins run on Lua 5.5, each in its own VM. <InlineCode language="shell">--runtime-files</InlineCode> shows visible plugins and themes with their source. <InlineCode language="shell">--self-check</InlineCode> reports the activation status of bundled plugins. <InlineCode language="shell">red plugin list</InlineCode> lists installed external packages.</p>
       </section>
 
       <section>
@@ -751,7 +950,7 @@ export const docPages: DocPageDefinition[] = [
 
       <section>
         <h2 id="run-plugins-written-in-other-languages">Run plugins written in other languages</h2>
-        <p>Starting with Red v0.9.0, external plugins can run as JSON-RPC processes over stdio. They can provide commands, panels, pickers, statusline content, and checked document edits. Install and manage these packages with the same <InlineCode language="shell">red plugin</InlineCode> commands as Husk packages; install any interpreter or executable required by the package separately.</p>
+        <p>Starting with Red v0.9.0, external plugins can run as JSON-RPC processes over stdio. They can provide commands, panels, pickers, statusline content, and checked document edits. Install and manage these packages with the same <InlineCode language="shell">red plugin</InlineCode> commands as Lua packages; install any interpreter or executable required by the package separately.</p>
         <p><a className="text-link" href="https://github.com/codersauce/red/blob/v0.9.0/docs/RPC_PLUGIN_PROTOCOL.md" target="_blank" rel="noreferrer">Read the JSON-RPC plugin protocol</a></p>
       </section>
 
@@ -771,11 +970,110 @@ export const docPages: DocPageDefinition[] = [
 
       <section>
         <h2 id="customize-a-bundled-plugin">Customize a bundled plugin</h2>
-        <CodeBlock language="shell">red --eject plugins/fidget.hk</CodeBlock>
-        <p>The copy in your configuration directory shadows the bundled file. Remove the copy to return to the version shipped with Red.</p>
-        <p>Husk plugins that spawn processes through the host API need an explicit allowlist:</p>
-        <CodeBlock language="toml">{`[plugin_permissions.project_search]\nprocess = ["rg"]`}</CodeBlock>
-        <p>Starting with <strong>v0.9.0</strong>, external packages can also declare a standalone <InlineCode language="toml">[rpc]</InlineCode> process in <code>red-plugin.toml</code> and talk to Red over newline-delimited JSON-RPC 2.0 in any language. <Link className="text-link" href="/docs/plugins/json-rpc">Write a JSON-RPC plugin in TypeScript or Python</Link></p>
+        <CodeBlock language="shell">red --eject plugins/fidget.lua</CodeBlock>
+        <p>The copy in your configuration directory shadows the bundled file. Ejecting a plugin with private modules, such as <code>plugins/git.lua</code>, copies its modules too. Remove the copy to return to the version shipped with Red. An ejected <code>.hk</code> copy from an earlier release still takes precedence over the bundled Lua plugin, so remove it to get the current version.</p>
+        <p>Plugins that spawn processes through the host API need an explicit allowlist. The bundled Git plugin uses:</p>
+        <CodeBlock language="toml">{`[plugin_permissions.git]\nprocess = ["git"]`}</CodeBlock>
+      </section>
+
+      <section>
+        <h2 id="write-your-own-plugin">Write your own plugin</h2>
+        <div className="docs-table-wrap"><table>
+          <thead><tr><th>Choose</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td><Link href="/docs/plugins/lua">Lua</Link></td><td>The default from v0.13.0. Runs inside Red with a version-matched SDK, types, and a fixture runner.</td></tr>
+            <tr><td><Link href="/docs/plugins/json-rpc">JSON-RPC</Link></td><td>From v0.9.0. A separate process in any language, such as TypeScript or Python, declared as <InlineCode language="toml">[rpc]</InlineCode> in <code>red-plugin.toml</code>.</td></tr>
+            <tr><td><Link href="/docs/husk">Husk</Link></td><td>Existing Husk plugins. They still run, but new plugins should use Lua.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </>,
+  },
+  {
+    ...docMetadata("lua-plugins"),
+    render: () => <>
+      <section>
+        <h2 id="create-a-plugin">Create a plugin</h2>
+        <p>Red v0.13.0 runs plugins on Lua 5.5 and ships a version-matched SDK. The interpreter is built into Red, so there&apos;s nothing else to install. Scaffold a package with a command and a test, then check and test it:</p>
+        <CodeBlock language="shell">{`red plugin new say-hello\nred plugin check say-hello\nred plugin test say-hello`}</CodeBlock>
+        <p>The package has a manifest, an entry file, a test, and LuaLS settings:</p>
+        <CodeBlock language="toml" title="say-hello/red-plugin.toml">{`[plugin]\nid = "say-hello"\nname = "Say Hello"\nversion = "0.1.0"\nred_api = "^0.23.0"\nentry = "init.lua"`}</CodeBlock>
+        <CodeBlock language="lua" title="say-hello/init.lua">{`local red = require("red")\n\nred.command {\n    name = "SayHello",\n    title = "Say hello",\n    args = { name = "string?" },\n    result = "string",\n    run = function(ctx, args)\n        local greeting = "Hello, " .. (args.name or "world")\n        ctx.ui.message(greeting)\n        return greeting\n    end,\n}`}</CodeBlock>
+        <p>Lua packages need <InlineCode language="toml">red_api = &quot;^0.23.0&quot;</InlineCode> or later.</p>
+      </section>
+
+      <section>
+        <h2 id="try-it-before-you-install-it">Try it before you install it</h2>
+        <CodeBlock language="shell">{`red plugin try say-hello SayHello name=Lua\nred plugin try say-hello SayHello --args '{"name":"Lua"}' --json`}</CodeBlock>
+        <p><code>try</code> runs the command in a disposable editor and reports the final screen and state. With <InlineCode language="shell">--json</InlineCode>, <code>data</code> holds the result; a failure has <code>ok = false</code>, a diagnostic, and a nonzero exit code.</p>
+        <p>When it works, install the package from its directory, open Red, and run <kbd>:SayHello</kbd> or <kbd>:SayHello name=Lua</kbd>. The command is also in the command palette and can be bound to a key.</p>
+        <CodeBlock language="shell">red plugin install --path ./say-hello</CodeBlock>
+      </section>
+
+      <section>
+        <h2 id="write-commands-and-handlers">Write commands and handlers</h2>
+        <p>Red runs each handler as a coroutine. A request such as <code>ctx.buffers.list()</code> suspends the handler while Red keeps handling input. A failed request returns <code>nil, err</code>; return that pair to show the user an expected failure. This picker lists open buffers and opens the one you choose:</p>
+        <CodeBlock language="lua">{`local red = require("red")\n\nred.command {\n  name = "JumpBuffer",\n  title = "Jump to an open buffer",\n  run = function(ctx)\n    local buffers, err = ctx.buffers.list()\n    if buffers == nil then return nil, err end\n\n    local chosen, pick_err = ctx.ui.pick(buffers, { title = "Buffers", label = "name" })\n    if chosen == nil then return nil, pick_err end\n    ctx.buffers.open(chosen.id)\n  end,\n}`}</CodeBlock>
+        <ul>
+          <li><strong>Commands:</strong> <code>red.command</code> takes <code>name</code>, <code>title</code>, and <code>run</code>, plus optional <code>description</code>, <code>category</code>, <code>aliases</code>, and <code>scope</code>. Declare typed <code>args</code> such as <InlineCode language="lua">{`{ count = "integer", query = "string?" }`}</InlineCode>; a trailing <code>?</code> makes one optional.</li>
+          <li><strong>Events:</strong> subscribe with <InlineCode language="lua">{`red.on("file:saved", function(ctx, event) ... end)`}</InlineCode>.</li>
+          <li><strong>Interface:</strong> <code>ctx.ui.pick</code> asks for one selection and returns nil on Escape. <code>ctx.ui.picker</code> returns a handle for live updates, and <code>ctx.ui.panel</code> owns a text view.</li>
+          <li><strong>State:</strong> keep transient state in Lua locals or <code>red.state</code>. Read settings with <code>ctx.config.get(key)</code> and store durable data with <code>ctx.storage.get(key)</code> and <code>ctx.storage.set(key, value)</code>.</li>
+          <li><strong>Positions:</strong> Lua arrays start at one, document edits use zero-based Unicode scalar positions, and LSP positions use UTF-16.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 id="find-an-api-or-an-example">Find an API or an example</h2>
+        <CodeBlock language="shell">{`red plugin api search 'pick buffer'\nred plugin api describe ui.pick --example\nred plugin api events cursor\nred plugin example @buffer_picker`}</CodeBlock>
+        <p><code>api describe</code> accepts a Lua name or an existing Husk action name. <code>example</code> prints a template, its tests with <InlineCode language="shell">--test</InlineCode>, or a bundled plugin&apos;s source.</p>
+        <div className="docs-table-wrap"><table>
+          <thead><tr><th>Template</th><th>What it exercises</th></tr></thead>
+          <tbody>
+            <tr><td><code>command</code></td><td>Named, typed arguments and a structured result (the default)</td></tr>
+            <tr><td><code>picker</code></td><td>A request followed by an interactive selection</td></tr>
+            <tr><td><code>edit</code></td><td>A snapshot, a revision-checked Unicode edit, and attributed undo</td></tr>
+            <tr><td><code>debounce</code></td><td>Several cursor events with a controlled clock</td></tr>
+            <tr><td><code>process</code></td><td>An allowlisted process and a stream of events</td></tr>
+            <tr><td><code>model</code></td><td>Reviewing or discarding a suggestion and ignoring an older model reply</td></tr>
+            <tr><td><code>agent</code></td><td>A read-only command with a declared result type</td></tr>
+          </tbody>
+        </table></div>
+        <p>Choose one with <InlineCode language="shell">red plugin new PATH --template picker</InlineCode>.</p>
+      </section>
+
+      <section>
+        <h2 id="test-against-a-disposable-editor">Test against a disposable editor</h2>
+        <p><InlineCode language="shell">red plugin test</InlineCode> runs the <code>red.test</code> declarations in the entry file and in Lua files directly under <code>tests/</code>. Each <code>t:run</code> starts a new headless editor with your plugin and the buffers you list.</p>
+        <CodeBlock language="lua" title="say-hello/tests/main.lua">{`local red = require("red")\n\nred.test("greets by name", function(t)\n    local state = t:run { command = "SayHello", args = { name = "Lua" } }\n    assert(state.result == "Hello, Lua")\n    assert(table.concat(state.screen, "\\n"):find(state.result, 1, true))\nend)`}</CodeBlock>
+        <p>A step can run a command, send an event, press a dialog key, advance the clock, or reload the plugin. The result reports effects, pending requests, timers, returned data, the active text, and rendered rows. Fixtures use controlled process, model, and timer services; check behavior that depends on real Git, a language server, or a model in a disposable workspace.</p>
+      </section>
+
+      <section>
+        <h2 id="get-types-in-your-editor">Get types in your editor</h2>
+        <p>New packages include LuaLS settings and an ignored <code>.red-sdk</code> folder with Red&apos;s declarations. Refresh it after upgrading Red:</p>
+        <CodeBlock language="shell">{`red plugin sdk export .\nred plugin sdk path`}</CodeBlock>
+        <p>Red adds the library to LuaLS settings for <code>red-plugin.toml</code> workspaces. Completion, hover, and extra type diagnostics come from <code>lua-language-server</code>, which you install separately.</p>
+      </section>
+
+      <section>
+        <h2 id="let-a-coding-agent-help">Let a coding agent help</h2>
+        <CodeBlock language="shell">{`red plugin skill show author\nred plugin skill show port\nred plugin skill setup`}</CodeBlock>
+        <p><code>skill show</code> prints a guide that matches the installed Red, for writing (<code>author</code>), porting (<code>port</code>), or using (<code>use</code>) plugins. <code>skill setup</code> writes launcher skills under <code>~/.agents/skills</code>. Red&apos;s built-in Agent can look up the SDK and test a workspace draft without a shell.</p>
+        <p>To let the built-in Agent call a command, declare <InlineCode language="lua">agent = true</InlineCode> and a <code>result</code> type on it, then grant that exact command. The command runs against a read-only snapshot.</p>
+        <CodeBlock language="toml">{`[agent]\nplugin_commands = ["count-buffers/CountBuffers"]`}</CodeBlock>
+      </section>
+
+      <section>
+        <h2 id="reload-limits-and-trust">Reload, limits, and trust</h2>
+        <p>Red reloads a plugin when its entry, manifest, or a required module changes. If the new version fails to load, the last working version stays active and <InlineCode language="red-command">:plugin-status</InlineCode> shows the failure.</p>
+        <p>Installed plugins run in the editor process with a 64 MiB Lua heap per VM. Red provides tables, strings, math, UTF-8, and selected base functions; use Red&apos;s APIs for files and processes. Native modules, unrestricted I/O, the debug library, and bytecode loading aren&apos;t available. Install code from sources you trust.</p>
+      </section>
+
+      <section>
+        <h2 id="learn-from-the-bundled-plugins">Learn from the bundled plugins</h2>
+        <CodeBlock language="shell">{`red --eject plugins/git.lua\nred plugin test @git`}</CodeBlock>
+        <p>All 13 bundled plugins are Lua. Ejecting one copies it and its modules into your configuration directory, where it shadows the bundled copy. To port an existing Husk plugin, see <Link href="/docs/husk">Husk</Link>.</p>
       </section>
     </>,
   },
@@ -787,8 +1085,19 @@ export const docPages: DocPageDefinition[] = [
     ...docMetadata("husk"),
     render: () => <>
       <section>
+        <h2 id="know-where-husk-stands">Know where Husk stands</h2>
+        <Callout title="Lua is the default from Red v0.13.0">All bundled plugins now run on Lua, and new plugins should use the <Link href="/docs/plugins/lua">Lua SDK</Link>. Red keeps loading existing Husk files and packages during a compatibility window.</Callout>
+        <ul>
+          <li>A stock name such as <code>fidget.hk</code> resolves to its Lua successor.</li>
+          <li>An ejected <code>.hk</code> copy in your configuration directory still takes precedence over the bundled Lua plugin, and an explicit custom path loads that file.</li>
+          <li>The Lua versions of the bundled plugins read data their Husk versions saved.</li>
+        </ul>
+        <p>Run <InlineCode language="shell">red --runtime-files</InlineCode> and <InlineCode language="red-command">:plugin-status</InlineCode> to see which file loaded. To move a plugin to Lua, follow the <a className="text-link" href="https://github.com/codersauce/red/blob/v0.13.0/docs/HUSK_TO_LUA.md" target="_blank" rel="noreferrer">Husk to Lua porting guide</a>. <InlineCode language="shell">red plugin api describe ACTION</InlineCode> prints the Lua equivalent of a Husk action.</p>
+      </section>
+
+      <section>
         <h2 id="create-the-smallest-plugin">Create the smallest plugin</h2>
-        <p>Husk is Red's embedded scripting language. Place <code>hello.hk</code> in the <code>plugins</code> directory under Red's configuration directory, then register the filename in <code>config.toml</code>:</p>
+        <p>Husk is Red's original embedded scripting language. Place <code>hello.hk</code> in the <code>plugins</code> directory under Red's configuration directory, then register the filename in <code>config.toml</code>:</p>
         <CodeBlock language="toml">{`[plugins]\nhello = "hello.hk"`}</CodeBlock>
         <CodeBlock language="husk">{`#[red::command(\n    name = "HelloWorld",\n    title = "Say hello",\n    category = "Example",\n)]\nfn hello_world() {\n    red::execute("Print", "Hello from Husk");\n}`}</CodeBlock>
         <p>The command is available as <kbd>:HelloWorld</kbd> and through the command palette.</p>
@@ -832,7 +1141,7 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="keep-a-live-session-running">Keep a live session running</h2>
         <p>Detach and attach are available on macOS and Linux. Start a named session:</p>
         <CodeBlock language="shell">red --detach=refactor src/main.rs</CodeBlock>
-        <p>The terminal attaches immediately. Press <kbd>Ctrl-\</kbd> to leave the TUI while the editor, unsaved buffers, plugins, language servers, running shell jobs, and Codex app-server process stay alive.</p>
+        <p>The terminal attaches immediately. Press <kbd>Ctrl-\</kbd> to leave the TUI while the editor, unsaved buffers, plugins, language servers, running shell jobs, and the Agent process stay alive.</p>
         <CodeBlock language="shell">{`red --attach refactor\nred --stop refactor`}</CodeBlock>
         <p>Only one TUI can attach at a time. Sessions are local to the current OS user and use a private Unix socket rather than a TCP port. Windows supports recovery but not detach and attach.</p>
       </section>
@@ -841,6 +1150,17 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="use-the-default-session-name">Use the default session name</h2>
         <CodeBlock language="shell">red --detach src/main.rs</CodeBlock>
         <p>Without an explicit name, Red uses <code>default</code>. Named sessions require the <InlineCode language="shell">--detach=NAME</InlineCode> form so a filename can't be mistaken for a session name.</p>
+      </section>
+
+      <section>
+        <h2 id="reopen-your-scratchpads">Reopen your scratchpads</h2>
+        <p>Run <InlineCode language="shell">red</InlineCode> without file arguments to reopen the last session for the same working directory. From Red v0.13.0, that includes unnamed <code>[No Name]</code> scratchpads with their text and undo history, along with open files, cursors, and splits. Each working directory has its own session.</p>
+        <ul>
+          <li><kbd>:q</kbd> keeps scratchpads and still checks for unsaved file edits.</li>
+          <li><kbd>:q!</kbd> keeps scratchpads and reopens named files from disk next time.</li>
+          <li>If the session can&apos;t be saved, Red stays open and shows the error.</li>
+        </ul>
+        <p>Opening Red with files opens just those files. Quitting that launch can add new scratchpads to the saved session without replacing its buffers and layout.</p>
       </section>
 
       <section>
@@ -857,7 +1177,7 @@ export const docPages: DocPageDefinition[] = [
           <tbody>
             <tr><td>Terminal or SSH disconnect</td><td><InlineCode language="shell">red --attach NAME</InlineCode></td><td>Reconnects to the same live editor owner</td></tr>
             <tr><td>Editor or machine stopped</td><td><InlineCode language="shell">red --resume</InlineCode></td><td>Loads the newest valid atomic snapshot</td></tr>
-            <tr><td>Normal clean exit</td><td><InlineCode language="shell">red</InlineCode> in the same directory</td><td>Restores clean file-backed buffers, views, and split layout</td></tr>
+            <tr><td>Normal clean exit</td><td><InlineCode language="shell">red</InlineCode> in the same directory</td><td>Restores scratchpads, file-backed buffers, views, and split layout</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -874,7 +1194,8 @@ export const docPages: DocPageDefinition[] = [
             <tr><td><InlineCode language="shell">red [FILES...]</InlineCode></td><td>Open zero or more files</td></tr>
             <tr><td><InlineCode language="shell">red .</InlineCode> or <InlineCode language="shell">red PATH/TO/DIR</InlineCode></td><td>Browse a directory in a read-only editor buffer</td></tr>
             <tr><td><InlineCode language="shell">red -r PATH [FILES...]</InlineCode></td><td>Set the workspace root before opening files</td></tr>
-            <tr><td><InlineCode language="shell">red -c TOML [FILES...]</InlineCode></td><td>Apply a repeatable inline configuration override</td></tr>
+            <tr><td><InlineCode language="shell">red -c TOML [FILES...]</InlineCode></td><td>Apply a repeatable inline configuration override, such as <InlineCode language="shell">-c editing_model=helix</InlineCode></td></tr>
+            <tr><td><InlineCode language="shell">red --print-config</InlineCode></td><td>Print the merged configuration and the resolved theme, then exit</td></tr>
             <tr><td><InlineCode language="shell">red --version</InlineCode></td><td>Print the installed version</td></tr>
             <tr><td><InlineCode language="shell">red --help</InlineCode></td><td>Print the generated command reference</td></tr>
           </tbody>
@@ -890,9 +1211,10 @@ export const docPages: DocPageDefinition[] = [
             <tr><td><InlineCode language="shell">red update --check</InlineCode></td><td>Check for a newer stable release without replacing the executable</td></tr>
             <tr><td><InlineCode language="shell">red update</InlineCode></td><td>Install the latest stable release for an official standalone installation</td></tr>
             <tr><td><InlineCode language="shell">red --check-config</InlineCode></td><td>Validate the effective user configuration</td></tr>
-            <tr><td><InlineCode language="shell">red --agent-check</InlineCode></td><td>Report Codex prerequisites without installing anything</td></tr>
+            <tr><td><InlineCode language="shell">red --agent-check</InlineCode></td><td>Report the selected Agent provider&apos;s prerequisites without installing anything</td></tr>
             <tr><td><InlineCode language="shell">red --agent-check --strict</InlineCode></td><td>Exit nonzero when Agent editing isn't ready</td></tr>
             <tr><td><InlineCode language="shell">red keys</InlineCode></td><td>Show the keyboard protocol and decoded key events</td></tr>
+            <tr><td><InlineCode language="shell">red clipboard</InlineCode></td><td>Diagnose clipboard routing without reading or changing clipboard contents</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -925,6 +1247,19 @@ export const docPages: DocPageDefinition[] = [
       <section>
         <h2 id="manage-packages-and-languages">Manage packages and languages</h2>
         <CodeBlock language="shell">{`red plugin catalog\nred plugin install [OWNER/REPOSITORY]\nred plugin install --path DIRECTORY\nred plugin install --catalog ID\nred plugin list\nred plugin update ID\nred plugin update --all\nred plugin disable ID\nred plugin enable ID\nred plugin remove ID [--purge]\n\nred language trust LANGUAGE_OR_PATH\nred language untrust LANGUAGE_OR_PATH\nred language check-indent FIXTURES.json`}</CodeBlock>
+        <p>Packages installed with Nix, Scoop, DEB, or RPM provide the command as <code>red-editor</code>.</p>
+      </section>
+
+      <section>
+        <h2 id="develop-lua-plugins">Develop Lua plugins</h2>
+        <p>From Red v0.13.0. Add <InlineCode language="shell">--json</InlineCode> to <code>check</code>, <code>test</code>, <code>try</code>, and <code>api</code> for a versioned envelope. See <Link href="/docs/plugins/lua">Write a Lua plugin</Link>.</p>
+        <CodeBlock language="shell">{`red plugin new PATH [--template NAME]\nred plugin check [PATH | @BUNDLED]\nred plugin test [PATH | @BUNDLED]\nred plugin try PATH [COMMAND] [NAME=VALUE...] [--args JSON] [--fixture FILE]\nred plugin api list\nred plugin api search QUERY\nred plugin api describe NAME [--example]\nred plugin api events [QUERY]\nred plugin example [NAME | @BUNDLED] [--test]\nred plugin sdk path\nred plugin sdk export [PATH]\nred plugin sdk print\nred plugin skill show NAME\nred plugin skill setup|status|remove [--dir PATH]`}</CodeBlock>
+      </section>
+
+      <section>
+        <h2 id="generate-shell-completions">Generate shell completions</h2>
+        <p>From Red v0.13.0, <InlineCode language="shell">red completions SHELL</InlineCode> prints a completion script for <code>bash</code>, <code>zsh</code>, <code>fish</code>, <code>powershell</code>, or <code>elvish</code>.</p>
+        <CodeBlock language="shell">{`# bash, with the bash-completion package installed\nmkdir -p ~/.local/share/bash-completion/completions\nred completions bash > ~/.local/share/bash-completion/completions/red\n\n# zsh: add ~/.zfunc to fpath before compinit\nmkdir -p ~/.zfunc\nred completions zsh > ~/.zfunc/_red\n\n# fish\nmkdir -p ~/.config/fish/completions\nred completions fish > ~/.config/fish/completions/red.fish`}</CodeBlock>
       </section>
     </>,
   },
@@ -962,7 +1297,7 @@ export const docPages: DocPageDefinition[] = [
 
       <section>
         <h2 id="look-up-exact-behavior">Look up exact behavior</h2>
-        <p>The versioned compatibility matrix records supported behavior, intentional differences, and items not yet supported.</p>
+        <p>The versioned compatibility matrix records supported behavior, intentional differences, and items not yet supported. If you prefer Helix keys, Red v0.13.0 and later can use them instead; see <Link href="/docs/editor/helix">Edit with Helix keys</Link>.</p>
         <p><a className="text-link" href="https://github.com/codersauce/red/blob/main/docs/VIM_COMPATIBILITY.md" target="_blank" rel="noreferrer">Open the complete compatibility matrix</a></p>
       </section>
     </>,
@@ -978,7 +1313,8 @@ export const docPages: DocPageDefinition[] = [
             <tr><td>Red doesn't start or bundled tools are missing</td><td><InlineCode language="shell">red --self-check</InlineCode></td></tr>
             <tr><td>Configuration fails to load</td><td><InlineCode language="shell">red --check-config</InlineCode></td></tr>
             <tr><td>A plugin or theme looks stale or missing</td><td><InlineCode language="shell">red --runtime-files</InlineCode></td></tr>
-            <tr><td>Codex can't start from Red</td><td><InlineCode language="shell">red --agent-check --strict</InlineCode></td></tr>
+            <tr><td>The Agent can't start Codex or Claude Code</td><td><InlineCode language="shell">red --agent-check --strict</InlineCode></td></tr>
+            <tr><td>A Lua plugin command fails</td><td><InlineCode language="shell">red plugin check PATH</InlineCode>, then <InlineCode language="red-command">:plugin-status</InlineCode></td></tr>
             <tr><td>A modified Enter shortcut doesn't arrive</td><td><InlineCode language="shell">red keys</InlineCode></td></tr>
             <tr><td>A language server doesn't respond</td><td>Confirm its executable is on <code>PATH</code>, then reopen a matching file</td></tr>
             <tr><td>A previous editor stopped with unsaved work</td><td><InlineCode language="shell">red --resume</InlineCode></td></tr>
@@ -997,7 +1333,9 @@ export const docPages: DocPageDefinition[] = [
           <li><strong>Command not found after installation:</strong> open a new terminal or add the install directory printed by the installer to <code>PATH</code>.</li>
           <li><strong>Language tools are empty:</strong> install the configured server executable. Buffer-word completion still works without a server.</li>
           <li><strong>A bundled theme or plugin behaves like an older copy:</strong> a file in your configuration directory may be shadowing the embedded asset. Check <InlineCode language="shell">red --runtime-files</InlineCode>, then remove or replace the ejected copy.</li>
-          <li><strong>An Agent prompt failed to start:</strong> update Codex, run <InlineCode language="shell">codex login</InlineCode>, then retry the preserved prompt.</li>
+          <li><strong>An Agent prompt failed to start:</strong> with Codex, update it and run <InlineCode language="shell">codex login</InlineCode>. With Claude Code, update it and run <InlineCode language="shell">claude auth status</InlineCode> or <InlineCode language="shell">claude auth login</InlineCode>. Then retry the preserved prompt.</li>
+          <li><strong>A packaged install has no <code>red</code> command:</strong> Nix, Scoop, DEB, and RPM packages install it as <InlineCode language="shell">red-editor</InlineCode>.</li>
+          <li><strong>A bundled plugin still behaves like its Husk version:</strong> an ejected <code>.hk</code> copy in your configuration directory takes precedence. Check <InlineCode language="shell">red --runtime-files</InlineCode> and remove it.</li>
           <li><strong>Shift+Enter behaves like Enter:</strong> use <kbd>Ctrl+J</kbd> for a newline and run <InlineCode language="shell">red keys</InlineCode> to see what the terminal sends.</li>
           <li><strong>A dirty file changed on disk:</strong> run <kbd>:diffdisk</kbd>; use <kbd>:e!</kbd>, <kbd>:w file</kbd>, or <kbd>:w!</kbd> only after choosing which version to keep.</li>
           <li><strong>Detach isn't available on Windows:</strong> use <InlineCode language="shell">red --resume</InlineCode> for crash recovery. Live detach and attach currently require macOS or Linux.</li>

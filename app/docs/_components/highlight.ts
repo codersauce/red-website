@@ -2,6 +2,7 @@ import { createHighlighterCoreSync } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import javascript from "@shikijs/langs/javascript";
 import json from "@shikijs/langs/json";
+import lua from "@shikijs/langs/lua";
 import powershell from "@shikijs/langs/powershell";
 import python from "@shikijs/langs/python";
 import rust from "@shikijs/langs/rust";
@@ -20,7 +21,7 @@ export type Highlighted = { code: string; lines: TokenLine[] };
 
 const highlighter = createHighlighterCoreSync({
   engine: createJavaScriptRegexEngine(),
-  langs: [javascript, json, powershell, python, rust, shellscript, toml, typescript, vimscript],
+  langs: [javascript, json, lua, powershell, python, rust, shellscript, toml, typescript, vimscript],
   themes: [githubDark, githubLight],
 });
 

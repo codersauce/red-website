@@ -154,6 +154,7 @@ footer a{text-decoration:none}
     <div class="links">
       <a href="#markdown">Markdown</a>
       <a href="#agent">Agent</a>
+      <a href="#helix">Helix</a>
       <a href="#explore">Explore</a>
       <a href="#git">Git</a>
       <a href="#sessions">Sessions</a>
@@ -205,11 +206,12 @@ footer a{text-decoration:none}
     <div class="copy">
       <div class="label"><i></i>Space A</div>
       <h2>The agent works <em>through</em> your editor.</h2>
-      <p>Codex sees what you see: open buffers, unsaved changes, the selection, and the diagnostics. Its edits go through Red's editor transactions and save paths, never behind your back.</p>
+      <p>Codex or Claude Code sees what you see: open buffers, unsaved changes, the selection, and the diagnostics. Its edits go through Red's editor transactions and save paths, never behind your back.</p>
       <ul class="facts">
         <li>Reads the live buffer, including edits you haven't saved.</li>
         <li>Changes are revision-checked and confined to the workspace.</li>
         <li>Every edit is attributed to its conversation, and you can resume it later.</li>
+        <li>Codex is the default. Set <code>agent.backend = "claude"</code> to use Claude Code instead.</li>
         <li>Select a line and press <kbd>Space i</kbd> to ask about just that. The answer is one undoable edit.</li>
       </ul>
     </div>
@@ -220,15 +222,30 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="onbone" id="explore">
+<section class="onink" id="helix">
   <div class="wrap split">
+    <div class="copy">
+      <div class="label"><i></i>editing_model</div>
+      <h2>Prefer Helix? <em>Select first.</em></h2>
+      <p>Every build includes a Helix editing mode, off by default. Turn it on and Red edits the Helix way: select, then act, with multiple selections, syntax-aware text objects, registers, and macros. CI replays it key by key against Helix 25.07.1. Vim stays the default.</p>
+      <div class="keys"><span><code>-c editing_model=helix</code></span><span><kbd>mif</kbd> inside a function</span><span><kbd>s</kbd> split into matches</span><span><kbd>c</kbd> change them all</span></div>
+    </div>
+    <figure class="slab" style="margin:0">
+      <video src="/media/a-helix.mp4" poster="/media/a-helix-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: in Helix mode, selecting a function body, splitting it into two matches, and changing both at once"></video>
+      <figcaption class="meta"><span>/let earned · x · x · mif · s self\.tokens · c · u</span><span>real time</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="onbone" id="explore">
+  <div class="wrap split flip">
     <div class="copy">
       <div class="label"><i></i>Space e</div>
       <h2>Read code <em>without</em> asking a model.</h2>
       <p>Code explore follows your cursor: the enclosing function, the name under it, its definition, and every match. Dim a function down to the calls that matter, jump to a definition, and walk the trail back. It runs on Red's own index, so it needs no language server and sends nothing anywhere.</p>
       <div class="keys"><span><kbd>Space e e</kbd> explore</span><span><kbd>Space e f</kbd> follow</span><span><kbd>Space e s</kbd> dim</span><span><kbd>Space e b</kbd> back</span></div>
     </div>
-    <figure class="slab" style="margin:0">
+    <figure class="slab tilt" style="margin:0">
       <video src="/media/a-explore.mp4" poster="/media/a-explore-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: code explore following a variable, dimming a function to its calls, and jumping to a definition and back"></video>
       <figcaption class="meta"><span>Space e e · Space e f · Space e s · Space e d · Space e b</span><span>real time</span></figcaption>
     </figure>
@@ -236,29 +253,29 @@ footer a{text-decoration:none}
 </section>
 
 <section class="onink" id="git">
-  <div class="wrap split flip">
+  <div class="wrap split">
     <div class="copy">
       <div class="label"><i></i>Space G</div>
       <h2>Stage. Commit. <em>Stay.</em></h2>
-      <p>A full Git workspace inside the editor: hunks, staging, branches, remotes, stashes, logs, and rebases. Codex can write the commit message from the staged diff.</p>
-      <div class="keys"><span><kbd>s</kbd> stage</span><span><kbd>c</kbd> commit</span><span><kbd>l</kbd> log</span><span><kbd>?</kbd> every action</span></div>
+      <p>A full Git workspace inside the editor: hunks, staging, branches, remotes, stashes, logs, and rebases. Compare any two revisions side by side and open either version read-only. Codex can write the commit message from the staged diff.</p>
+      <div class="keys"><span><code>:GitDiff main..feature</code></span><span><kbd>v</kbd> paired or unified</span><span><kbd>p</kbd> preview a side</span><span><kbd>s</kbd> stage</span></div>
     </div>
-    <figure class="slab tilt" style="margin:0">
-      <video src="/media/a-git.mp4" poster="/media/a-git-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: staging a hunk and generating a commit message in the Git workspace"></video>
-      <figcaption class="meta"><span>Space G · s · c · Generate message · :wq · l</span><span>real Codex · wait trimmed</span></figcaption>
+    <figure class="slab" style="margin:0">
+      <video src="/media/a-gitdiff.mp4" poster="/media/a-gitdiff-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: comparing main with a feature branch side by side, switching to unified rows, and previewing the new version"></video>
+      <figcaption class="meta"><span>:GitDiff main..feature · Ctrl-w o · v · v · p · :q</span><span>real time</span></figcaption>
     </figure>
   </div>
 </section>
 
 <section class="red" id="sessions">
-  <div class="wrap split">
+  <div class="wrap split flip">
     <div class="copy">
       <div class="label"><i></i>Ctrl-\</div>
       <h2>Close the terminal. <em>Keep the work.</em></h2>
       <p>Detached sessions keep buffers, plugins, language servers, and running agents alive across terminal and SSH disconnects on macOS and Linux. Crash recovery covers every platform.</p>
       <div class="keys"><span><code>red --detach=work</code></span><span><code>red --attach work</code></span></div>
     </div>
-    <figure class="slab" style="margin:0">
+    <figure class="slab tilt" style="margin:0">
       <video src="/media/a-detach.mp4" poster="/media/a-detach-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: detaching from a session with unsaved work, then attaching again"></video>
       <figcaption class="meta"><span>--detach=work · O · Ctrl-\ · --attach work</span><span>real time</span></figcaption>
     </figure>
@@ -272,10 +289,10 @@ footer a{text-decoration:none}
     <ul class="big">
       <li><b>Every mode</b><span>Normal, Insert, Visual, Visual Line, Visual Block, and Command, with a versioned Vim compatibility matrix.</span><code>ciw · dap · .</code></li>
       <li><b>Multi-cursor</b><span>Select repeated words or stack cursors vertically, then use normal operators.</span><code>Ctrl-n · Ctrl-↓</code></li>
-      <li><b>Find anything</b><span>Fuzzy files with live preview, buffers, symbols, references, and project search.</span><code>Ctrl-p · Ctrl-e</code></li>
+      <li><b>Find anything</b><span>Fuzzy files with live preview, buffers, symbols, references, and built-in project search that needs no ripgrep.</span><code>Ctrl-p · Ctrl-e</code></li>
       <li><b>Language servers</b><span>Built-in defaults for Rust, TypeScript and JavaScript, Markdown, JSON, TOML, YAML, Lua, and Fish. Tree-sitter highlighting.</span><code>gd · K</code></li>
-      <li><b>130+ themes</b><span>Bundled in the binary and previewed live as you move through the list. VS Code themes work too.</span><code>Space t</code></li>
-      <li><b>Husk plugins</b><span>An embedded plugin runtime. The file tree, search, Git, and agent are plugins too.</span><code>plugins/*.hk</code></li>
+      <li><b>130+ themes</b><span>Bundled in the binary and previewed live. Pick a light and a dark theme, and Red follows your terminal between them. VS Code themes work too.</span><code>Space t</code></li>
+      <li><b>Lua plugins</b><span>Plugins in Lua 5.5, with an SDK to look up the API and test a draft in a throwaway editor. The file tree, search, Git, and agent are plugins too.</span><code>red plugin try</code></li>
       <li><b>Safe from other tools</b><span>If something else rewrites a file you're editing, both versions are kept until you choose.</span><code>:diffdisk</code></li>
     </ul>
   </div>
@@ -289,7 +306,7 @@ footer a{text-decoration:none}
       <div class="os"><span>Homebrew</span><button class="cmd" data-copy="brew install codersauce/tap/red"><span>brew install codersauce/tap/red</span><b>copy</b></button></div>
       <div class="os"><span>Windows</span><button class="cmd" data-copy="irm https://getred.dev/install.ps1 | iex"><span>irm https://getred.dev/install.ps1 | iex</span><b>copy</b></button></div>
     </div>
-    <p class="fine">The installers verify the release checksum and run <code>red --self-check</code>. Agent features are optional and need an installed, logged-in Codex CLI. Using a coding agent? Point it at <a href="/llms.txt">getred.dev/llms.txt</a>.</p>
+    <p class="fine">The installers verify the release checksum and run <code>red --self-check</code>. Agent features are optional and need Codex CLI or Claude Code, installed and signed in. Using a coding agent? Point it at <a href="/llms.txt">getred.dev/llms.txt</a>.</p>
   </div>
   <footer class="wrap">
     <span>red · MIT · codersauce</span>

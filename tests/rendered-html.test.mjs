@@ -314,7 +314,7 @@ test("ships the favicon and social card", async () => {
 });
 
 test("ships every homepage recording and poster in the built assets", async () => {
-  const names = ["a-hero", "a-images", "a-agent", "a-explore", "a-git", "a-detach"];
+  const names = ["a-hero", "a-images", "a-agent", "a-helix", "a-explore", "a-gitdiff", "a-detach"];
   for (const name of names) {
     const [video, poster] = await Promise.all([
       readFile(new URL(`../dist/client/media/${name}.mp4`, import.meta.url)),

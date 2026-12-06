@@ -1,5 +1,76 @@
 export const releases = [
 {
+  "version": "v0.13.0",
+  "id": "release-v0-13-0",
+  "headline": "Helix editing, Claude Code in the Agent pane, and rendered Markdown",
+  "summary": "Red v0.13.0 ships an optional Helix editing mode in every build and lets the Agent pane run on Claude Code as well as Codex. Markdown documents render as you read them, and the Git workspace compares revisions side by side. Bundled plugins now run on Lua with an authoring SDK, and Red can follow your terminal between light and dark themes.",
+  "highlights": [
+    {
+      "id": "helix-editing",
+      "title": "Edit the Helix way",
+      "description": "Every Red build now includes a Helix editing mode, off by default. Set editing_model = \"helix\" in config.toml, or start Red with -c editing_model=helix, to select first and act second: multiple selections, syntax-tree selection with Alt-o and Alt-i, Helix registers, macros and the Space menu. Red checks this mode against Helix 25.07.1 key by key in CI. Vim stays the default, and nothing changes unless you opt in."
+    },
+    {
+      "id": "claude-code-agent",
+      "title": "Use Claude Code in the Agent pane",
+      "description": "Set backend = \"claude\" in the [agent] section to run the Agent pane on Claude Code 2.1.322 or newer. Red keeps the same safeguards as with Codex: it checks file revisions, attributes edits, and asks before touching a buffer with unsaved work. :AgentModel picks the model and reasoning effort, and :AgentSessions resumes earlier Claude conversations in the same workspace. Codex remains the default, and inline assist and Git commit messages still use Codex."
+    },
+    {
+      "id": "markdown-rendering",
+      "title": "Read Markdown as it renders",
+      "description": "Markdown documents show GitHub alerts, inline HTML, highlights, sized images, Mermaid diagrams as text and frontmatter tables, and reveal the source where you edit. Space o or :MarkdownOutline opens a searchable heading picker, and :ycb copies a fenced code block without its fences. HTML files and embedded HTML are highlighted with a bundled grammar."
+    },
+    {
+      "id": "git-range-diff",
+      "title": "Compare Git revisions side by side",
+      "description": ":GitDiff working, :GitDiff staged or a revision range such as :GitDiff main..feature opens a paired diff, optionally limited to paths after --. Press Tab to focus it, v to switch between paired and unified rows, and p to open a read-only preview of either version. Range views never stage or write anything; q returns to the regular dashboard."
+    },
+    {
+      "id": "lua-plugins",
+      "title": "Write plugins in Lua",
+      "description": "All bundled plugins now run on Lua 5.5, each in its own VM. Red ships an authoring SDK: red plugin api looks up calls, red plugin check, test and try exercise a draft in a disposable editor, and Red generates LuaLS types. Existing Husk plugins keep working, and the Lua versions of the bundled plugins read data their Husk versions saved."
+    },
+    {
+      "id": "terminal-themes",
+      "title": "Follow your terminal's light and dark appearance",
+      "description": "Press Space t, then Ctrl+t, to pick a light and a dark theme. Red switches between them when the terminal reports an appearance change. A new light version of the red theme is included."
+    },
+    {
+      "id": "tab-stops",
+      "title": "Set tab stops and indentation separately",
+      "description": "tabstop, shiftwidth, softtabstop, expandtab and variable stops with vartabstop can be set globally, per language, or with -c, so a file can show eight-column tabs and still indent by four. Existing indent_width settings keep working as the default."
+    },
+    {
+      "id": "scratchpads-and-filters",
+      "title": "Keep scratchpads and search filters between sessions",
+      "description": "Running red without file arguments restores unnamed scratchpads, with their undo history, cursors and splits, for the same directory. Find in Files and the file picker remember their filters per Git checkout, and Reset filters or F6 returns to the defaults."
+    }
+  ]
+},
+{
+  "version": "v0.12.0",
+  "id": "release-v0-12-0",
+  "headline": "Find in Files without ripgrep, and new ways to install Red",
+  "summary": "Red v0.12.0 bundles FFF for Find in Files, so project-wide search works on a fresh install with nothing else on PATH, and both search pickers now show which filters are on. Red can also be installed with Nix, Scoop, or a DEB or RPM package.",
+  "highlights": [
+    {
+      "id": "bundled-search",
+      "title": "Find in Files without ripgrep",
+      "description": "Space g searches with FFF built into Red instead of launching rg, so it works on a fresh install with no external tools and an empty process allowlist. A background index skips files that cannot match, ignore rules are checked on every query, and the first matching line appears as soon as it is found. On Red's own checkout on macOS, a typical search completes in 11 ms, against 22 ms with rg. Smart case, regex and literal search, and Unicode-correct jumps to the match all work as before."
+    },
+    {
+      "id": "search-filter-badges",
+      "title": "See which search filters are on",
+      "description": "When a filter changes what a picker searches, its name appears on the picker's footer line, next to the result count: +hidden and +ignored after Alt-h and Alt-i in Find in Files or Ctrl-e in the file picker, +symlinks after Alt-f, and literal when Alt-r turns regex off. Default settings show nothing, so the footer stays clear until a filter is on."
+    },
+    {
+      "id": "packages",
+      "title": "Install with Nix, Scoop, DEB, or RPM",
+      "description": "nix run github:codersauce/red runs Red from its flake on Linux and Apple Silicon macOS. On Windows, scoop bucket add codersauce https://github.com/codersauce/red and then scoop install codersauce/red-editor. Each release now includes DEB and RPM packages for x86-64 Linux. These packages install the command as red-editor, so it does not clash with the red command from GNU ed."
+    }
+  ]
+},
+{
   "version": "v0.11.1",
   "id": "release-v0-11-1",
   "headline": "Faster cursor movement, and Markdown images that stay put",

@@ -33,7 +33,7 @@ export const docPages: DocPageDefinition[] = [
         <ul>
           <li>macOS · <a className="text-link" href={desktop.appleSilicon}>Apple Silicon</a> or <a className="text-link" href={desktop.macIntel}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
           <li><a className="text-link" href={desktop.windowsX64}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
-          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.15.1 build requires glibc 2.43 or later. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
+          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.16.0 build requires glibc 2.43 or later. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
         </ul>
         <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. To update Revide, download the new package.</p>
       </section>
@@ -478,7 +478,7 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="use-a-language-server">Use a language server</h2>
         <p>Red starts a configured server after you open a matching file. The built-in defaults cover Rust, Fish, Markdown, JavaScript and TypeScript, JSON, TOML, YAML, and Lua; those server executables must be installed separately and available on <code>PATH</code>. Red includes its own server for <code>.hk</code> and <code>.husk</code> files.</p>
         <div className="docs-key-grid">
-          <div><kbd>K</kbd><span>Show hover documentation</span></div>
+          <div><kbd>K</kbd><span>Preview documentation, then press K again to focus it</span></div>
           <div><kbd>gd</kbd><span>Go to definition</span></div>
           <div><kbd>Ctrl-Space</kbd><span>Request completion</span></div>
           <div><kbd>Ctrl-k</kbd><span>Show signature help</span></div>
@@ -489,6 +489,8 @@ export const docPages: DocPageDefinition[] = [
           <div><kbd>Space r</kbd><span>Rename a symbol</span></div>
           <div><kbd>Space f</kbd><span>Format the current document</span></div>
         </div>
+        <p>Inside a focused hover, use <kbd>j</kbd> or <kbd>k</kbd> to select a type and <kbd>Enter</kbd> to jump to its definition. Press <kbd>Ctrl-o</kbd> to return. If there are no links, Red requests type definitions when the server supports them. Scroll with <kbd>Ctrl-d</kbd> and <kbd>Ctrl-u</kbd> or close with <kbd>Esc</kbd>.</p>
+        <p>If rustup reports that your project’s toolchain lacks rust-analyzer, select the issue in <kbd>:messages</kbd>. Press <kbd>i</kbd> to review the command and <kbd>Y</kbd> to install the component. Red retries failed servers after installation. To copy the command instead, press <kbd>y</kbd> on the issue.</p>
       </section>
 
       <section>
@@ -496,6 +498,7 @@ export const docPages: DocPageDefinition[] = [
         <p>Completion combines words from open buffers with candidates from the active language server. Use the arrow keys or <kbd>Ctrl-n</kbd>/<kbd>Ctrl-p</kbd> to choose an item, <kbd>Tab</kbd> or <kbd>Enter</kbd> to accept it, and <kbd>Ctrl-e</kbd> to close the menu.</p>
         <p>Red formats supported documents when saving and reindents pasted code by default. Disable either behavior without disabling explicit formatting:</p>
         <CodeBlock language="toml">{`[formatting]\non_save = false\non_paste = false`}</CodeBlock>
+        <p>If formatting fails during a save and the buffer has not changed, Red saves the unformatted text and displays a warning. Formatting manually with <kbd>Space f</kbd> does not save the file.</p>
         <p>When format-on-save is pending, <kbd>:wq</kbd> waits for the save before exiting. Red stays open if the save fails or the buffer changes during formatting.</p>
       </section>
 

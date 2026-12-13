@@ -1,5 +1,28 @@
 export const releases = [
 {
+  "version": "v0.16.0",
+  "id": "release-v0-16-0",
+  "headline": "Explore types from documentation",
+  "summary": "In Red and Revide, press K twice to explore the types in a signature. You can also install a missing rust-analyzer from Messages and save unfinished code when formatting fails.",
+  "highlights": [
+    {
+      "id": "hover-navigation",
+      "title": "Jump to a type from documentation",
+      "description": "Press K to preview documentation and K again to focus it. Select a type with j or k, press Enter to jump and use Ctrl-o to return. If the hover has no links, Red asks the language server for type definitions when supported."
+    },
+    {
+      "id": "rust-analyzer-install",
+      "title": "Install rust-analyzer for the right toolchain",
+      "description": "When rustup reports a missing rust-analyzer component, select the issue in :messages. Press i to review the command and Y to install it, or y to copy the command. After installation, Red retries failed servers with your current edits."
+    },
+    {
+      "id": "save-unformatted",
+      "title": "Save unfinished code",
+      "description": "If format on save fails and the buffer is still current, Red saves the unformatted text and warns you. Manual formatting never saves the file. Code action errors and empty results stay visible after the picker closes."
+    }
+  ]
+},
+{
   "version": "v0.15.1",
   "id": "release-v0-15-1",
   "headline": "Reopen projects and get language tools working in Revide",

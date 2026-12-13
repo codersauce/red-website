@@ -1,5 +1,28 @@
 export const releases = [
 {
+  "version": "v0.15.1",
+  "id": "release-v0-15-1",
+  "headline": "Reopen projects and get language tools working in Revide",
+  "summary": "Revide reopens your last project and lets you switch folders in the same window. On macOS, desktop launches find tools from your shell and signed builds can load approved grammar packs.",
+  "highlights": [
+    {
+      "id": "revide-mac-languages",
+      "title": "Use your language tools from Finder",
+      "description": "Revide checks your login shell for development tools such as Cargo. The signed macOS app can load native grammars you approved in Red. Replacing a grammar still requires fresh approval."
+    },
+    {
+      "id": "revide-reopen",
+      "title": "Reopen the last project",
+      "description": "Launch Revide without a path to reopen your last project when workspace history is enabled. Press ⌘⇧W on macOS or Ctrl+Shift+W on Windows and Linux to return to the chooser. Pass a dot as the path to open the current folder."
+    },
+    {
+      "id": "language-diagnostics",
+      "title": "Find out why navigation failed",
+      "description": "Check :messages for the server error and :config-diagnostics for the affected language and grammar. After fixing a missing executable, run :languages reload to retry."
+    }
+  ]
+},
+{
   "version": "v0.15.0",
   "id": "release-v0-15-0",
   "headline": "Meet Revide, Red’s desktop preview",

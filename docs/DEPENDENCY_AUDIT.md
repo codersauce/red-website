@@ -1,5 +1,21 @@
 # Website dependency audit
 
+## Red v0.15.0
+
+The release build uses Next.js 16.4.5 and matching React, React DOM and
+React Server Components packages at 19.2.9. The server renderer ships in the
+Worker even though it is a development dependency. The lockfile also updates
+ESLint's cross-spawn to 7.1.2.
+
+The production audit reported zero findings. The full audit reported 25
+(12 high, 11 moderate, 2 low). The development server, build and lint findings
+described below still need toolchain maintenance. This site serves prebuilt OG
+images and uses Cloudflare Images for transformations. It does not generate
+OG images from request data. The Vinext finding follows the optional image
+generation dependency chain through @vercel/og and Satori.
+
+## Previous assessment
+
 Checked on 2026-10-23 for the Red v0.10.0 website update. Rerun the audits before
 publication; advisory counts are a snapshot.
 

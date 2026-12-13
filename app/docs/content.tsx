@@ -10,7 +10,7 @@ import AgentDocs from "./_components/AgentDocs";
 import ForAgents from "./_components/ForAgents";
 import JsonRpcGuide from "./_components/JsonRpcGuide";
 import { docMetadata, type DocMetadata } from "./manifest";
-import { installerSourceCommit } from "../installers.generated";
+import { installerSourceCommit, releaseVersion } from "../installers.generated";
 export { docNavigation, type DocPageId } from "./manifest";
 
 export type DocPageDefinition = DocMetadata & {
@@ -25,6 +25,14 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="choose-an-installation-method">Choose an installation method</h2>
         <p>The install scripts support Apple Silicon and Intel Macs, x86-64 glibc Linux, and 64-bit x86-64 Windows. Homebrew is also available on macOS and Linux. From Red v0.12.0, Nix, Scoop, and DEB and RPM packages are available too; see <a className="text-link" href="#install-with-a-package-manager">Install with a package manager</a>.</p>
         <HighlightedInstallPicker origin={origin} wide />
+        <h3 id="revide">Revide desktop preview</h3>
+        <p>Revide runs Red in a native window. Download one package below. No separate terminal editor installation is required.</p>
+        <ul>
+          <li>macOS · <a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-aarch64-apple-darwin.zip`}>Apple Silicon</a> or <a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-x86_64-apple-darwin.zip`}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
+          <li><a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-x86_64-pc-windows-msvc-setup.exe`}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
+          <li><a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-x86_64-unknown-linux-gnu.tar.gz`}>Linux x86_64 archive</a>. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
+        </ul>
+        <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. To update Revide, download the new package.</p>
       </section>
 
       <section>
@@ -496,9 +504,11 @@ export const docPages: DocPageDefinition[] = [
       </section>
 
       <section>
+        <h2 id="python">Python and filetype detection</h2>
+        <p>Red and Revide use filenames, paths and file contents to identify filetypes. Python scripts and type stubs have built-in highlighting and indentation from v0.15.0. Install Pyright and put <code>pyright-langserver</code> on your PATH for completion and diagnostics. Run <kbd>:languages reload</kbd> to pick it up. Black formatting is opt-in.</p>
         <h2 id="install-a-language-pack">Install a language pack</h2>
         <p>Open <strong>Language packs</strong> from the command palette, or use the CLI:</p>
-        <CodeBlock language="shell">{`red plugin catalog\nred plugin install --catalog go-language\nred plugin install --catalog python-language --trust-native-grammars`}</CodeBlock>
+        <CodeBlock language="shell">{`red plugin catalog\nred plugin install --catalog go-language`}</CodeBlock>
         <p>Native Tree-sitter grammars execute inside the editor. Installing a pack doesn't approve them automatically; trust only the exact verified grammar bytes you intend to load.</p>
         <CodeBlock language="shell">{`red language trust LANGUAGE_ID\nred language untrust LANGUAGE_ID`}</CodeBlock>
       </section>
@@ -731,7 +741,7 @@ export const docPages: DocPageDefinition[] = [
         <CodeBlock language="shell">{`claude auth login\nred --agent-check --strict -c agent.backend=claude\nred -c agent.backend=claude`}</CodeBlock>
         <p>To keep the choice, add it to <code>config.toml</code> and restart Red:</p>
         <CodeBlock language="toml">{`[agent]\nbackend = "claude"\n# claude_command = "/absolute/path/to/claude"`}</CodeBlock>
-        <p><InlineCode language="shell">red --agent-check</InlineCode> checks the selected executable and version offline. If a prompt fails to sign in, run <InlineCode language="shell">claude auth status</InlineCode>. Red uses the CLI&apos;s login or inherited API credentials. From your Claude user settings it forwards only <code>apiKeyHelper</code>, <code>env</code>, and <code>model</code>. User and project hooks are disabled; managed organization settings still apply.</p>
+        <p><InlineCode language="shell">red --agent-check</InlineCode> checks the selected executable and version offline. If a prompt fails to sign in, run <InlineCode language="shell">claude auth status</InlineCode>. Red uses the CLI&apos;s login or inherited API credentials. Claude Code uses its configured tools, hooks and MCP servers. Configure permissions in Claude Code.</p>
         <p>The <code>command</code>, <code>args</code>, <code>env</code>, <code>enabled_mcp_servers</code>, and <code>enabled_codex_features</code> agent settings apply to Codex only.</p>
       </section>
 
@@ -741,11 +751,11 @@ export const docPages: DocPageDefinition[] = [
           <li><span>1</span><div><strong>Open Agent.</strong><p>Press <kbd>Space A</kbd> or run <kbd>:Agent</kbd>.</p></div></li>
           <li><span>2</span><div><strong>Write the request.</strong><p>Press <kbd>Enter</kbd> to send. Use <kbd>Alt+Enter</kbd>, <kbd>Shift+Enter</kbd>, or <kbd>Ctrl+J</kbd> for a newline.</p></div></li>
           <li><span>3</span><div><strong>Follow the work.</strong><p>The transcript streams the response and groups tool activity for the turn. Press <kbd>Ctrl-c</kbd> to interrupt.</p></div></li>
-          <li><span>4</span><div><strong>Inspect the result.</strong><p>Agent file writes pass through Red's revision-checked editor tools and are saved to disk. Use <kbd>:AgentHistory</kbd> to inspect attributed transactions.</p></div></li>
+          <li><span>4</span><div><strong>Inspect the result.</strong><p>Expand Activity to check command output. Use <kbd>:AgentHistory</kbd> to inspect attributed transactions.</p></div></li>
         </ol>
         <p>Press <kbd>Alt+m</kbd> in the Agent pane or run <kbd>:AgentModel</kbd> to choose the model and reasoning effort for that conversation. This works with both providers. With Codex, it doesn't change your global Codex settings.</p>
         <p>The pane docks on the left, between the file tree and the editor, and sizes itself to the terminal. On a terminal too narrow to share, it covers the screen while you use it. With the pane focused, <kbd>Ctrl-w L</kbd> moves it to the right; Red remembers the side for each workspace. The row under the composer lists <kbd>Alt-s</kbd> sessions, <kbd>Alt-n</kbd> new, and <kbd>Alt-c</kbd> clear.</p>
-        <p>When the agent edits a file you've changed but not saved, Red asks before saving your changes. With Claude Code, you can apply the edit without saving, apply and save, or decline it. Agent edits change only the lines they need, so your cursor stays on its text, and one <kbd>u</kbd> undoes the whole edit.</p>
+        <p>When the agent uses Red’s editor tools to edit a file you've changed but not saved, Red asks before saving your changes. With Claude Code, you can apply the edit without saving, apply and save, or decline it. Edits through Red change only the lines they need, so your cursor stays on its text, and one <kbd>u</kbd> undoes the whole edit.</p>
       </section>
 
       <section>
@@ -774,8 +784,9 @@ export const docPages: DocPageDefinition[] = [
 
       <section>
         <h2 id="understand-the-boundary">Understand the boundary</h2>
-        <p>Codex threads run with a read-only Codex sandbox, and Claude Code runs with its native tools and hooks disabled. Neither has a native shell or direct file-edit path. Red supplies bounded tools for workspace files, open-buffer state, diagnostics, navigation, annotations, and revision-checked edits. Reads use the latest Red buffer contents, including unsaved changes.</p>
-        <p>Paths must remain inside the physical workspace. Red rejects traversal, symlinks, special files, protected paths, stale revisions, and unsafe writes. Secret-like paths are excluded unless you set <InlineCode language="toml">allow_sensitive_paths = true</InlineCode> under <InlineCode language="toml">[agent]</InlineCode>.</p>
+        <p>From v0.14.0, the Agent pane uses native Codex by default. Red asks you to trust the workspace before the first native session. Check the installed Codex sandbox and approval settings. Permitted commands can run without prompting. Start with <code>red -c agent.native_codex=false</code> for editor-only Codex sessions.</p>
+        <p>Save before running tests. Native commands and patches use files on disk and can change them outside Red’s undo history, Follow and Changes. Review external changes before saving. Inline assist remains restricted to a read-only Codex session and Red’s edit review.</p>
+        <p>Red’s editor tools read the latest buffer contents and check revisions before applying edits. Their workspace and sensitive-path restrictions do not apply to native commands.</p>
         <p>Configured Codex MCP servers and Codex features are disabled unless you name them in <code>enabled_mcp_servers</code> or <code>enabled_codex_features</code>.</p>
       </section>
 

@@ -1,5 +1,79 @@
 export const releases = [
 {
+  "version": "v0.15.0",
+  "id": "release-v0-15-0",
+  "headline": "Meet Revide, Red’s desktop preview",
+  "summary": "Open a project from your desktop and keep your Red keybindings, plugins and workspace layout. Revide runs Red in a native window on macOS, Windows and Linux. No separate Red installation is required.",
+  "highlights": [
+    {
+      "id": "revide-desktop",
+      "title": "Choose a workspace in Revide",
+      "description": "Download the Revide package for your platform. Launch it from the desktop to search recent projects by path or Git branch, or drop a folder onto the window. Both Apple Silicon and Intel Mac builds are signed and notarized."
+    },
+    {
+      "id": "python",
+      "title": "Edit Python without a language pack",
+      "description": "Red and Revide include Python highlighting and indentation for scripts and type stubs. Install Pyright for completion and diagnostics. Black formatting remains opt-in."
+    },
+    {
+      "id": "filetype-detection",
+      "title": "Recognize files without extensions",
+      "description": "Red and Revide use filenames, paths and file contents to identify more filetypes. An extensionless Ghostty config with a leading comment can now get configuration highlighting."
+    },
+    {
+      "id": "vim-numbers",
+      "title": "Adjust numbers in Vim mode",
+      "description": "Press Ctrl-A to increment a number or Ctrl-X to decrement it. To turn a column of zeros into a numbered list, select the lines in Visual mode and press g followed by Ctrl-A. One undo restores the whole selection."
+    },
+    {
+      "id": "agent-review",
+      "title": "Review agent edits more accurately",
+      "description": "Follow, Changes and Agent History agree on line counts when an agent creates a file. Review links reach the last line even when the file has no trailing newline."
+    }
+  ]
+},
+{
+  "version": "v0.14.0",
+  "id": "release-v0-14-0",
+  "headline": "Run tests with Claude Code and Codex inside Red",
+  "summary": "Ask Claude Code or Codex to run a failing test, fix the bug and run it again. Expand Activity to see the command output, or turn on Follow to watch edits as they happen in Red.",
+  "highlights": [
+    {
+      "id": "claude-code-commands",
+      "title": "Run commands with Claude Code",
+      "description": "Start Red with red -c agent.backend=claude and press Space A to ask Claude Code to run your tests. Red uses your installed Claude Code CLI, including its tools, hooks and permission settings. Expand Activity to inspect command output."
+    },
+    {
+      "id": "native-codex",
+      "title": "Run Codex commands in trusted workspaces",
+      "description": "Native Codex is now the default. Red asks for workspace trust before the first native session. Commands follow your Codex policy and can change files outside editor undo. For editor-only sessions, set native_codex = false under [agent]."
+    },
+    {
+      "id": "follow-edits",
+      "title": "Follow edits without losing your place",
+      "description": "Press Alt-f to follow edits made through Red without moving your cursor. Jump to edited lines from Changes or use :AgentHistory to review and revert editor edits. Native tools work on saved files outside that history."
+    },
+    {
+      "id": "neotree-file-workspace",
+      "title": "Open the file tree for another project",
+      "description": "When the current file belongs to another project, use :NeoTreeFileWorkspace to reveal it in that project’s tree. Ctrl-e still opens the session tree."
+    }
+  ]
+},
+{
+  "version": "v0.13.1",
+  "id": "release-v0-13-1",
+  "headline": "Helix jump history and plugin skills for Claude Code",
+  "summary": "Red records more jumps in Helix mode and makes plugin authoring skills available to Claude Code.",
+  "highlights": [
+    {
+      "id": "helix-jumps",
+      "title": "Return to earlier locations",
+      "description": "The jumplist now tracks link, pane and alternate-buffer jumps in Helix mode."
+    }
+  ]
+},
+{
   "version": "v0.13.0",
   "id": "release-v0-13-0",
   "headline": "Helix editing, Claude Code in the Agent pane, and rendered Markdown",

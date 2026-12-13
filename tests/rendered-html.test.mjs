@@ -38,13 +38,14 @@ function pngDimensions(bytes) {
   };
 }
 
-async function render(path = "/", origin = "https://getred.dev") {
+async function render(path = "/", origin = "https://getred.dev", method = "GET") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${Math.random()}`);
   const { default: worker } = await import(workerUrl.href);
   const url = new URL(path, origin);
   return worker.fetch(
     new Request(url, {
+      method,
       headers: {
         accept: "text/html",
         "x-forwarded-host": url.host,
@@ -56,7 +57,43 @@ async function render(path = "/", origin = "https://getred.dev") {
   );
 }
 
-test("serves direction A at the root and keeps docs and releases", async () => {
+test("offers the same Revide downloads on the homepage and in the install guide", async () => {
+  const html = await (await render()).text();
+  const guide = await (await render("/docs/getting-started/install")).text();
+  assert.doesNotMatch(html, /\{\{\w+\}\}/);
+  assert.match(html, /href="\/docs\/getting-started\/install#revide"/);
+  assert.match(guide, /id="revide"/);
+  assert.match(guide, /href="\/#revide"/);
+  assert.match(html, /id="revide"/);
+  const packages = source => [...source.matchAll(/href="(https:\/\/github\.com\/codersauce\/red\/releases\/download\/[^"]+\/revide-[^"]+)"/g)]
+    .map(match => match[1]).sort();
+  assert.equal(new Set(packages(html)).size, 4);
+  assert.deepEqual(packages(html), packages(guide));
+  for (const url of packages(html)) assert.ok(url.includes(`/download/${publishedVersion}/`));
+
+  const head = await render("/", "https://getred.dev", "HEAD");
+  assert.equal(head.status, 200);
+  assert.match(head.headers.get("content-type") ?? "", /^text\/html\b/i);
+  assert.equal(await head.text(), "");
+});
+
+test("preserves direct links to the recordings, cursor effects and guides", async () => {
+  const html = await (await render()).text();
+  const names = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  const ids = new Set(names);
+  assert.equal(ids.size, names.length, "homepage IDs must be unique");
+  for (const name of ["editing", "markdown", "agent", "helix", "explore", "git", "sessions", "motion", "install"]) {
+    assert.ok(ids.has(name), name);
+    assert.ok(html.includes(`href="#${name}"`), name);
+  }
+  const docs = new Set(docManifest.map(page => page.href));
+  for (const [, path] of html.matchAll(/href="(\/docs[^"#]*)/g)) assert.ok(docs.has(path), path);
+  for (const [, fragment] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(fragment), fragment);
+  const effects = [...html.matchAll(/data-effect="([^"]+)"/g)].map(match => match[1]).sort();
+  assert.deepEqual(effects, ["pixiedust", "railgun", "ripple", "sonicboom", "torpedo", "wireframe"]);
+});
+
+test("serves the terminal and desktop homepage and keeps docs and releases", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -329,6 +366,26 @@ test("ships every homepage recording and poster in the built assets", async () =
     assert.ok(video.byteLength > 100_000, name);
     assert.ok(poster.byteLength > 5_000, name);
   }
+});
+
+test("ships the launch film with on-demand playback, captions and local artwork", async () => {
+  const html = await (await render()).text();
+  const film = html.match(/<dialog id="film"[\s\S]*?<\/dialog>/)?.[0] ?? "";
+  assert.match(film, /<video [^>]*preload="none"[^>]*controls/);
+  assert.doesNotMatch(film, /autoplay/);
+  assert.match(film, /data-src="\/media\/launch\/revide\.mp4"/);
+  assert.match(film, /<track kind="captions" src="\/media\/launch\/revide\.en\.vtt"/);
+  const root = new URL("../dist/client/", import.meta.url);
+  const video = await readFile(new URL("media/launch/revide.mp4", root));
+  assert.equal(video.toString("ascii", 4, 8), "ftyp");
+  const captions = await readFile(new URL("media/launch/revide.en.vtt", root), "utf8");
+  assert.match(captions, /^WEBVTT/);
+  assert.match(captions, /Fight back with Revide!/);
+  assert.match(captions, /six cursor effects/);
+  for (const [, path] of html.matchAll(/(?:src|href|poster)="\/(media\/launch\/[^"]+|fonts\/[^"]+)"/g)) {
+    await access(new URL(path, root));
+  }
+  for (const file of ["home.css", "home.js", "cursor-preview.js"]) await access(new URL(file, root));
 });
 
 test("ships checksum-verifying installers at stable public paths", async () => {

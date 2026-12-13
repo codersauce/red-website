@@ -11,7 +11,10 @@ import ForAgents from "./_components/ForAgents";
 import JsonRpcGuide from "./_components/JsonRpcGuide";
 import { docMetadata, type DocMetadata } from "./manifest";
 import { installerSourceCommit, releaseVersion } from "../installers.generated";
+import { revideDownloads } from "../install-methods";
 export { docNavigation, type DocPageId } from "./manifest";
+
+const desktop = revideDownloads(releaseVersion);
 
 export type DocPageDefinition = DocMetadata & {
   render: (context: { origin: string }) => ReactNode;
@@ -28,9 +31,9 @@ export const docPages: DocPageDefinition[] = [
         <h3 id="revide">Revide desktop preview</h3>
         <p>Revide runs Red in a native window. Download one package below. No separate terminal editor installation is required.</p>
         <ul>
-          <li>macOS · <a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-aarch64-apple-darwin.zip`}>Apple Silicon</a> or <a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-x86_64-apple-darwin.zip`}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
-          <li><a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-x86_64-pc-windows-msvc-setup.exe`}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
-          <li><a className="text-link" href={`https://github.com/codersauce/red/releases/download/${releaseVersion}/revide-x86_64-unknown-linux-gnu.tar.gz`}>Linux x86_64 archive</a>. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
+          <li>macOS · <a className="text-link" href={desktop.appleSilicon}>Apple Silicon</a> or <a className="text-link" href={desktop.macIntel}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
+          <li><a className="text-link" href={desktop.windowsX64}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
+          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.15.0 build requires glibc 2.43 or later. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
         </ul>
         <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. To update Revide, download the new package.</p>
       </section>

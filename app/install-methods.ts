@@ -1,5 +1,15 @@
 export type InstallMethod = "homebrew" | "unix" | "windows";
 
+export function revideDownloads(version: string) {
+  const base = `https://github.com/codersauce/red/releases/download/${version}/revide-`;
+  return {
+    appleSilicon: base + "aarch64-apple-darwin.zip",
+    macIntel: base + "x86_64-apple-darwin.zip",
+    windowsX64: base + "x86_64-pc-windows-msvc-setup.exe",
+    linuxX64: base + "x86_64-unknown-linux-gnu.tar.gz",
+  };
+}
+
 export interface InstallMethodDetails {
   label: string;
   command: string;

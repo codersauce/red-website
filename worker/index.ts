@@ -3,7 +3,24 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import { handleMarkdownRequest } from "./docs-markdown";
 import { handleDocumentationNegotiation } from "./docs-negotiation";
-import homepageHtml from "./design-a.html?raw";
+import { releaseVersion } from "../app/installers.generated";
+import { installMethods, revideDownloads } from "../app/install-methods";
+import { canonicalOrigin } from "../app/public-origin";
+import { themeScript } from "../app/theme";
+import homepageTemplate from "./design-a.html?raw";
+
+// The same packages and commands appear in the install guide. Only interpolate
+// build-time values here, never the host or any other part of the request.
+const commands = installMethods(canonicalOrigin);
+const homepageValues: Record<string, string> = {
+  release: releaseVersion,
+  theme: themeScript,
+  unix: commands.unix.command,
+  homebrew: commands.homebrew.command,
+  windows: commands.windows.command,
+  ...revideDownloads(releaseVersion),
+};
+const homepageHtml = homepageTemplate.replace(/\{\{(\w+)\}\}/g, (placeholder, key) => homepageValues[key] ?? placeholder);
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };

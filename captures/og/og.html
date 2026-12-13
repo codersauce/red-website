@@ -1,30 +1,97 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<title>red social card</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@500&display=swap">
+<title>Red — social card</title>
 <style>
-/* 1200×630 social card for Direction A. Rendered by render.sh. Text stays
-   inside a 48px safe margin because some feeds crop to 2:1. */
-:root{--red:#D7182A;--deep:#8E0E1A;--ink:#0C0B0B;--bone:#FFF3EE}
-*{box-sizing:border-box}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--red)}
-body{position:relative;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
-.word{position:absolute;left:40px;top:24px;margin:0;font-weight:900;font-variation-settings:"wdth" 125;font-size:300px;line-height:.9;letter-spacing:-.065em;display:flex;align-items:baseline}
-.cur{display:inline-block;width:.055em;height:.79em;background:var(--bone);margin-left:.07em;border-radius:.03em;position:relative;top:.05em}
-.claim{position:absolute;left:52px;bottom:52px;margin:0;font-weight:850;font-variation-settings:"wdth" 72;font-size:62px;line-height:.9;text-transform:uppercase}
-.claim em{font-style:normal;color:var(--bone)}
-.slab{position:absolute;right:-70px;bottom:-60px;width:640px;aspect-ratio:16/9;border-radius:10px;background:#101014 center/cover no-repeat;box-shadow:16px 16px 0 var(--deep);transform:rotate(-3deg)}
-.url{position:absolute;right:52px;top:48px;font:500 22px/1 "DM Mono",monospace;letter-spacing:.02em}
+  @font-face {
+    font-family: Wordmark;
+    src: url(../../public/fonts/archivo-latin.woff2);
+    font-variation-settings: "wdth" 125, "wght" 900;
+  }
+  @font-face {
+    font-family: Heading;
+    src: url(../../public/fonts/archivo-latin.woff2);
+    font-variation-settings: "wdth" 100, "wght" 820;
+  }
+  @font-face {
+    font-family: Label;
+    src: url(../../public/fonts/dm-mono-medium.woff2);
+  }
+  body { margin: 0; overflow: hidden }
+  canvas { display: block }
 </style>
-</head>
-<body>
-  <h1 class="word">red<span class="cur"></span></h1>
-  <span class="url">getred.dev</span>
-  <div class="slab" style="background-image:url('../../public/media/a-agent.png')"></div>
-  <p class="claim">Vim keys.<br><em>Agent inside.</em><br>One binary.</p>
-</body>
+<canvas width="1200" height="630" aria-label="Red. One editor. Terminal or desktop."></canvas>
+<script type="module">
+  // Keep the card self-contained so captures/og/render.sh also works offline.
+  const canvas = document.querySelector("canvas");
+  const pen = canvas.getContext("2d");
+  const [terminal, desktop, escape] = await Promise.all(
+    ["terminal", "desktop", "escape"].map(async key => {
+      const image = new Image();
+      image.src = "../../public/media/launch/key-" + key + ".webp";
+      await image.decode();
+      return image;
+    })
+  );
+  await Promise.all(["Wordmark", "Heading", "Label"].map(face => document.fonts.load("24px " + face)));
+
+  const ink = "#100e10", red = "#d7182a";
+  const glow = pen.createRadialGradient(902, 343, 0, 902, 343, 550);
+  glow.addColorStop(0, "#ffc6b5");
+  glow.addColorStop(1, "#fff4ed");
+  pen.fillStyle = glow;
+  pen.fillRect(0, 0, canvas.width, canvas.height);
+  for (let i = 1; i <= 21; i++) {
+    pen.strokeStyle = "rgba(183,24,44," + 0.21 * Math.min(1, (22 - i) / 11) + ")";
+    pen.beginPath();
+    pen.arc(891, 296, 18 * i, 0, Math.PI * 2);
+    pen.stroke();
+  }
+
+  function key(image, x, y, width) {
+    const height = width * image.height / image.width;
+    pen.save();
+    pen.translate(x + width * 0.53, y + height * 1.07);
+    pen.scale(1, 0.22);
+    const shadow = pen.createRadialGradient(0, 0, 0, 0, 0, width * 0.62);
+    shadow.addColorStop(0, "#41132069");
+    shadow.addColorStop(1, "#41132000");
+    pen.fillStyle = shadow;
+    pen.fillRect(-width, -width, width * 2, width * 2);
+    pen.restore();
+    pen.shadowColor = "#38101924";
+    pen.shadowBlur = 28;
+    pen.shadowOffsetY = 14;
+    pen.drawImage(image, x, y, width, height);
+  }
+  key(terminal, 606, 177, 267);
+  key(desktop, 819, 81, 334);
+  key(escape, 783, 404, 126);
+
+  pen.shadowColor = "transparent";
+  pen.font = "240px Wordmark";
+  pen.fontKerning = "none";
+  pen.letterSpacing = "-13px";
+  pen.fillStyle = ink;
+  pen.fillText("red", 50, 277);
+  pen.fillStyle = red;
+  pen.beginPath();
+  pen.roundRect(70 + pen.measureText("red").width, 100, 13, 190, 7);
+  pen.fill();
+
+  pen.font = "52px Heading";
+  pen.fontKerning = "normal";
+  pen.letterSpacing = "-2.5px";
+  pen.fillStyle = ink;
+  pen.fillText("One editor.", 60, 389);
+  let x = 60;
+  for (const word of ["Terminal ", "or", " desktop."]) {
+    pen.fillStyle = word === "or" ? red : ink;
+    pen.fillText(word, x, 443);
+    x += pen.measureText(word).width;
+  }
+  pen.font = "23px Label";
+  pen.letterSpacing = "0px";
+  pen.fillText("getred.dev", 64, 554);
+</script>
 </html>

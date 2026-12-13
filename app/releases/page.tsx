@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FiArrowRight, FiExternalLink } from "react-icons/fi";
 import ReleaseVersion from "../components/ReleaseVersion";
-import { SiteFooter, SiteNav } from "../components/SiteChrome";
+import { HomeLink, SiteFooter, SiteNav } from "../components/SiteChrome";
 import { releaseVersion } from "../installers.generated";
 import { releases } from "../release-content";
 
@@ -65,7 +65,7 @@ export default function ReleasesPage() {
             <li><strong>Vim-style modal editing.</strong> Use familiar motions, operators, text objects, splits, macros, and registers.</li>
             <li><strong>A complete developer workspace.</strong> Language-server integration, project search, Git, themes, Tree-sitter, and plugins ship in one Rust binary.</li>
           </ul>
-          <Link className="text-link" href="/#install">Install the published release <FiArrowRight className="inline-icon arrow-icon" aria-hidden="true" /></Link>
+          <HomeLink className="text-link" section="install">Install the published release <FiArrowRight className="inline-icon arrow-icon" aria-hidden="true" /></HomeLink>
         </section>
 
         <section id="release-notes">

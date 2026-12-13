@@ -3,6 +3,7 @@ import { Archivo, DM_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { releaseVersion } from "./installers.generated";
 import { canonicalOrigin, resolvePublicOrigin } from "./public-origin";
+import { themeScript } from "./theme";
 import "./globals.css";
 
 // The homepage's faces. Archivo's width axis condenses headings like the homepage, at a calmer size.
@@ -11,25 +12,25 @@ const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["40
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
-  const socialImage = `${resolvePublicOrigin(requestHeaders)}/og.png?v=4`;
+  const socialImage = `${resolvePublicOrigin(requestHeaders)}/og.png?v=5`;
 
   return {
     metadataBase: new URL(canonicalOrigin),
-    title: "red — the modal editor for the agent era",
-    description: "Vim-style terminal editor with an optional Helix mode, a Codex or Claude Code agent pane, focused inline assistance, language intelligence, Git, and one self-contained Rust binary.",
+    title: "Red — A modal editor for terminal and desktop",
+    description: "Run Red in your terminal or open Revide on your desktop. Edit with Vim or Helix keys, work with Git, and follow Codex or Claude Code in your editor.",
     alternates: { canonical: "/" },
-    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+    icons: { icon: "/media/launch/revide.svg", shortcut: "/media/launch/revide.svg" },
     other: { "theme-color": "#fdfcfb" },
     openGraph: {
-      title: "red — the modal editor for the agent era",
-      description: "Vim muscle memory. Editor-aware Codex and Claude Code agents. One self-contained Rust binary.",
+      title: "Red — A modal editor for terminal and desktop",
+      description: "Vim keys by default, Helix mode on demand, and an optional coding agent. Meet Revide, Red in a native window.",
       type: "website",
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "Red modal editor with editor-aware agent workflows" }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: "Red’s wordmark with sculpted terminal and Revide keycaps." }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "red — the modal editor for the agent era",
-      description: "Vim muscle memory, an editor-aware Codex or Claude Code agent, and focused inline assistance.",
+      title: "Red — A modal editor for terminal and desktop",
+      description: "Try Red in your terminal or on your desktop with Revide.",
       images: [socialImage],
     },
   };
@@ -46,11 +47,10 @@ const structuredData = {
   downloadUrl: "https://github.com/codersauce/red/releases/latest",
   license: "https://github.com/codersauce/red/blob/main/LICENSE",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  description: "Vim-style modal terminal editor with an optional Helix mode, Codex or Claude Code agent conversations, focused inline assistance, language servers, Git, and Tree-sitter. Built in Rust.",
+  description: "A modal editor for terminal and desktop with Vim and Helix keys, built-in Git, language servers, and optional coding agents. Built in Rust.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const themeScript = `(function(){try{var s=localStorage.getItem("red-color-theme");var t=s==="light"||s==="dark"?s:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}catch(e){}})();`;
   return <html lang="en" suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
     <body className={`${sans.variable} ${mono.variable}`}>

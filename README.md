@@ -1,7 +1,7 @@
 # RED website
 
-Marketing site for [RED](https://github.com/codersauce/red), the modal terminal
-editor for the agent era. Built on [vinext](https://github.com/cloudflare/vinext)
+Marketing site for [Red](https://github.com/codersauce/red) and its native desktop
+app, Revide. Built on [vinext](https://github.com/cloudflare/vinext)
 (Next-compatible app router on Vite) and deployed as a Cloudflare Worker.
 
 ## Prerequisites
@@ -32,7 +32,10 @@ the applicability of remaining toolchain findings.
 
 ## Layout
 
-- `worker/design-a.html` — the standalone Direction A homepage, including its CSS and interactions
+- `worker/design-a.html` — the standalone homepage. The Worker fills in the current release and shared theme script.
+- `public/home.css` and `public/home.js` — landing page layout, navigation, dialogs, and recording controls
+- `public/cursor-preview.js` — an interactive browser approximation of Revide’s cursor effects with a copyable configuration
+- `public/media/launch/` — Revide keycaps, editor screenshot, 42-second launch film, and English captions
 - `app/` — documentation, release highlights, layout, global styles, and 404
 - `public/` — static assets: homepage recordings, editor captures, OG image, favicon, and the
   installers (`install.sh`, `install.ps1`, `installers.json`)

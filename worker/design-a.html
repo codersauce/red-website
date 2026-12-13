@@ -1,441 +1,389 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>red — Vim keys. Agent inside.</title>
-<meta name="description" content="A Vim-style terminal editor with Markdown that reads like the document, a code explore mode, and a coding agent that works through your editor.">
-<link rel="canonical" href="https://getred.dev/">
-<meta name="theme-color" content="#D7182A">
-<!-- Social cards. Image URLs must be absolute; og.png is rendered by site/captures/og/render.sh. -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="red">
-<meta property="og:url" content="https://getred.dev/">
-<meta property="og:title" content="red: Vim keys. Agent inside. One binary.">
-<meta property="og:description" content="A Vim-style terminal editor where your coding agent works through your editor, not behind it.">
-<meta property="og:image" content="https://getred.dev/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The red wordmark with a text cursor, the line “Vim keys. Agent inside. One binary.”, and a screenshot of red’s agent fixing a Rust function.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="red: Vim keys. Agent inside. One binary.">
-<meta name="twitter:description" content="A Vim-style terminal editor where your coding agent works through your editor, not behind it.">
-<meta name="twitter:image" content="https://getred.dev/og.png">
-<meta name="twitter:image:alt" content="The red wordmark with a text cursor, the line “Vim keys. Agent inside. One binary.”, and a screenshot of red’s agent fixing a Rust function.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23D7182A'/%3E%3Crect x='11' y='7' width='10' height='18' fill='%230C0B0B'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&display=swap">
-<style>
-:root{
-  --red:#D7182A; --deep:#8E0E1A; --ink:#0C0B0B; --bone:#FFF3EE; --ash:#B9B3AE;
-  --wide:"Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono:"DM Mono", ui-monospace, Menlo, monospace;
-}
-*{box-sizing:border-box}
-html{background:var(--red)}
-body{margin:0;background:var(--red);color:var(--ink);font:500 17px/1.5 var(--wide);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-::selection{background:var(--ink);color:var(--bone)}
-.wrap{max-width:1400px;margin:0 auto;padding-inline:clamp(16px,3vw,40px)}
-kbd,code{font-family:var(--mono);font-size:.9em}
-kbd{display:inline-block;padding:1px 7px;border:1.5px solid currentColor;border-radius:4px;line-height:1.35;font-weight:500}
-
-/* nav */
-nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;font-weight:600;font-size:15px}
-nav.top .links{display:flex;gap:clamp(12px,2.5vw,32px);flex-wrap:wrap;justify-content:flex-end;align-items:center}
-nav.top a{text-decoration:none}
-nav.top a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-nav.top .gh{background:var(--ink);color:var(--bone);padding:8px 12px;border-radius:4px}
-
-/* hero */
-.wordrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap}
-.word{margin:0;font-weight:900;font-variation-settings:"wdth" 125;font-size:clamp(120px,31vw,470px);line-height:.74;letter-spacing:-.065em;margin-left:-.04em;display:flex;align-items:baseline}
-.word .ch.pending{visibility:hidden}
-/* A thin text caret, like Insert mode: in the contrast colour and a little
-   taller than the letters (dipping below the baseline) so it never reads as
-   another glyph. */
-.word .cur{display:inline-block;width:.055em;height:.79em;background:var(--bone);margin-left:.07em;border-radius:.03em;position:relative;top:.05em}
-.word .cur.blink{animation:blink 1.05s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.retype{background:none;border:0;padding:6px 0;font:500 13px/1 var(--mono);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.retype:hover{color:var(--bone)}
-.retype:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,48px) clamp(48px,6vw,80px);align-items:end}
-.claim{margin:0;font-weight:850;font-variation-settings:"wdth" 72;font-size:clamp(40px,5.4vw,84px);line-height:.9;text-transform:uppercase;letter-spacing:-.01em}
-.claim em{font-style:normal;color:var(--bone)}
-.sub{margin:22px 0 0;max-width:38ch;font-size:18px}
-.install{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cmd{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bone);font:500 15px/1 var(--mono);padding:14px 16px;border-radius:5px;border:0;cursor:pointer;max-width:100%;overflow:hidden}
-.cmd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.install .cmd span{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:left}
-.cmd b{font-weight:500;color:var(--ash);font-size:12px;letter-spacing:.08em;text-transform:uppercase;flex:none}
-.cmd:hover b,.cmd:focus-visible b{color:var(--bone)}
-.cmd:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
-.alt{font-size:14px}
-
-/* video slabs */
-.slab{position:relative;background:var(--ink);border-radius:8px;box-shadow:16px 16px 0 var(--deep);max-width:100%}
-.slab.tilt{transform:rotate(-1.1deg)}
-.slab video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#101014;cursor:pointer}
-.slab .meta{position:absolute;left:0;right:0;bottom:-38px;display:flex;justify-content:space-between;gap:12px;font:500 12px/1.3 var(--mono);color:var(--ink);letter-spacing:.02em}
-.onink .slab{box-shadow:16px 16px 0 var(--red)}
-.onink .slab .meta{color:var(--ash)}
-.onbone .slab .meta{color:#5b5552}
-
-/* ticker */
-.tape{background:var(--ink);color:var(--bone);font:500 15px/1 var(--mono);white-space:nowrap;overflow:hidden;padding-block:14px}
-.tape div{display:inline-flex;gap:48px;padding-left:48px;animation:tape 40s linear infinite}
-.tape i{font-style:normal;color:var(--red)}
-@keyframes tape{to{transform:translateX(-50%)}}
-
-/* sections */
-section{padding-block:clamp(72px,9vw,140px)}
-.onink{background:var(--ink);color:var(--bone)}
-.onbone{background:var(--bone);color:var(--ink)}
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:center}
-.split.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
-.split.flip > .copy{order:2}
-.label{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;display:flex;gap:10px;align-items:center;margin-bottom:22px}
-.label i{width:10px;height:18px;background:currentColor;display:inline-block}
-.onink .label i{background:var(--red)}
-h2{margin:0;font-weight:850;font-variation-settings:"wdth" 70;font-size:clamp(44px,6.2vw,100px);line-height:.88;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
-h2 em{font-style:normal;color:var(--red)}
-.red h2 em{color:var(--bone)}
-.copy p{margin:24px 0 0;max-width:40ch;font-size:18px}
-.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;max-width:44ch}
-.facts li{display:grid;grid-template-columns:28px 1fr;gap:6px;font-size:16px}
-.facts li::before{content:"";width:10px;height:18px;background:var(--red);margin-top:3px}
-.red .facts li::before{background:var(--ink)}
-.keys{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
-
-/* big feature list */
-.big{list-style:none;margin:40px 0 0;padding:0;border-top:3px solid var(--ink)}
-.big li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding-block:18px;border-bottom:3px solid var(--ink)}
-.big b{font-weight:850;font-variation-settings:"wdth" 72;font-size:clamp(26px,3.4vw,48px);line-height:.95;text-transform:uppercase}
-.big span{font-size:16px}
-.big code{font-size:13px;white-space:nowrap}
-
-/* install */
-.inst h2{font-size:clamp(56px,11vw,190px);line-height:.8;font-variation-settings:"wdth" 125;font-weight:900;letter-spacing:-.05em;text-transform:lowercase}
-.oss{display:grid;gap:14px;margin-top:48px}
-.os{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
-.os > span{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.os .cmd{width:100%;justify-content:space-between;font-size:16px;padding:18px}
-.os .cmd span{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:left}
-.fine{margin-top:36px;max-width:60ch;font-size:15px}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-block:28px 40px;font:500 13px/1.4 var(--mono)}
-footer a{text-decoration:none}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--bone);color:var(--ink);font:500 14px/1 var(--mono);padding:12px 16px;border-radius:5px;transition:.2s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-@media (max-width:900px){
-  .hero,.split,.split.flip{grid-template-columns:1fr}
-  .split.flip > .copy{order:0}
-  .big li{grid-template-columns:1fr;gap:6px}
-  .os{grid-template-columns:1fr;gap:8px}
-  .slab{box-shadow:10px 10px 0 var(--deep)}
-  .onink .slab{box-shadow:10px 10px 0 var(--red)}
-}
-@media (max-width:500px){
-  .install .cmd,.os .cmd{font-size:14px;padding:14px 12px;gap:8px}
-}
-@media (prefers-reduced-motion:reduce){
-  .tape div,.word .cur.blink{animation:none}
-  .slab.tilt{transform:none}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red — A modal editor for terminal and desktop</title>
+  <meta name="description" content="Edit with Vim or Helix keys, follow Codex or Claude Code, and work with Git and Markdown. Use Red in the terminal or download Revide for your desktop.">
+  <link rel="canonical" href="https://getred.dev/">
+  <meta name="theme-color" content="#D7182A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Red">
+  <meta property="og:url" content="https://getred.dev/">
+  <meta property="og:title" content="Red — A modal editor for terminal and desktop">
+  <meta property="og:description" content="Vim keys by default, Helix mode on demand, and an optional coding agent. Meet Revide, Red in a native window.">
+  <meta property="og:image" content="https://getred.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Red’s wordmark with sculpted terminal and Revide keycaps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Red — A modal editor for terminal and desktop">
+  <meta name="twitter:description" content="Try Red in your terminal or on your desktop with Revide.">
+  <meta name="twitter:image" content="https://getred.dev/og.png">
+  <link rel="icon" href="/media/launch/revide.svg">
+  <script>{{theme}}</script>
+  <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/home.css">
+  <script type="module" src="/home.js"></script>
 </head>
-<body>
-
-<header class="wrap">
-  <nav class="top" aria-label="Primary">
-    <a href="#top" aria-label="red home">getred.dev</a>
-    <div class="links">
-      <a href="#markdown">Markdown</a>
-      <a href="#agent">Agent</a>
-      <a href="#helix">Helix</a>
-      <a href="#explore">Explore</a>
-      <a href="#git">Git</a>
-      <a href="#sessions">Sessions</a>
-      <a href="#install">Install</a>
-      <a href="/docs">Docs</a>
-      <a href="/releases">Releases</a>
-      <a class="gh" href="https://github.com/codersauce/red">GitHub</a>
-    </div>
-  </nav>
-  <div class="wordrow">
-    <h1 class="word" id="top" aria-label="red"><span class="ch" aria-hidden="true">r</span><span class="ch" aria-hidden="true">e</span><span class="ch" aria-hidden="true">d</span><span class="cur" id="cur" aria-hidden="true"></span></h1>
-    <button class="retype" id="retype" type="button" aria-label="Type the wordmark again with sound">↻ type it again, with sound</button>
-  </div>
-  <div class="hero">
-    <div>
-      <p class="claim">Vim keys.<br><em>Agent inside.</em><br>One binary.</p>
-      <p class="sub">A terminal editor for people who think in motions. Run tests with Codex or Claude Code and follow edits in your buffers.</p>
-      <div class="install">
-        <button class="cmd" id="hero-install" type="button" aria-label="Copy macOS and Linux install command" data-copy="curl -fsS https://getred.dev/install.sh | sh"><span>curl -fsS https://getred.dev/install.sh | sh</span><b>copy</b></button>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="outside" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 21 12 6 20.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M3 5v6h6m-6-1a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-2a7 7 0 0 1 0 10m3-13a11 11 0 0 1 0 16"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.26 3.37.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="home-link" href="#top" aria-label="Red home"><span class="brand">red<i></i></span></a>
+      <a class="version" href="/releases">{{release}}<svg class="ico"><use href="#outside"/></svg></a>
+      <button id="theme" aria-label="Use dark color theme" type="button"><svg class="ico"><use href="#moon"/></svg></button>
+      <button id="menu" class="menu-btn" type="button" aria-controls="links" aria-expanded="false">Menu<span></span></button>
+      <div class="links" id="links">
+        <a href="#revide">Revide</a>
+        <a href="#editor">Features</a>
+        <a href="/docs">Docs</a>
+        <a href="/releases">Releases</a>
+        <a class="github" href="https://github.com/codersauce/red"><svg class="ico"><use href="#github"/></svg>GitHub<svg class="ico ext"><use href="#outside"/></svg></a>
       </div>
-      <p class="alt"><a href="/docs/getting-started/install#revide">Download Revide for desktop</a> · <a href="#install">Other install options</a></p>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="mast intro">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <h1 class="word" aria-label="red"><span class="ch" aria-hidden="true">r</span><span class="ch" aria-hidden="true">e</span><span class="ch" aria-hidden="true">d</span><span class="cur" aria-hidden="true"></span></h1>
+          <p class="pitch">One editor.<br>Terminal <em>or</em> desktop.</p>
+          <p class="lead">Red is a modal code editor with Vim keys, built-in Git, and optional coding agents. Revide runs it in a native window.</p>
+          <div class="choices">
+            <a class="btn solid" href="#install"><svg class="ico"><use href="#terminal"/></svg>Install Red</a>
+            <a class="btn signal" data-download href="/docs/getting-started/install#revide"><svg class="ico"><use href="#screen"/></svg>Get Revide</a>
+          </div>
+          <a class="film-link" data-film href="/media/launch/revide.mp4"><span class="play-icon"><svg class="ico"><use href="#play"/></svg></span>Watch the launch film <span class="clock">0:42</span></a>
+        </div>
+        <div class="keys-stage">
+          <div class="orbits" aria-hidden="true"></div>
+          <a class="key terminal-key" href="#install" aria-label="Install Red in the terminal">
+            <img src="/media/launch/key-terminal.webp" width="812" height="877" alt="" fetchpriority="high">
+          </a>
+          <a class="key desktop-key" href="#revide" aria-label="Explore Revide for desktop">
+            <img src="/media/launch/key-desktop.webp" width="940" height="1019" alt="" fetchpriority="high">
+          </a>
+          <button class="key esc-key" aria-label="Replay the wordmark with sound" type="button" data-retype>
+            <img src="/media/launch/key-escape.webp" width="456" height="480" alt="">
+          </button>
+          <button class="retype" data-retype type="button"><svg class="ico"><use href="#sound"/></svg>Type it again with sound</button>
+        </div>
+      </div>
     </div>
-    <figure class="slab tilt" style="margin:0">
-      <video src="/media/a-hero.mp4" poster="/media/a-hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: search, multi-cursor rename, undo, fuzzy file open in red"></video>
-      <figcaption class="meta"><span>/earned · Ctrl-n ×3 · c · u · Ctrl-p win · dd · u</span><span>real time</span></figcaption>
-    </figure>
-  </div>
-</header>
+    <nav class="tape" aria-label="Keyboard shortcuts">
+      <div class="ribbon">
+        <div class="hints">
+          <a href="#editing"><kbd>Ctrl-p</kbd> Find files</a>
+          <a href="#agent"><kbd>Space A</kbd> Open agent</a>
+          <a href="#editing"><kbd>Ctrl-n ×3</kbd> Select three matches</a>
+          <a href="#markdown"><kbd>gx</kbd> Follow link</a>
+          <a href="#explore"><kbd>Space e e</kbd> Explore code</a>
+          <a href="#git"><kbd>Space G</kbd> Git workspace</a>
+          <a href="/docs/themes"><kbd>Space t</kbd> Switch theme</a>
+          <a href="#sessions"><kbd>Ctrl-\</kbd> Detach</a>
+          <a href="/docs/reference/vim"><kbd>ciw</kbd> Change a word</a>
+          <a href="#editing"><kbd>u</kbd> Undo</a>
+          <a href="#markdown"><kbd>gT</kbd> Toggle task</a>
+          <a href="/docs/getting-started/first-session"><kbd>V</kbd> Select line</a>
+          <a href="#agent"><kbd>Space i</kbd> Inline assist</a>
+          <a href="#explore"><kbd>Space e s</kbd> Highlight calls</a>
+          <a href="/docs/git"><kbd>s</kbd> Stage selection</a>
+          <a href="#helix"><kbd>c</kbd> Change selection</a>
+          <a href="#sessions"><kbd>red --attach work</kbd> Rejoin</a>
+          <a href="/docs/reference/vim"><kbd>dap</kbd> Delete paragraph</a>
+          <a href="/docs/getting-started/first-session"><kbd>:wq</kbd> Save and quit</a>
+        </div>
+      </div>
+      <button class="tape-pause" type="button" aria-label="Pause shortcuts"><svg class="ico"><use href="#pause"/></svg></button>
+    </nav>
 
-<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+    <section class="revide" id="revide" aria-labelledby="desktop-title">
+      <div class="wrap desktop-layout">
+        <div class="desktop-copy">
+          <div class="desktop-label">
+            <div class="eyebrow"><i></i>Desktop preview</div>
+            <a id="say-name" href="/media/launch/ree-vyde.mp3" aria-label="Hear Revide pronounced ree-vyde"><svg class="ico" aria-hidden="true"><use href="#sound"/></svg>ree-VYDE</a>
+          </div>
+          <h2 id="desktop-title" class="revide-word">revide<span aria-hidden="true"></span></h2>
+          <p class="desktop-head">Red on your desktop.<br>No terminal required.</p>
+          <p>Open a folder, drop in a file, or pick up a recent project. Your Red keybindings, plugins, and workspace layout come with you.</p>
+          <div class="desktop-actions">
+            <a class="btn solid" data-download href="/docs/getting-started/install#revide"><svg class="ico"><use href="#download"/></svg>Download Revide</a>
+            <a class="line-link" href="#motion">Try cursor effects <svg class="ico"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="platforms">macOS &nbsp; / &nbsp; Windows &nbsp; / &nbsp; Linux</div>
+        </div>
+        <a class="desktop-art" data-film href="/media/launch/revide.mp4" aria-label="Watch the Revide launch film, 42 seconds">
+          <div class="app-window">
+            <div class="traffic"><span aria-hidden="true"></span>Skywatch &nbsp; / &nbsp; README.md</div>
+            <img src="/media/launch/skywatch.webp" loading="lazy" width="1940" height="1112" alt="A Markdown observing plan with an illustration of the Perseids beside Python code in Revide.">
+          </div>
+          <span class="film-link"><span class="play-icon"><svg class="ico"><use href="#play"/></svg></span>Meet Revide <span class="clock">0:42</span></span>
+        </a>
+      </div>
+    </section>
 
-<section class="onink" id="markdown">
-  <div class="wrap split">
-    <div class="copy">
-      <div class="label"><i></i>*.md</div>
-      <h2>Markdown that reads like <em>the document.</em></h2>
-      <p>Tables draw as grids, link URLs and emphasis markers step aside, and images appear right in the buffer. Move onto a line and it is plain Markdown again, so you always edit the source you see. The file never changes.</p>
-      <div class="keys"><span><kbd>gx</kbd> follow a link</span><span><kbd>Ctrl-w x</kbd> open it beside</span><span><kbd>gT</kbd> tick a task</span><span><code>:markdown-conceal</code> show markup</span></div>
+    <section id="motion" class="motion" aria-labelledby="motion-title">
+      <div class="wrap lab">
+        <div class="lab-info">
+          <div class="eyebrow"><i></i>Revide / Cursor &amp; motion</div>
+          <h2 id="motion-title">Six cursor effects. <em>Mix them.</em></h2>
+          <p>Pick a mix and click anywhere in the code to try it. In Revide, open <b>Settings → Cursor &amp; Motion</b>.</p>
+          <div class="switches" role="group" aria-label="Choose cursor effects">
+            <button type="button" data-effect="railgun" aria-pressed="true">Railgun</button>
+            <button type="button" data-effect="torpedo" aria-pressed="false">Torpedo</button>
+            <button type="button" data-effect="pixiedust" aria-pressed="false">Pixie Dust</button>
+            <button type="button" data-effect="sonicboom" aria-pressed="false">Sonic Boom</button>
+            <button type="button" data-effect="ripple" aria-pressed="true">Ripple</button>
+            <button type="button" data-effect="wireframe" aria-pressed="false">Wireframe</button>
+          </div>
+          <div class="lab-actions">
+            <button class="line-link" id="copy-cursor" type="button"><svg class="ico"><use href="#copy"/></svg>Copy revide.toml</button>
+            <button class="line-link" id="cursor-reset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="playground">
+          <div class="lab-header"><span><i></i>light.rs</span><button id="replay" type="button"><svg class="ico"><use href="#icon-replay"/></svg>Replay</button></div>
+          <div tabindex="0" role="group" aria-label="Cursor preview. Use the arrow keys, h, j, k, l, G or gg." class="code-window">
+            <pre id="sample-code"><code><span><b>struct</b> <i>Shot</i> {</span>
+<span>    iso: <b>u16</b>,</span>
+<span>    seconds: <b>u16</b>,</span>
+<span>}</span>
+<span> </span>
+<span><b>fn</b> <u>main</u>() {</span>
+<span>    <b>let</b> night = <i>Shot</i> {</span>
+<span>        iso: <s>1600</s>,</span>
+<span>        seconds: <s>15</s>,</span>
+<span>    };</span>
+<span>    <u>println!</u>(<i class="string">"{} s"</i>, night.seconds);</span>
+<span>}</span></code></pre>
+            <canvas aria-hidden="true"></canvas>
+          </div>
+          <div class="guide"><span><kbd>G</kbd> End &nbsp; <kbd>gg</kbd> Top</span><span id="cursor-label">Railgun + Ripple</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor" id="editor" aria-labelledby="editor-title">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>Inside Red</div>
+        <div class="feature-intro">
+          <h2 id="editor-title">Vim keys.<br><em>Agent inside.</em><br>One binary.</h2>
+          <p>Use Vim motions or switch to Helix. Explore the recordings to see Red at work, from a quick rename to a full branch diff.</p>
+        </div>
+        <nav class="tabs" aria-label="Feature recordings">
+          <a href="#editing">Editing</a>
+          <a href="#markdown">Markdown</a>
+          <a href="#agent">Agent</a>
+          <a href="#helix">Helix</a>
+          <a href="#explore">Explore</a>
+          <a href="#git">Git</a>
+          <a href="#sessions">Sessions</a>
+        </nav>
+        <div class="library">
+          <article id="editing" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">01 / 07</span>
+              <h3>One edit in <em>three places.</em></h3>
+              <p>Select the word under your cursor, add its next two matches, and change all three at once. One undo restores the original text.</p>
+              <div class="bindings"><span><kbd>Ctrl N</kbd>Add a match</span><span><kbd>c</kbd>Change</span><span><kbd>u</kbd>Undo</span><span><kbd>Ctrl P</kbd>Find files</span></div>
+              <a class="line-link" href="/docs/editor/navigation">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-hero.mp4" poster="/media/a-hero-poster.jpg" muted loop playsinline controls preload="none" aria-label="Search, select three matches, rename them, undo, and open a file with fuzzy search."></video>
+              <figcaption>Multi-cursor editing</figcaption>
+            </figure>
+          </article>
+          <article id="markdown" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">02 / 07</span>
+              <h3>Read the <em>document.</em></h3>
+              <p>See images and aligned tables in your buffer. Move onto a line to edit the original Markdown. Open a linked file beside your notes and keep reading.</p>
+              <div class="bindings"><span><kbd>gx</kbd>Follow link</span><span><kbd>Ctrl W x</kbd>Open beside</span><span><kbd>gT</kbd>Toggle task</span></div>
+              <a class="line-link" href="/docs/editor/markdown">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-images.mp4" poster="/media/a-images-poster.jpg" muted loop playsinline controls preload="none" aria-label="A chart appears in Markdown. Moving to the image line reveals the source."></video>
+              <figcaption>Markdown with images</figcaption>
+            </figure>
+          </article>
+          <article id="agent" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">03 / 07</span>
+              <h3>The agent works <em>through</em> your editor.</h3>
+              <p>Codex or Claude Code can read your selection, diagnostics, and unsaved changes. Follow edits in the buffer or ask a question about a single line.</p>
+              <p class="footnote">Edits through Red stay undoable. External tools can also write directly to disk.</p>
+              <div class="bindings"><span><kbd>Ctrl-p</kbd>bucket ↵</span><span><kbd>Space A</kbd>Agent</span><span><kbd>Space i</kbd>Inline assist</span></div>
+              <a class="line-link" href="/docs/agent">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-agent.mp4" poster="/media/a-agent-poster.jpg" muted loop playsinline controls preload="none" aria-label="Codex fixes an overflow in the refill function of a Rust token bucket."></video>
+              <figcaption>“Cap tokens at capacity.” · Codex · wait shortened</figcaption>
+            </figure>
+          </article>
+          <article id="helix" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">04 / 07</span>
+              <h3>Prefer Helix? <em>Select first.</em></h3>
+              <p>Switch to Helix mode for multiple selections and syntax-aware text objects. Pick a function body, split it into matches, and change every selection.</p>
+              <p class="footnote">Set <code>editing_model = "helix"</code>. Vim is the default.</p>
+              <div class="bindings"><span><kbd>mif</kbd>Inside a function</span><span><kbd>s</kbd>Find matches</span><span><kbd>c</kbd>Change</span></div>
+              <a class="line-link" href="/docs/editor/helix">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-helix.mp4" poster="/media/a-helix-poster.jpg" muted loop playsinline controls preload="none" aria-label="A Helix selection splits into two matches. Both change before a single undo."></video>
+              <figcaption>Helix editing mode</figcaption>
+            </figure>
+          </article>
+          <article id="explore" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">05 / 07</span>
+              <h3>Follow a <em>definition.</em></h3>
+              <p>Explore the names under your cursor with Red’s local index. Dim a function down to its calls, jump to a definition, and retrace your steps.</p>
+              <div class="bindings"><span><kbd>Space e e</kbd>Explore</span><span><kbd>Space e f</kbd>Follow</span><span><kbd>Space e s</kbd>Dim</span><span><kbd>Space e b</kbd>Back</span></div>
+              <a class="line-link" href="/docs/editor/explore">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-explore.mp4" poster="/media/a-explore-poster.jpg" muted loop playsinline controls preload="none" aria-label="Code Explore follows a variable, dims a function and jumps to a definition."></video>
+              <figcaption>Local code index</figcaption>
+            </figure>
+          </article>
+          <article id="git" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">06 / 07</span>
+              <h3>Review the <em>whole diff.</em></h3>
+              <p>Compare two revisions side by side or in a unified view. Preview either version, stage individual hunks, and commit from the editor.</p>
+              <div class="bindings"><span><kbd>Space G</kbd>Git workspace</span><span><kbd>v</kbd>Change view</span><span><kbd>p</kbd>Preview</span><span><kbd>s</kbd>Stage</span></div>
+              <a class="line-link" href="/docs/git">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-gitdiff.mp4" poster="/media/a-gitdiff-poster.jpg" muted loop playsinline controls preload="none" aria-label="Branch comparison in paired and unified views, followed by a read-only preview."></video>
+              <figcaption>Branch comparison</figcaption>
+            </figure>
+          </article>
+          <article id="sessions" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">07 / 07</span>
+              <h3>Close the terminal.<br><em>Keep the work.</em></h3>
+              <p>Detach on macOS or Linux and reconnect with your buffers, language servers, and running agents intact. Crash recovery is available on every platform.</p>
+              <div class="bindings"><span><kbd>red --detach=work</kbd>Start</span><span><kbd>red --attach work</kbd>Rejoin</span></div>
+              <a class="line-link" href="/docs/sessions">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <video src="/media/a-detach.mp4" poster="/media/a-detach-poster.jpg" muted loop playsinline controls preload="none" aria-label="A terminal session detaches and reconnects with unsaved edits still in the buffer."></video>
+              <figcaption>Detach and reconnect</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="more" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>Quick reference</div>
+        <h2 id="more-title">Keep your hands <em>on the keys.</em></h2>
+        <nav class="index" aria-label="More features">
+          <a href="/docs/editor/search"><b>Project search</b><span>Search files and preview matches as you type.</span><kbd>Space g</kbd><svg class="ico"><use href="#outside"/></svg></a>
+          <a href="/docs/languages"><b>Language tools</b><span>Tree-sitter highlighting, completion, and diagnostics.</span><kbd>gd</kbd><svg class="ico"><use href="#outside"/></svg></a>
+          <a href="/docs/themes"><b>130+ themes</b><span>Preview colors in place and pair light and dark themes.</span><kbd>Space t</kbd><svg class="ico"><use href="#outside"/></svg></a>
+          <a href="/docs/plugins/lua"><b>Lua plugins</b><span>Extend your editor with the same API its plugins use.</span><kbd>red plugin try</kbd><svg class="ico"><use href="#outside"/></svg></a>
+          <a href="/docs/editor/windows"><b>Split views</b><span>Keep tests and code open side by side.</span><kbd>Ctrl W v</kbd><svg class="ico"><use href="#outside"/></svg></a>
+          <a href="/docs/editor/windows#handle-a-file-changed-on-disk"><b>File conflicts</b><span>Compare your edits with changes another tool saved to disk.</span><kbd>:diffdisk</kbd><svg class="ico"><use href="#outside"/></svg></a>
+          <a href="/docs/reference/vim"><b>Vim motions</b><span>See which commands, operators, and text objects work.</span><kbd>ciw</kbd><svg class="ico"><use href="#outside"/></svg></a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="install" class="install-section" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="eyebrow"><i></i>Open source / {{release}}</div>
+        <h2 id="install-title">get red<span class="cur" aria-hidden="true"></span></h2>
+        <div class="install-grid">
+          <div class="install-desktop">
+            <h3><svg class="ico"><use href="#screen"/></svg>Desktop</h3>
+            <p>Revide includes Red. Download one app, open a folder, and start editing.</p>
+            <a class="btn solid" href="/docs/getting-started/install#revide" data-download><svg class="ico"><use href="#download"/></svg>Download Revide</a>
+            <a class="line-link" href="/docs/getting-started/install#revide">Desktop install guide <svg class="ico"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="commands">
+            <h3><svg class="ico"><use href="#terminal"/></svg>Terminal</h3>
+            <div class="os" data-platform="unix"><span>macOS · Linux</span>
+              <button class="cmd" id="hero-install" data-copy="{{unix}}" type="button"><code>{{unix}}</code><svg class="ico"><use href="#copy"/></svg></button>
+            </div>
+            <div class="os"><span>Homebrew</span>
+              <button class="cmd" data-copy="{{homebrew}}" type="button"><code>{{homebrew}}</code><svg class="ico"><use href="#copy"/></svg></button>
+            </div>
+            <div class="os" data-platform="windows"><span>Windows</span>
+              <button class="cmd" data-copy="{{windows}}" type="button"><code>{{windows}}</code><svg class="ico"><use href="#copy"/></svg></button>
+            </div>
+            <a class="line-link" href="/docs/getting-started/install">All install options <svg class="ico"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <p class="fine">The terminal install scripts verify the release checksum and run <code>red --self-check</code>. Agent features require a signed-in Codex CLI or Claude Code. <a href="/llms.txt">Docs for agents</a></p>
+        <footer>
+          <a class="brand" href="#top" aria-label="Back to top">red<i></i></a>
+          <span>MIT licensed · Built in Rust</span>
+          <nav aria-label="Footer">
+            <a href="/docs">Docs</a>
+            <a href="/releases">Releases</a>
+            <a href="https://github.com/codersauce/red/releases/latest">Downloads</a>
+            <a href="https://discord.gg/5PWvAUNRHU">Discord</a>
+            <a href="https://github.com/codersauce/red">GitHub</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="downloads" aria-labelledby="dl-title">
+    <div class="dialog-top">
+      <img src="/media/launch/revide.svg" width="46" height="46" alt="">
+      <span class="count">Revide · {{release}}</span>
+      <button data-close class="close" type="button" aria-label="Close downloads"><svg class="ico"><use href="#x"/></svg></button>
     </div>
-    <figure class="slab" style="margin:0">
-      <video src="/media/a-images.mp4" poster="/media/a-images-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: a chart drawn inline in a Markdown file, its source shown on the image line, scrolling and a popup over the image"></video>
-      <figcaption class="meta"><span>:32 · i · Esc · Alt-e ×6 · g · Ctrl-d</span><span>Ghostty · real time</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="red" id="agent">
-  <div class="wrap split flip">
-    <div class="copy">
-      <div class="label"><i></i>Space A</div>
-      <h2>The agent works <em>through</em> your editor.</h2>
-      <p>Codex or Claude Code sees what you see: open buffers, unsaved changes, the selection, and the diagnostics. Use Follow to watch edits made through Red.</p>
-      <ul class="facts">
-        <li>Reads the live buffer, including edits you haven't saved.</li>
-        <li>Red checks file revisions before applying editor edits.</li>
-        <li>Native tools can change files on disk outside editor undo.</li>
-        <li>Codex is the default. Set <code>agent.backend = "claude"</code> to use Claude Code instead.</li>
-        <li>Select a line and press <kbd>Space i</kbd> to ask about just that. Exact inline edits stay unsaved and undoable.</li>
-      </ul>
+    <h2 id="dl-title">Get Revide.</h2>
+    <p>Choose the desktop preview for your computer.</p>
+    <div class="downloads">
+      <a href="{{appleSilicon}}"><b>macOS</b><span>Apple silicon · ZIP</span><svg class="ico"><use href="#download"/></svg></a>
+      <a href="{{macIntel}}"><b>macOS</b><span>Intel · ZIP</span><svg class="ico"><use href="#download"/></svg></a>
+      <a href="{{windowsX64}}"><b>Windows</b><span>x64 · Unsigned installer</span><svg class="ico"><use href="#download"/></svg></a>
+      <a href="{{linuxX64}}"><b>Linux</b><span>x86_64 · glibc 2.43+ · tar.gz</span><svg class="ico"><use href="#download"/></svg></a>
     </div>
-    <figure class="slab tilt" style="margin:0">
-      <video src="/media/a-agent.mp4" poster="/media/a-agent-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: the agent fixes a refill overflow bug in bucket.rs"></video>
-      <figcaption class="meta"><span>26G · Space A · "Cap tokens at capacity."</span><span>real Codex · wait trimmed</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="onink" id="helix">
-  <div class="wrap split">
-    <div class="copy">
-      <div class="label"><i></i>editing_model</div>
-      <h2>Prefer Helix? <em>Select first.</em></h2>
-      <p>Every build includes a Helix editing mode, off by default. Turn it on and Red edits the Helix way: select, then act, with multiple selections, syntax-aware text objects, registers, and macros. CI replays it key by key against Helix 25.07.1. Vim stays the default.</p>
-      <div class="keys"><span><code>-c editing_model=helix</code></span><span><kbd>mif</kbd> inside a function</span><span><kbd>s</kbd> split into matches</span><span><kbd>c</kbd> change them all</span></div>
+    <div class="dl-links">
+      <a href="/docs/getting-started/install#revide">Installation guide</a>
+      <a href="https://github.com/codersauce/red/releases/tag/{{release}}">Release checksums ↗</a>
     </div>
-    <figure class="slab" style="margin:0">
-      <video src="/media/a-helix.mp4" poster="/media/a-helix-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: in Helix mode, selecting a function body, splitting it into two matches, and changing both at once"></video>
-      <figcaption class="meta"><span>/let earned · x · x · mif · s self\.tokens · c · u</span><span>real time</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="onbone" id="explore">
-  <div class="wrap split flip">
-    <div class="copy">
-      <div class="label"><i></i>Space e</div>
-      <h2>Read code <em>without</em> asking a model.</h2>
-      <p>Code explore follows your cursor: the enclosing function, the name under it, its definition, and every match. Dim a function down to the calls that matter, jump to a definition, and walk the trail back. It runs on Red's own index, so it needs no language server and sends nothing anywhere.</p>
-      <div class="keys"><span><kbd>Space e e</kbd> explore</span><span><kbd>Space e f</kbd> follow</span><span><kbd>Space e s</kbd> dim</span><span><kbd>Space e b</kbd> back</span></div>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="dialog-top">
+      <span id="film-title">Revide <span class="clock">Launch film · 0:42</span></span>
+      <button data-close class="close" type="button" aria-label="Close film"><svg class="ico"><use href="#x"/></svg></button>
     </div>
-    <figure class="slab tilt" style="margin:0">
-      <video src="/media/a-explore.mp4" poster="/media/a-explore-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: code explore following a variable, dimming a function to its calls, and jumping to a definition and back"></video>
-      <figcaption class="meta"><span>Space e e · Space e f · Space e s · Space e d · Space e b</span><span>real time</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="onink" id="git">
-  <div class="wrap split">
-    <div class="copy">
-      <div class="label"><i></i>Space G</div>
-      <h2>Stage. Commit. <em>Stay.</em></h2>
-      <p>A full Git workspace inside the editor: hunks, staging, branches, remotes, stashes, logs, and rebases. Compare any two revisions side by side and open either version read-only. Codex can write the commit message from the staged diff.</p>
-      <div class="keys"><span><code>:GitDiff main..feature</code></span><span><kbd>v</kbd> paired or unified</span><span><kbd>p</kbd> preview a side</span><span><kbd>s</kbd> stage</span></div>
-    </div>
-    <figure class="slab" style="margin:0">
-      <video src="/media/a-gitdiff.mp4" poster="/media/a-gitdiff-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: comparing main with a feature branch side by side, switching to unified rows, and previewing the new version"></video>
-      <figcaption class="meta"><span>:GitDiff main..feature · Ctrl-w o · v · v · p · :q</span><span>real time</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="red" id="sessions">
-  <div class="wrap split flip">
-    <div class="copy">
-      <div class="label"><i></i>Ctrl-\</div>
-      <h2>Close the terminal. <em>Keep the work.</em></h2>
-      <p>Detached sessions keep buffers, plugins, language servers, and running agents alive across terminal and SSH disconnects on macOS and Linux. Crash recovery covers every platform.</p>
-      <div class="keys"><span><code>red --detach=work</code></span><span><code>red --attach work</code></span></div>
-    </div>
-    <figure class="slab tilt" style="margin:0">
-      <video src="/media/a-detach.mp4" poster="/media/a-detach-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: detaching from a session with unsaved work, then attaching again"></video>
-      <figcaption class="meta"><span>--detach=work · O · Ctrl-\ · --attach work</span><span>real time</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="onbone" id="features">
-  <div class="wrap">
-    <div class="label"><i></i>Everything else</div>
-    <h2>Included. <em>No config.</em></h2>
-    <ul class="big">
-      <li><b>Every mode</b><span>Normal, Insert, Visual, Visual Line, Visual Block, and Command, with a versioned Vim compatibility matrix.</span><code>ciw · dap · .</code></li>
-      <li><b>Multi-cursor</b><span>Select repeated words or stack cursors vertically, then use normal operators.</span><code>Ctrl-n · Ctrl-↓</code></li>
-      <li><b>Find anything</b><span>Fuzzy files with live preview, buffers, symbols, references, and built-in project search that needs no ripgrep.</span><code>Ctrl-p · Ctrl-e</code></li>
-      <li><b>Language servers</b><span>Built-in defaults for Rust, TypeScript and JavaScript, Markdown, JSON, TOML, YAML, Lua, and Fish. Tree-sitter highlighting.</span><code>gd · K</code></li>
-      <li><b>130+ themes</b><span>Bundled in the binary and previewed live. Pick a light and a dark theme, and Red follows your terminal between them. VS Code themes work too.</span><code>Space t</code></li>
-      <li><b>Lua plugins</b><span>Plugins in Lua 5.5, with an SDK to look up the API and test a draft in a throwaway editor. The file tree, search, Git, and agent are plugins too.</span><code>red plugin try</code></li>
-      <li><b>Safe from other tools</b><span>If something else rewrites a file you're editing, both versions are kept until you choose.</span><code>:diffdisk</code></li>
-    </ul>
-  </div>
-</section>
-
-<section class="red inst" id="install">
-  <div class="wrap">
-    <h2>get red</h2>
-    <div class="oss">
-      <div class="os"><span>macOS · Linux</span><button class="cmd" data-copy="curl -fsS https://getred.dev/install.sh | sh"><span>curl -fsS https://getred.dev/install.sh | sh</span><b>copy</b></button></div>
-      <div class="os"><span>Homebrew</span><button class="cmd" data-copy="brew install codersauce/tap/red"><span>brew install codersauce/tap/red</span><b>copy</b></button></div>
-      <div class="os"><span>Windows</span><button class="cmd" data-copy="irm https://getred.dev/install.ps1 | iex"><span>irm https://getred.dev/install.ps1 | iex</span><b>copy</b></button></div>
-    </div>
-    <p class="fine">The installers verify the release checksum and run <code>red --self-check</code>. Agent features are optional and need Codex CLI or Claude Code, installed and signed in. Using a coding agent? Point it at <a href="/llms.txt">getred.dev/llms.txt</a>.</p>
-  </div>
-  <footer class="wrap">
-    <span>red · MIT · codersauce</span>
-    <span><a href="https://github.com/codersauce/red">GitHub</a> · <a href="/docs">Docs</a> · <a href="/releases">Releases</a> · <a href="https://github.com/codersauce/red/releases/latest">Downloads</a> · <a href="https://discord.gg/5PWvAUNRHU">Discord</a> · <a href="/llms.txt">llms.txt</a></span>
-  </footer>
-</section>
-
-<div class="toast" id="toast" role="status">Copied</div>
-
-<script>
-// ---- wordmark: blinking cursor, then r-e-d typed with key clicks ----
-(() => {
-  const word = document.getElementById("top");
-  const cur = document.getElementById("cur");
-  const chars = [...word.querySelectorAll(".ch")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let ctx = null, timers = [];
-
-  function audio() {
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      ctx = new AC();
-    }
-    return ctx;
-  }
-  // Unlock audio on the first interaction, so later keystrokes can click.
-  const unlock = () => { const a = audio(); if (a && a.state !== "running") a.resume().catch(() => {}); };
-  addEventListener("pointerdown", unlock, { once: true });
-  addEventListener("keydown", unlock, { once: true });
-
-  // A mechanical key: a bright noise tick, a low thump, and a quieter release.
-  function keyClick(strength = 1) {
-    const a = audio();
-    if (!a || a.state !== "running") return;
-    const t = a.currentTime;
-    const out = a.createGain();
-    out.gain.value = 0.55 * strength;
-    out.connect(a.destination);
-
-    const tick = (at, gain, freq) => {
-      const len = Math.floor(a.sampleRate * 0.035);
-      const buf = a.createBuffer(1, len, a.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
-      const src = a.createBufferSource();
-      src.buffer = buf;
-      const bp = a.createBiquadFilter();
-      bp.type = "bandpass"; bp.frequency.value = freq; bp.Q.value = 0.9;
-      const g = a.createGain(); g.gain.value = gain;
-      src.connect(bp).connect(g).connect(out);
-      src.start(at);
-    };
-    const thump = (at, gain) => {
-      const o = a.createOscillator();
-      const g = a.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(190 + Math.random() * 30, at);
-      o.frequency.exponentialRampToValueAtTime(70, at + 0.05);
-      g.gain.setValueAtTime(gain, at);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.06);
-      o.connect(g).connect(out);
-      o.start(at); o.stop(at + 0.07);
-    };
-    const f = 2600 + Math.random() * 1400;
-    tick(t, 1, f);
-    thump(t, 0.5);
-    tick(t + 0.075 + Math.random() * 0.02, 0.35, f * 1.3); // key release
-  }
-
-  function place(n) { // show the first n letters, cursor after them
-    chars.forEach((c, i) => c.classList.toggle("pending", i >= n));
-    word.insertBefore(cur, chars[n] || null);
-  }
-  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-
-  function play() {
-    timers.forEach(clearTimeout); timers = [];
-    place(0);
-    cur.classList.add("blink");
-    let t = 1600;                          // idle blinking on an empty line
-    at(t, () => cur.classList.remove("blink")); // solid while typing, like a terminal
-    t += 260;
-    chars.forEach((_, i) => {
-      at(t, () => { place(i + 1); keyClick(i === 0 ? 1 : 0.9); });
-      t += 140 + Math.random() * 70;
-    });
-    at(t + 420, () => cur.classList.add("blink"));
-    at(t + 420 + 1050 * 4, () => cur.classList.remove("blink")); // settle solid
-  }
-
-  document.getElementById("retype").addEventListener("click", () => { unlock(); play(); });
-  if (!reduce) play();
-})();
-
-// ticker: duplicate once so the loop is seamless
-const keys=["Ctrl-p bucket ⏎","gx","ciw","Space A <i>make refill saturate</i>","Space e e","u","gT","V","Space i","Space e s","Space G","s","c","Ctrl-n ×3","Ctrl-\\","red --attach work","dap",":wq"];
-const t=document.getElementById("tape");
-const once=keys.map(k=>`<span>${k}</span>`).join("");
-t.innerHTML=once+once;
-
-// Use PowerShell as the primary command on Windows. The full platform list stays below.
-const heroInstall=document.getElementById("hero-install");
-const platform=navigator.userAgentData?.platform || navigator.platform || "";
-if(/^win/i.test(platform) || /Windows NT/i.test(navigator.userAgent)){
-  const command="irm https://getred.dev/install.ps1 | iex";
-  heroInstall.dataset.copy=command;
-  heroInstall.querySelector("span").textContent=command;
-  heroInstall.setAttribute("aria-label","Copy Windows PowerShell install command");
-}
-
-// play videos only while visible; click toggles
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  const v=e.target;
-  if(e.isIntersecting && !v.dataset.paused && !reduce){v.play().catch(()=>{})}else{v.pause()}
-}),{threshold:.35});
-document.querySelectorAll("video").forEach(v=>{
-  io.observe(v);
-  v.addEventListener("click",()=>{if(v.paused){delete v.dataset.paused;v.play()}else{v.dataset.paused=1;v.pause()}});
-});
-
-// copy buttons
-const toast=document.getElementById("toast");
-document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent="Copied"}
-  catch{toast.textContent="Select the command to copy it"}
-  toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1400);
-}));
-</script>
+    <video preload="none" controls playsinline data-poster="/media/launch/revide-poster.jpg" aria-label="Introducing Revide, Red for your desktop">
+      <source data-src="/media/launch/revide.mp4" type="video/mp4">
+      <track kind="captions" src="/media/launch/revide.en.vtt" srclang="en" label="English">
+    </video>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="manual-copy" aria-labelledby="copy-title">
+    <div class="dialog-top"><h3 id="copy-title">Copy this text</h3><button class="close" type="button" data-close aria-label="Close copy dialog"><svg class="ico"><use href="#x"/></svg></button></div>
+    <textarea readonly aria-label="Text to copy" rows="4"></textarea>
+  </dialog>
 </body>
 </html>

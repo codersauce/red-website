@@ -1,4 +1,12 @@
-# Direction A recordings
+# Red and Revide recordings
+
+The 42-second Revide film in `public/media/launch/` uses a scripted sample project
+in the native renderer, Windows and Linux desktop footage, an original score,
+and synthetic narration. The English captions match the ree-VYDE cut.
+Keep `revide.mp4`, its poster, and `revide.en.vtt` in sync when replacing it.
+The short pronunciation clip comes from the same voice track.
+
+## Terminal recordings
 
 The homepage's seven silent MP4 loops and their posters live in `public/media/`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.
 The VHS tapes, reset fixture, capture settings, and postprocessor here are the
@@ -38,5 +46,6 @@ captures/og/render.sh
 `record.sh` resets a disposable `/tmp/demo` fixture before each take and uses
 an isolated `XDG_CONFIG_HOME`. It invokes the logged-in Codex CLI for the Agent
 scene, so their output and timing can vary. The tape header
-expects Berkeley Mono and Symbols Nerd Font Mono. The social card source is
-`og/og.html`; it uses `public/media/a-agent.png`.
+expects Berkeley Mono and Symbols Nerd Font Mono. The social card source in
+`og/og.html` uses the local homepage fonts and the three keycaps from
+`public/media/launch/`.

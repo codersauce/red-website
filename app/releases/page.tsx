@@ -8,7 +8,7 @@ import { releases } from "../release-content";
 
 export const metadata: Metadata = {
   title: "Releases — red editor",
-  description: `Explore what shipped in Red ${releaseVersion}, with release history from v0.8.0 and the new standalone updater.`,
+  description: `Explore what shipped in Red ${releaseVersion}, including Revide desktop downloads and release history from v0.8.0.`,
   alternates: { canonical: "/releases" },
 };
 

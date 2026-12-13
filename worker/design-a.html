@@ -171,11 +171,11 @@ footer a{text-decoration:none}
   <div class="hero">
     <div>
       <p class="claim">Vim keys.<br><em>Agent inside.</em><br>One binary.</p>
-      <p class="sub">A terminal editor for people who think in motions, with a coding agent that edits through your buffers instead of behind them.</p>
+      <p class="sub">A terminal editor for people who think in motions. Run tests with Codex or Claude Code and follow edits in your buffers.</p>
       <div class="install">
         <button class="cmd" id="hero-install" type="button" aria-label="Copy macOS and Linux install command" data-copy="curl -fsS https://getred.dev/install.sh | sh"><span>curl -fsS https://getred.dev/install.sh | sh</span><b>copy</b></button>
       </div>
-      <p class="alt">or <a href="#install">Homebrew and other install options</a></p>
+      <p class="alt"><a href="/docs/getting-started/install#revide">Download Revide for desktop</a> · <a href="#install">Other install options</a></p>
     </div>
     <figure class="slab tilt" style="margin:0">
       <video src="/media/a-hero.mp4" poster="/media/a-hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="Recording: search, multi-cursor rename, undo, fuzzy file open in red"></video>
@@ -206,13 +206,13 @@ footer a{text-decoration:none}
     <div class="copy">
       <div class="label"><i></i>Space A</div>
       <h2>The agent works <em>through</em> your editor.</h2>
-      <p>Codex or Claude Code sees what you see: open buffers, unsaved changes, the selection, and the diagnostics. Its edits go through Red's editor transactions and save paths, never behind your back.</p>
+      <p>Codex or Claude Code sees what you see: open buffers, unsaved changes, the selection, and the diagnostics. Use Follow to watch edits made through Red.</p>
       <ul class="facts">
         <li>Reads the live buffer, including edits you haven't saved.</li>
-        <li>Changes are revision-checked and confined to the workspace.</li>
-        <li>Every edit is attributed to its conversation, and you can resume it later.</li>
+        <li>Red checks file revisions before applying editor edits.</li>
+        <li>Native tools can change files on disk outside editor undo.</li>
         <li>Codex is the default. Set <code>agent.backend = "claude"</code> to use Claude Code instead.</li>
-        <li>Select a line and press <kbd>Space i</kbd> to ask about just that. The answer is one undoable edit.</li>
+        <li>Select a line and press <kbd>Space i</kbd> to ask about just that. Exact inline edits stay unsaved and undoable.</li>
       </ul>
     </div>
     <figure class="slab tilt" style="margin:0">

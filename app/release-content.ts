@@ -1,5 +1,28 @@
 export const releases = [
 {
+  "version": "v0.16.1",
+  "id": "release-v0-16-1",
+  "headline": "More reliable code actions and cursor positioning",
+  "summary": "Red and Revide now keep your cursor on the same text when an import shifts the code. Completions show the new cursor position immediately, and Rust Glancer can suggest imports when you request code actions.",
+  "highlights": [
+    {
+      "id": "rust-import-actions",
+      "title": "Find missing imports with Rust Glancer",
+      "description": "Open code actions on an unresolved name. Red now tells the language server you requested actions explicitly, so Rust Glancer can look for imports instead of returning an empty list."
+    },
+    {
+      "id": "workspace-edit-cursor",
+      "title": "Keep your place when applying code actions",
+      "description": "When an edit adds lines above the cursor, the cursor and view follow the original text. Adding an import no longer leaves you on the previous line."
+    },
+    {
+      "id": "completion-cursor",
+      "title": "See the cursor move as soon as you accept a completion",
+      "description": "Accept a suggestion and the cursor appears at the new insertion point immediately. You no longer need another keystroke to see where typing will continue."
+    }
+  ]
+},
+{
   "version": "v0.16.0",
   "id": "release-v0-16-0",
   "headline": "Explore types from documentation",

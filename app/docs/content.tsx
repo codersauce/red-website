@@ -33,7 +33,7 @@ export const docPages: DocPageDefinition[] = [
         <ul>
           <li>macOS · <a className="text-link" href={desktop.appleSilicon}>Apple Silicon</a> or <a className="text-link" href={desktop.macIntel}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
           <li><a className="text-link" href={desktop.windowsX64}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
-          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.16.0 build requires glibc 2.43 or later. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
+          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.16.1 build requires glibc 2.43 or later. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
         </ul>
         <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. To update Revide, download the new package.</p>
       </section>

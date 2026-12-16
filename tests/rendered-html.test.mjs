@@ -63,6 +63,10 @@ test("offers the same Revide downloads on the homepage and in the install guide"
   assert.doesNotMatch(html, /\{\{\w+\}\}/);
   assert.match(html, /href="\/docs\/getting-started\/install#revide"/);
   assert.match(guide, /id="revide"/);
+  assert.match(guide, /install-linux.sh/);
+  const updating = await (await render("/docs/getting-started/updating")).text();
+  assert.match(updating, /id="update-revide"/);
+  assert.match(updating, /Software Update/);
   assert.match(guide, /href="\/#revide"/);
   assert.match(html, /id="revide"/);
   const packages = source => [...source.matchAll(/href="(https:\/\/github\.com\/codersauce\/red\/releases\/download\/[^"]+\/revide-[^"]+)"/g)]
@@ -130,12 +134,13 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(releases, new RegExp(escapeRegExp(publishedVersion)));
   assert.match(releases, /Available now/i);
   const versions = [...releases.matchAll(/<h2>(v\d+\.\d+\.\d+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(versions, ["v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.deepEqual(versions, ["v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
   assert.equal(versions[0], publishedVersion);
   for (const version of versions) {
     assert.match(releases, new RegExp(`id="release-${version.replaceAll(".", "-")}"`));
     assert.match(releases, new RegExp(`https://github.com/codersauce/red/releases/tag/${escapeRegExp(version)}`));
   }
+  assert.match(releases, /Revide keeps itself up to date/);
   assert.match(releases, /Jump to a folder in Neo-tree/);
   assert.match(releases, /Find missing imports with Rust Glancer/);
   assert.match(releases, /Jump to a type from documentation/);

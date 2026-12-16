@@ -1,5 +1,28 @@
 export const releases = [
 {
+  "version": "v0.16.3",
+  "id": "release-v0-16-3",
+  "headline": "Revide keeps itself up to date",
+  "summary": "Install Revide 0.16.3 manually once. For future releases, follow download progress in the status line and restart when you’re ready. Red and Revide now share a version number.",
+  "highlights": [
+    {
+      "id": "revide-updates",
+      "title": "Keep editing while Revide downloads",
+      "description": "A small status line hint shows when an update is available. Click it to see release notes and download progress. Choose Restart & Update when you’re ready or let Revide install on quit."
+    },
+    {
+      "id": "revide-preferences",
+      "title": "Choose when to update",
+      "description": "Open Settings → General → Software Update to choose automatic installation, downloads only, notifications or manual checks. Use :update to check now. Portable Linux copies keep using their original installation method."
+    },
+    {
+      "id": "revide-version",
+      "title": "One version for Red and Revide",
+      "description": "Revide now reports the version of the Red editor it includes. Check the version in Settings or run revide --version."
+    }
+  ]
+},
+{
   "version": "v0.16.2",
   "id": "release-v0-16-2",
   "headline": "Find a folder without losing your place",

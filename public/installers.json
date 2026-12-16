@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "codersauce/red",
-  "sourceCommit": "a0c270648be6f846183aa8b5b1976096176be7e4",
-  "version": "0.16.1",
+  "sourceCommit": "a6c73c41be9b524dee1217b1041c5c3722f9de92",
+  "version": "0.16.2",
   "files": {
     "install.sh": "fc038ef68e61237896b80cc997c34f0c8ed1a1999aa2d0263d0361006bd89e5b",
     "install.ps1": "8e567c815099c67f7e6dfebb8d7f63864155f46f3af167b219b7d9539c30b50a"

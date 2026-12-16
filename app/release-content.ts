@@ -1,5 +1,28 @@
 export const releases = [
 {
+  "version": "v0.16.2",
+  "id": "release-v0-16-2",
+  "headline": "Find a folder without losing your place",
+  "summary": "In Red and Revide, Neo-tree brings back the surrounding files when you finish a search. Jumps to the last line keep wrapped text in view, and compatible Rust Glancer builds can show named type links in hover documentation.",
+  "highlights": [
+    {
+      "id": "neotree-search",
+      "title": "Jump to a folder in Neo-tree",
+      "description": "Press D to find a folder or / to search files and folders. Enter on a folder reveals it in the full tree. Esc restores the previous selection and expanded folders. Use f to keep a filter and Ctrl-x to clear it."
+    },
+    {
+      "id": "wrapped-last-line",
+      "title": "Keep wrapped lines in view at the end of a file",
+      "description": "With wrapping enabled, press G or use :$ to jump to the last line. Short final lines now appear with the preceding text above them instead of leaving most of the window blank."
+    },
+    {
+      "id": "glancer-hover-navigation",
+      "title": "Follow named types with Rust Glancer",
+      "description": "With a Rust Glancer build that supports hover actions, press K twice to focus documentation. Select a type and press Enter to jump to its definition. Ctrl-o takes you back."
+    }
+  ]
+},
+{
   "version": "v0.16.1",
   "id": "release-v0-16-1",
   "headline": "More reliable code actions and cursor positioning",

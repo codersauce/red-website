@@ -33,9 +33,9 @@ export const docPages: DocPageDefinition[] = [
         <ul>
           <li>macOS · <a className="text-link" href={desktop.appleSilicon}>Apple Silicon</a> or <a className="text-link" href={desktop.macIntel}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
           <li><a className="text-link" href={desktop.windowsX64}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
-          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.16.2 build requires glibc 2.43 or later. Extract it and run <code>./usr/bin/revide --chooser</code> from the extracted directory.</li>
+          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.16.3 build requires glibc 2.43 or later. Extract it and run <code>sh install-linux.sh</code> for automatic updates. Add <code>~/.local/bin</code> to your PATH. For a portable copy, run <code>./usr/bin/revide --chooser</code> directly.</li>
         </ul>
-        <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. To update Revide, download the new package.</p>
+        <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. If you have an earlier version, install Revide 0.16.3 manually once. See <Link href="/docs/getting-started/updating#update-revide">Update Revide</Link> for future releases.</p>
       </section>
 
       <section>
@@ -89,6 +89,12 @@ export const docPages: DocPageDefinition[] = [
         <CodeBlock language="shell">red update</CodeBlock>
         <p>Inside the editor, run <kbd>:update</kbd> or choose <strong>Update Red</strong> in the command palette. You can continue editing while the update worker runs.</p>
         <p>The updater verifies the archive's published SHA-256 checksum, candidate version, and bundled runtime before replacing the executable. From Red v0.10.0, it also checks the release's minisign signature on that checksum list first, so a release whose checksums were changed after signing is refused. Restart your editing sessions to use the new version. If a detached session is active, save and stop it before updating.</p>
+      </section>
+      <section>
+        <h2 id="update-revide">Update Revide</h2>
+        <p>Starting with 0.16.3, Revide checks daily for stable releases. Click the status line hint to see release notes or download progress. Save your work, then choose <strong>Restart &amp; Update</strong> or let Revide install on quit. Closing a project leaves the app running.</p>
+        <p>Choose <strong>Settings → General → Software Update</strong> to install on quit, download only, receive notifications or turn off automatic checks. Run <kbd>:update</kbd> to check now. Revide and the terminal editor have separate settings.</p>
+        <p>Use a writable Applications folder on macOS, the default per-user installer on Windows or the managed Linux install. For a portable Linux copy, download and extract the new release manually.</p>
       </section>
       <section>
         <h2 id="migrate-an-older-standalone-installation">Migrate an older standalone installation</h2>

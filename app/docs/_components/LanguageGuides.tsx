@@ -111,7 +111,7 @@ builtin = "toml"`}</CodeBlock>
       <p>The <a href={repository}>language pack repository</a> includes a small <a href={`${repository}/blob/main/examples/elm.toml`}>Elm example</a>. It gives <code>.elm</code> files colors and line comments. You can try it locally without an Elm compiler or language server.</p>
       <CodeBlock language="shell">{`git clone https://github.com/codersauce/red-language-packs.git
 cd red-language-packs`}</CodeBlock>
-      <p>To work with Codex, open this checkout and use the <a href={`${repository}/blob/main/.agents/skills/add-red-language/SKILL.md`}>repository skill</a>. You can also follow the steps below by hand.</p>
+      <p>To work with Codex, open this checkout and use the <a href={`${repository}/blob/main/.agents/skills/add-red-language/SKILL.md`}><code>$add-red-language</code> skill</a>. You can also follow the steps below by hand.</p>
       <CodeBlock language="text">{`Use $add-red-language to add syntax highlighting for .elm files.
 Start with the Elm example, verify the captures, and leave installation to me.`}</CodeBlock>
     </section>

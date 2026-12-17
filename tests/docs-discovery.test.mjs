@@ -73,6 +73,9 @@ test("the Elm walkthrough keeps installation and native approval in separate cop
   const response = await fetchBuiltWorker("/docs/languages/add.md");
   assert.equal(response.status, 200);
   const tree = unified().use(remarkParse).parse(await response.text());
+  assert.ok(collect(tree, (node) => node.type === "link").some((link) =>
+    link.url === "https://github.com/codersauce/red-language-packs/blob/main/.agents/skills/add-red-language/SKILL.md"));
+  assert.ok(collect(tree, (node) => node.type === "code").some((block) => block.value.includes("Use $add-red-language")));
   const blocks = collect(tree, (node) => node.type === "code" && node.lang === "shell").map((node) => node.value);
   const install = blocks.indexOf("red plugin install --path packs/elm");
   const approval = blocks.findIndex((block) => block.startsWith("red language trust elm\n"));

@@ -529,6 +529,7 @@ export const docPages: DocPageDefinition[] = [
         <p>Native grammars run inside Red. If you trust the installed code, choose <strong>Approve native grammar</strong> in the picker or run the following command with the language ID, <code>go</code>. Approval covers the exact file and digest. Review a changed binary before approving it again.</p>
         <CodeBlock language="shell">red language trust go</CodeBlock>
         <p>Run <kbd>:languages reload</kbd> in Red, open a Go file and check <kbd>:syntax</kbd>. Install <code>gopls</code> separately for completion and navigation. To revoke approval, run <InlineCode language="shell">red language untrust go</InlineCode>.</p>
+        <p>Can’t find your language? Follow the <Link href="/docs/languages/add#get-the-example">Elm walkthrough</Link> or use the <a href="https://github.com/codersauce/red-language-packs/blob/main/.agents/skills/add-red-language/SKILL.md"><code>$add-red-language</code> skill</a> in Codex to build and test a pack in the language pack repository.</p>
       </section>
     </>,
   },

@@ -9,6 +9,7 @@ import HighlightedInstallPicker from "./_components/HighlightedInstallPicker";
 import AgentDocs from "./_components/AgentDocs";
 import ForAgents from "./_components/ForAgents";
 import JsonRpcGuide from "./_components/JsonRpcGuide";
+import { AddLanguage, SupportedLanguages } from "./_components/LanguageGuides";
 import { docMetadata, type DocMetadata } from "./manifest";
 import { installerSourceCommit, releaseVersion } from "../installers.generated";
 import { revideDownloads } from "../install-methods";
@@ -480,9 +481,10 @@ export const docPages: DocPageDefinition[] = [
   {
     ...docMetadata("languages"),
     render: () => <>
+      <p>Looking for syntax colors? Check <Link href="/docs/languages/supported">supported languages</Link> for built-in highlighting and available packs. If your language is missing, <Link href="/docs/languages/add">add a language</Link> with the Elm walkthrough.</p>
       <section>
         <h2 id="use-a-language-server">Use a language server</h2>
-        <p>Red starts a configured server after you open a matching file. The built-in defaults cover Rust, Fish, Markdown, JavaScript and TypeScript, JSON, TOML, YAML, and Lua; those server executables must be installed separately and available on <code>PATH</code>. Red includes its own server for <code>.hk</code> and <code>.husk</code> files.</p>
+        <p>Red starts a configured server when you open a matching file. Install the <Link href="/docs/languages/supported#built-in-highlighting">server for your language</Link> on <code>PATH</code>. Red includes its own server for <code>.hk</code> and <code>.husk</code> files.</p>
         <div className="docs-key-grid">
           <div><kbd>K</kbd><span>Preview documentation, then press K again to focus it</span></div>
           <div><kbd>gd</kbd><span>Go to definition</span></div>
@@ -518,14 +520,20 @@ export const docPages: DocPageDefinition[] = [
       <section>
         <h2 id="python">Python and filetype detection</h2>
         <p>Red and Revide use filenames, paths and file contents to identify filetypes. Python scripts and type stubs have built-in highlighting and indentation from v0.15.0. Install Pyright and put <code>pyright-langserver</code> on your PATH for completion and diagnostics. Run <kbd>:languages reload</kbd> to pick it up. Black formatting is opt-in.</p>
+      </section>
+
+      <section>
         <h2 id="install-a-language-pack">Install a language pack</h2>
-        <p>Open <strong>Language packs</strong> from the command palette, or use the CLI:</p>
+        <p>Open <strong>Language packs</strong> from the command palette to check compatibility and choose a pack. To install from the terminal, use the <Link href="/docs/languages/supported#published-packs">package ID</Link>. Here’s how to install Go.</p>
         <CodeBlock language="shell">{`red plugin catalog\nred plugin install --catalog go-language`}</CodeBlock>
-        <p>Native Tree-sitter grammars execute inside the editor. Installing a pack doesn't approve them automatically; trust only the exact verified grammar bytes you intend to load.</p>
-        <CodeBlock language="shell">{`red language trust LANGUAGE_ID\nred language untrust LANGUAGE_ID`}</CodeBlock>
+        <p>Native grammars run inside Red. If you trust the installed code, choose <strong>Approve native grammar</strong> in the picker or run the following command with the language ID, <code>go</code>. Approval covers the exact file and digest. Review a changed binary before approving it again.</p>
+        <CodeBlock language="shell">red language trust go</CodeBlock>
+        <p>Run <kbd>:languages reload</kbd> in Red, open a Go file and check <kbd>:syntax</kbd>. Install <code>gopls</code> separately for completion and navigation. To revoke approval, run <InlineCode language="shell">red language untrust go</InlineCode>.</p>
       </section>
     </>,
   },
+  { ...docMetadata("supported-languages"), render: () => <SupportedLanguages /> },
+  { ...docMetadata("add-language"), render: () => <AddLanguage /> },
   {
     ...docMetadata("typescript-eslint"),
     render: () => <>
@@ -969,6 +977,7 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="install-a-package">Install a package</h2>
         <CodeBlock language="shell">{`red plugin catalog\nred plugin install --catalog go-language\nred plugin install owner/repository\nred plugin install --path ~/code/my-red-plugin`}</CodeBlock>
         <p>Catalog packages use immutable release archives with recorded checksums. GitHub and local-path sources remain explicitly unreviewed. Installing a package never grants implicit approval to execute a native Tree-sitter grammar.</p>
+        <p>For syntax highlighting, <Link href="/docs/languages/supported">find a language pack</Link> or <Link href="/docs/languages/add">build one from a grammar</Link>.</p>
       </section>
 
       <section>
@@ -1269,7 +1278,7 @@ export const docPages: DocPageDefinition[] = [
 
       <section>
         <h2 id="manage-packages-and-languages">Manage packages and languages</h2>
-        <CodeBlock language="shell">{`red plugin catalog\nred plugin install [OWNER/REPOSITORY]\nred plugin install --path DIRECTORY\nred plugin install --catalog ID\nred plugin list\nred plugin update ID\nred plugin update --all\nred plugin disable ID\nred plugin enable ID\nred plugin remove ID [--purge]\n\nred language trust LANGUAGE_OR_PATH\nred language untrust LANGUAGE_OR_PATH\nred language check-indent FIXTURES.json`}</CodeBlock>
+        <CodeBlock language="shell">{`red plugin catalog\nred plugin install [OWNER/REPOSITORY]\nred plugin install --path DIRECTORY\nred plugin install --catalog ID\nred plugin list\nred plugin update ID\nred plugin update --all\nred plugin disable ID\nred plugin enable ID\nred plugin remove ID [--purge]\n\nred language detect [--json] PATH\nred language detect --json --name FILENAME -\nred language trust LANGUAGE_OR_PATH\nred language untrust LANGUAGE_OR_PATH\nred language check-indent FIXTURES.json`}</CodeBlock>
         <p>Packages installed with Nix, Scoop, DEB, or RPM provide the command as <code>red-editor</code>.</p>
       </section>
 

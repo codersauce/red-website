@@ -33,6 +33,11 @@ export default function ForAgents() {
     </section>
 
     <section>
+      <h2 id="language-packs">Check language support</h2>
+      <p>Run <InlineCode language="shell">red language detect --json FILE</InlineCode> to check the filetype and highlighter separately. Check <Link href="/docs/languages/supported">supported languages</Link> before creating a pack. For a new grammar, follow <Link href="/docs/languages/add">Add a language</Link> and use <code>$add-red-language</code> in the language pack repository. Leave native grammar approval to the user.</p>
+    </section>
+
+    <section>
       <h2 id="configure-typescript-eslint-and-prettier">Configure TypeScript, ESLint, and Prettier</h2>
       <p>Follow the complete <Link className="text-link" href="/docs/languages/typescript-eslint">TypeScript and ESLint guide</Link>, including its recorded compatibility baseline. Keep Red&apos;s built-in TypeScript server and register ESLint with overlapping document selectors. Install both server executables on <code>PATH</code>, and install ESLint, TypeScript, and Prettier in the project. ESLint also needs the guide&apos;s empty-section <code>workspace/configuration</code> settings.</p>
       <p>Retain external Prettier formatting with <InlineCode language="toml">formatting.provider = &quot;auto&quot;</InlineCode> and a language formatter definition. Formatter lookup checks the project&apos;s <code>node_modules/.bin</code> before <code>PATH</code>; do not assume language-server startup uses that same lookup. Add formatter definitions for the other language keys if editing JSX or TSX.</p>

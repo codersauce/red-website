@@ -108,6 +108,22 @@ export const docManifest = [
     "description": "Use completion, diagnostics, navigation, formatting, and language packs for the files in your workspace."
   },
   {
+    "id": "supported-languages",
+    "slug": "languages/supported",
+    "href": "/docs/languages/supported",
+    "section": "Editor",
+    "title": "Supported languages",
+    "description": "Find built-in syntax highlighting, published language packs, and the optional servers that provide completion and navigation."
+  },
+  {
+    "id": "add-language",
+    "slug": "languages/add",
+    "href": "/docs/languages/add",
+    "section": "Editor",
+    "title": "Add a language",
+    "description": "Use an existing highlighter for a new file extension, or build an Elm language pack and adapt it to another language."
+  },
+  {
     "id": "typescript-eslint",
     "slug": "languages/typescript-eslint",
     "href": "/docs/languages/typescript-eslint",
@@ -266,6 +282,8 @@ export const docNavigation = [
       { ...docMetadata("markdown"), label: "Read and edit Markdown" },
       { ...docMetadata("explore"), label: "Explore code" },
       { ...docMetadata("languages"), label: "Language tools" },
+      { ...docMetadata("supported-languages"), label: "Supported languages" },
+      { ...docMetadata("add-language"), label: "Add a language" },
       { ...docMetadata("typescript-eslint"), label: "TypeScript and ESLint" },
       { ...docMetadata("git"), label: "Git" },
     ],

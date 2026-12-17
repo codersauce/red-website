@@ -30,6 +30,8 @@ const topics = [
       ["Read and edit Markdown", "/docs/editor/markdown"],
       ["Explore code", "/docs/editor/explore"],
       ["Language tools", "/docs/languages"],
+      ["Supported languages", "/docs/languages/supported"],
+      ["Add a language", "/docs/languages/add"],
       ["TypeScript and ESLint", "/docs/languages/typescript-eslint"],
       ["Git", "/docs/git"],
     ],

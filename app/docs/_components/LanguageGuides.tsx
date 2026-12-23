@@ -8,6 +8,7 @@ const repository = "https://github.com/codersauce/red-language-packs";
 // in the published Red release when updating this snapshot.
 const builtins = [
   ["Bash and shell scripts", "bash", null],
+  ["Blood", "blood", "blood lsp"],
   ["Configuration and INI", "cfg, conf, confini, dosini", null],
   ["Diff and patch", "diff", null],
   ["Fish", "fish", "fish-lsp"],
@@ -61,7 +62,7 @@ printf 'greet = "Hi"\\n' | red language detect --json --name Greeting.elm -`}</C
 
     <section>
       <h2 id="built-in-highlighting">Built-in highlighting</h2>
-      <p>Red v0.16.3 includes these highlighters. To force an ID for the current buffer, run a command such as <kbd>:syntax python</kbd>. Syntax colors work without a language server. A dash means Red has no default server for that row.</p>
+      <p>Red v0.17.0 includes these highlighters. To force an ID for the current buffer, run a command such as <kbd>:syntax python</kbd>. Syntax colors work without a language server. A dash means Red has no default server for that row.</p>
       <div className="docs-table-wrap"><table>
         <thead><tr><th>Language</th><th>Highlighter IDs</th><th>Default server</th></tr></thead>
         <tbody>
@@ -72,11 +73,12 @@ printf 'greet = "Hi"\\n' | red language detect --json --name Greeting.elm -`}</C
         </tbody>
       </table></div>
       <p>Red includes the Husk server. Install external servers separately on <code>PATH</code>. The default JSON server attaches to <code>.json</code> files. The JSON pack also covers <code>.jsonc</code>. Python has been built in since v0.15.0, including <code>.pyi</code> type stubs.</p>
+      <p>Starting with v0.17.0, <Link href="/docs/languages#blood">Blood</Link> highlighting works without a pack. Red starts <code>blood lsp</code> only when it finds <code>blood</code> on <code>PATH</code>.</p>
     </section>
 
     <section>
       <h2 id="published-packs">Published packs</h2>
-      <p>These packs appear in Red v0.16.3’s default catalog. Run <InlineCode language="shell">red plugin catalog</InlineCode> for current availability on your platform. Use the package ID to <Link href="/docs/languages#install-a-language-pack">install a pack</Link>. Each language links to its source and setup instructions.</p>
+      <p>These packs appear in Red’s default catalog. Run <InlineCode language="shell">red plugin catalog</InlineCode> for current availability on your platform. Use the package ID to <Link href="/docs/languages#install-a-language-pack">install a pack</Link>. Each language links to its source and setup instructions.</p>
       <div className="docs-table-wrap"><table>
         <thead><tr><th>Language</th><th>Package ID</th><th>Optional server command</th></tr></thead>
         <tbody>

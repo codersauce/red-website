@@ -134,8 +134,8 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(releases, new RegExp(escapeRegExp(publishedVersion)));
   assert.match(releases, /Available now/i);
   const versions = [...releases.matchAll(/<h2>(v\d+\.\d+\.\d+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(versions, ["v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
-  assert.equal(versions[0], publishedVersion);
+  assert.deepEqual(versions, ["v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.match(releases, /Blood is Red/);
   for (const version of versions) {
     assert.match(releases, new RegExp(`id="release-${version.replaceAll(".", "-")}"`));
     assert.match(releases, new RegExp(`https://github.com/codersauce/red/releases/tag/${escapeRegExp(version)}`));
@@ -184,6 +184,7 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(navigation, /Alt-p/);
   assert.match(navigation, /F4/);
   const languages = await (await render("/docs/languages")).text();
+  assert.match(visibleText(languages), /red plugin remove blood-language/);
   assert.match(languages, /format-on-save is pending/);
   assert.match(languages, /\/docs\/languages\/typescript-eslint/);
 
@@ -211,6 +212,8 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(jsonRpcText, /red\/DocumentWatch/);
   assert.match(jsonRpcText, /markdown-outline\/plugin\.ts/);
   assert.match(jsonRpcText, /markdown-outline\/plugin\.py/);
+
+  assert.equal(versions[0], publishedVersion);
 });
 
 test("syntax-highlights every documentation example without changing its text", async () => {

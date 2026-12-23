@@ -1,5 +1,28 @@
 export const releases = [
 {
+  "version": "v0.17.0",
+  "id": "release-v0-17-0",
+  "headline": "Blood is Red",
+  "summary": "Open a .blood file and start editing. Red and Revide now include highlighting and indentation for Blood, the new language from Anomaly, and use its language server when Blood is installed.",
+  "highlights": [
+    {
+      "id": "blood",
+      "title": "Edit Blood without a language pack",
+      "description": "Highlighting, comments and four-space indentation work as soon as you open a .blood file. With the Blood toolchain on PATH, you also get hover, go-to-definition and diagnostics from blood lsp. Blood is pre-alpha, so you can install the blood-language pack when you need a newer grammar."
+    },
+    {
+      "id": "language-setup",
+      "title": "Set up a language server from the file",
+      "description": "If a language pack's server is missing, click Enable or Set up on the bottom row, or run :LspSetup. Red looks for a server you already have before it offers a download, and you review every download first."
+    },
+    {
+      "id": "picker-mouse",
+      "title": "Use the mouse in every picker",
+      "description": "Click to select, double-click to accept and scroll the list or preview under the pointer. Every picker now shows what Enter and Esc do, even in a narrow terminal."
+    }
+  ]
+},
+{
   "version": "v0.16.3",
   "id": "release-v0-16-3",
   "headline": "Revide keeps itself up to date",

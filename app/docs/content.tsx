@@ -523,6 +523,13 @@ export const docPages: DocPageDefinition[] = [
       </section>
 
       <section>
+        <h2 id="blood">Blood</h2>
+        <p>In Red and Revide v0.17.0 or later, open any <code>.blood</code> file, including <code>package.blood</code> and <code>workspace.blood</code>, for highlighting, <code>{"//"}</code> comments, four-space indentation and syntax-aware selections. No setup is required. The language ID is <code>blood</code>.</p>
+        <p>For hover, go-to-definition and diagnostics, install the <a className="text-link" href="https://blood-lang.org/">Blood toolchain</a>. Red starts <code>blood lsp</code> when <code>blood</code> is on <code>PATH</code>. Otherwise, highlighting still works and Red reports no error.</p>
+        <p>Blood is pre-alpha. The Red project provides the built-in support. If you install <code>blood-language</code> for a newer grammar, the pack replaces the built-in grammar, queries and server settings. Run <InlineCode language="shell">red plugin remove blood-language</InlineCode> to restore the defaults.</p>
+      </section>
+
+      <section>
         <h2 id="install-a-language-pack">Install a language pack</h2>
         <p>Open <strong>Language packs</strong> from the command palette to check compatibility and choose a pack. To install from the terminal, use the <Link href="/docs/languages/supported#published-packs">package ID</Link>. Here’s how to install Go.</p>
         <CodeBlock language="shell">{`red plugin catalog\nred plugin install --catalog go-language`}</CodeBlock>

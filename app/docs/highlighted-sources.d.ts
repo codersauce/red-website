@@ -11,3 +11,7 @@ declare module "*?highlight=toml" {
   const source: import("./_components/highlight").Highlighted;
   export default source;
 }
+declare module "*?highlight=lua" {
+  const source: import("./_components/highlight").Highlighted;
+  export default source;
+}

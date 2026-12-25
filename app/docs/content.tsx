@@ -9,6 +9,7 @@ import HighlightedInstallPicker from "./_components/HighlightedInstallPicker";
 import AgentDocs from "./_components/AgentDocs";
 import ForAgents from "./_components/ForAgents";
 import JsonRpcGuide from "./_components/JsonRpcGuide";
+import MarginNotesTutorial from "./_components/MarginNotesTutorial";
 import { AddLanguage, SupportedLanguages } from "./_components/LanguageGuides";
 import { docMetadata, type DocMetadata } from "./manifest";
 import { installerSourceCommit, releaseVersion } from "../installers.generated";
@@ -1034,6 +1035,7 @@ export const docPages: DocPageDefinition[] = [
     render: () => <>
       <section>
         <h2 id="create-a-plugin">Create a plugin</h2>
+        <Callout title="Learn by building">Watch or read <Link href="/docs/plugins/margin-notes">Build Margin Notes</Link> to write a complete plugin with storage, events, a picker, and tests.</Callout>
         <p>Red v0.13.0 runs plugins on Lua 5.5 and ships a version-matched SDK. The interpreter is built into Red, so there&apos;s nothing else to install. Scaffold a package with a command and a test, then check and test it:</p>
         <CodeBlock language="shell">{`red plugin new say-hello\nred plugin check say-hello\nred plugin test say-hello`}</CodeBlock>
         <p>The package has a manifest, an entry file, a test, and LuaLS settings:</p>
@@ -1116,6 +1118,10 @@ export const docPages: DocPageDefinition[] = [
         <p>All 13 bundled plugins are Lua. Ejecting one copies it and its modules into your configuration directory, where it shadows the bundled copy. To port an existing Husk plugin, see <Link href="/docs/husk">Husk</Link>.</p>
       </section>
     </>,
+  },
+  {
+    ...docMetadata("margin-notes"),
+    render: () => <MarginNotesTutorial />,
   },
   {
     ...docMetadata("json-rpc-plugins"),

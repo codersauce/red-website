@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:03.915 --> 00:00:05.586
+Let's quit and come back.
+
+00:00:05.616 --> 00:00:07.068
+It's gone, of course.
+
+00:00:07.098 --> 00:00:11.128
+Our notes live in a variable, and the variable died with the editor.
+
+00:00:12.958 --> 00:00:15.306
+Every plugin gets its own storage.
+
+00:00:15.336 --> 00:00:19.050
+You give it a key and a value, and Red writes it to disk.
+
+00:00:19.080 --> 00:00:22.319
+But it belongs to the plugin, not to the project.
+
+00:00:22.349 --> 00:00:27.312
+So I put the current folder into the key, and every folder gets its own notes.
+
+00:00:27.911 --> 00:00:33.412
+When there's nothing saved yet, we get no table back, so we start with an empty one.
+
+00:00:33.442 --> 00:00:35.932
+Why red.array() and not two braces?
+
+00:00:35.962 --> 00:00:40.173
+Because an empty list and an empty object look the same in Lua.
+
+00:00:40.203 --> 00:00:43.861
+This says which one we mean when it's written to disk.
+
+00:00:45.757 --> 00:00:48.629
+Now we load the notes where we draw them.
+
+00:00:48.659 --> 00:00:51.778
+In the command it's load, change, save, draw.
+
+00:00:51.808 --> 00:00:54.680
+I don't keep a second copy between calls.
+
+00:00:54.710 --> 00:00:58.015
+That way, both of them read from the same place.
+
+00:01:01.075 --> 00:01:03.292
+And one new thing at the bottom:
+
+00:01:03.322 --> 00:01:04.179
+an event.
+
+00:01:04.209 --> 00:01:06.957
+When the editor is ready, draw the notes.
+
+00:01:08.787 --> 00:01:09.637
+Add the note.
+
+00:01:11.708 --> 00:01:13.478
+Now quit, and come back.
+
+00:01:14.681 --> 00:01:15.521
+It stayed.

@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:03.918 --> 00:00:07.531
+We have three notes in two files, and no way to find them.
+
+00:00:07.561 --> 00:00:09.068
+Let's build the list.
+
+00:00:12.098 --> 00:00:13.746
+A picker shows rows.
+
+00:00:13.776 --> 00:00:19.040
+Each row has an ID, a label, which is our note, and an annotation, the file
+
+00:00:19.070 --> 00:00:20.009
+and line.
+
+00:00:20.039 --> 00:00:25.044
+data is whatever we want to get back later, so I pass the complete note.
+
+00:00:25.074 --> 00:00:29.628
+And with a preview, Red shows the code around the line, for free.
+
+00:00:30.218 --> 00:00:35.406
+If a note belongs to a file outside this folder, strip_prefix returns nothing,
+
+00:00:35.436 --> 00:00:37.862
+and we show the full path instead.
+
+00:00:40.537 --> 00:00:42.544
+The command opens the picker.
+
+00:00:42.574 --> 00:00:46.968
+Its scope is global, so it also works when a side panel has the focus.
+
+00:00:46.998 --> 00:00:50.867
+When you choose a note, selected opens the file at that line.
+
+00:00:51.461 --> 00:00:54.050
+We also define an action of our own.
+
+00:00:54.080 --> 00:00:55.546
+Control D deletes.
+
+00:00:55.576 --> 00:01:00.223
+We find that note, remove it, save, and give the picker its new rows.
+
+00:01:00.253 --> 00:01:04.213
+It stays open, so you can clean up several notes in a row.
+
+00:01:04.243 --> 00:01:08.951
+And we draw again, so the note disappears from the code behind it too.
+
+00:01:11.205 --> 00:01:13.775
+Space, capital L, for the list.
+
+00:01:16.241 --> 00:01:18.812
+There they are, with the code beside them.
+
+00:01:18.842 --> 00:01:21.793
+I type a few letters, press Enter, and I'm there.
+
+00:01:22.380 --> 00:01:27.630
+The question about the type has been answered, so I select it and press Control D.
+
+00:01:27.660 --> 00:01:30.270
+Gone, from the list and from the code.

@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:03.908 --> 00:00:05.953
+So this is the whole plugin.
+
+00:00:05.983 --> 00:00:09.067
+A manifest, two Lua files and two test files.
+
+00:00:09.097 --> 00:00:11.814
+To share it, push the folder to GitHub.
+
+00:00:11.844 --> 00:00:16.636
+Then anyone can install it with one line, with your GitHub name in front.
+
+00:00:18.849 --> 00:00:21.124
+Before you do, one honest limit.
+
+00:00:21.154 --> 00:00:26.158
+If you move a line and change it, and then quit without saving, the note may
+
+00:00:26.188 --> 00:00:27.856
+not find its way back.
+
+00:00:27.886 --> 00:00:31.009
+It stays in the list, but not beside the code.
+
+00:00:33.126 --> 00:00:36.573
+And if you'd like to go further, here are three ideas.
+
+00:00:36.603 --> 00:00:38.254
+Give each note a color.
+
+00:00:38.284 --> 00:00:41.731
+Add a command that jumps to the next note in the file.
+
+00:00:41.761 --> 00:00:45.555
+Or show notes whose line is gone in the list with a warning.
+
+00:00:45.585 --> 00:00:49.032
+You've already seen everything you need for all three.
+
+00:00:49.625 --> 00:00:51.997
+When you need something new, ask Red.
+
+00:00:52.027 --> 00:00:54.958
+You can search the API by what a function does.
+
+00:00:54.988 --> 00:00:57.863
+And there are complete examples to start from.
+
+00:00:57.893 --> 00:01:01.662
+All of it is in your terminal and matches your version of Red.
+
+00:01:02.248 --> 00:01:06.785
+The finished code and every step along the way are linked on getred.dev.
+
+00:01:06.815 --> 00:01:09.655
+If you build something, I'd love to see it.
+
+00:01:09.685 --> 00:01:11.178
+Thanks for watching.

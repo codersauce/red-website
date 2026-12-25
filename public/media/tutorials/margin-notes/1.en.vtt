@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:03.909 --> 00:00:06.749
+When I read code, I leave myself questions.
+
+00:00:06.779 --> 00:00:08.273
+Why is this a usize?
+
+00:00:08.303 --> 00:00:10.089
+What happens at the edge?
+
+00:00:10.119 --> 00:00:14.952
+Usually those end up as comments I have to remember to delete, or in a notes
+
+00:00:14.982 --> 00:00:17.061
+file that goes stale in a day.
+
+00:00:17.657 --> 00:00:23.064
+So today we're building a plugin for Red that puts them right here, beside the line.
+
+00:00:23.094 --> 00:00:24.695
+This isn't a comment.
+
+00:00:24.725 --> 00:00:26.507
+The file hasn't changed.
+
+00:00:27.265 --> 00:00:28.637
+Git sees nothing.
+
+00:00:28.667 --> 00:00:32.295
+And when I come back tomorrow, the note is still here.
+
+00:00:32.877 --> 00:00:34.857
+Now the interesting part.
+
+00:00:34.887 --> 00:00:37.967
+If the code moves, the note moves with it.
+
+00:00:39.502 --> 00:00:42.500
+And there's a list of every note in the project.
+
+00:00:42.530 --> 00:00:45.472
+I can search it, jump to a note, or delete one.
+
+00:00:46.066 --> 00:00:47.567
+That's Margin Notes.
+
+00:00:47.597 --> 00:00:52.574
+It's under three hundred lines of Lua, and we'll write it from an empty folder.
+
+00:00:52.604 --> 00:00:56.344
+Along the way you'll meet most of what a Red plugin needs:
+
+00:00:56.374 --> 00:01:01.232
+commands, dialogs, drawing in the editor, storage, events, pickers and tests.
+
+00:01:01.262 --> 00:01:02.116
+Let's go.

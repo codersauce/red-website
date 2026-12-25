@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:03.916 --> 00:00:05.287
+Now let's break it.
+
+00:00:05.317 --> 00:00:10.106
+Two lines at the top, and our note is now talking about something else entirely.
+
+00:00:10.136 --> 00:00:13.076
+A note on the wrong line is worse than no note.
+
+00:00:13.672 --> 00:00:16.534
+So here's the real question of this video.
+
+00:00:16.564 --> 00:00:19.546
+After an edit, how do you find a line again?
+
+00:00:20.134 --> 00:00:23.356
+The line number isn't enough, we just saw that.
+
+00:00:23.386 --> 00:00:27.221
+The text of the line helps, but think of a closing brace.
+
+00:00:27.251 --> 00:00:29.246
+There may be fifty of them.
+
+00:00:29.276 --> 00:00:31.516
+So we'll remember three things:
+
+00:00:31.546 --> 00:00:35.504
+the line's text, the line before it, and the line after it.
+
+00:00:36.095 --> 00:00:37.877
+Then there are two rules.
+
+00:00:37.907 --> 00:00:38.754
+Rule one:
+
+00:00:38.784 --> 00:00:43.430
+if the same two neighbors are still around the same spot, that's our line.
+
+00:00:43.460 --> 00:00:48.457
+Even if its own text changed, because then we assume you edited the line itself.
+
+00:00:48.487 --> 00:00:49.334
+Rule two:
+
+00:00:49.364 --> 00:00:51.964
+otherwise, we search for the same text.
+
+00:00:51.994 --> 00:00:56.231
+We prefer the copy whose neighbors match, and then the closest one.
+
+00:00:56.261 --> 00:01:00.206
+If we can't find the text anywhere, we treat the line as gone.
+
+00:01:00.236 --> 00:01:01.551
+It isn't perfect.
+
+00:01:01.581 --> 00:01:06.461
+If you delete a line that has an exact copy somewhere else, the note can jump
+
+00:01:06.491 --> 00:01:07.513
+to the copy.
+
+00:01:07.543 --> 00:01:10.085
+For small notes, I can live with that.
+
+00:01:12.086 --> 00:01:16.251
+This goes in its own file, anchor.lua, and there's a reason.
+
+00:01:16.281 --> 00:01:18.920
+Nothing in here talks to the editor.
+
+00:01:18.950 --> 00:01:21.653
+Lines go in, a line number comes out.
+
+00:01:21.683 --> 00:01:25.656
+That makes it easy to think about, and very easy to test.
+
+00:01:26.241 --> 00:01:27.894
+at remembers a line.
+
+00:01:27.924 --> 00:01:33.524
+Red counts lines from zero and Lua counts from one, which explains the plus ones.
+
+00:01:33.554 --> 00:01:37.083
+neighbors counts how many of the two still match.
+
+00:01:37.672 --> 00:01:39.476
+And find is our two rules.
+
+00:01:39.506 --> 00:01:42.054
+Two matching neighbors, and we're done.
+
+00:01:42.084 --> 00:01:46.753
+Otherwise we go through every line with the same text and keep the best one:
+
+00:01:46.783 --> 00:01:50.362
+more matching neighbors first, then the shorter distance.
+
+00:01:50.951 --> 00:01:54.579
+The first if takes care of the notes we've already saved.
+
+00:01:54.609 --> 00:01:58.061
+They only know their line number, so we trust it once.
+
+00:01:58.091 --> 00:02:01.080
+The next time we draw, they get a full anchor.
+
+00:02:01.110 --> 00:02:03.402
+That's why I used a table earlier:
+
+00:02:03.432 --> 00:02:05.433
+old notes upgrade themselves.
+
+00:02:07.562 --> 00:02:10.900
+Before we connect it, let's find out if it works.
+
+00:02:10.930 --> 00:02:14.881
+To keep the tests readable, one letter stands for one line.
+
+00:02:14.911 --> 00:02:18.004
+So three letters are a file with three lines.
+
+00:02:20.123 --> 00:02:25.505
+follows remembers a line in one version of the file and looks for it in the next.
+
+00:02:25.535 --> 00:02:26.999
+An untouched line.
+
+00:02:27.029 --> 00:02:28.554
+A line pushed down.
+
+00:02:28.584 --> 00:02:30.358
+A line that was edited.
+
+00:02:30.388 --> 00:02:34.837
+Three closing braces, and we want the one with the same neighbors.
+
+00:02:34.867 --> 00:02:38.259
+A deleted line, which has to be reported as gone.
+
+00:02:38.289 --> 00:02:41.183
+And an old note that only knows its line.
+
+00:02:44.878 --> 00:02:48.425
+Six tests pass, and not one of them needed an editor.
+
+00:02:52.396 --> 00:02:54.660
+Now we connect it to the editor.
+
+00:02:54.690 --> 00:02:56.470
+We require the new file.
+
+00:02:56.500 --> 00:02:59.911
+Our helper now also splits the document into lines.
+
+00:02:59.941 --> 00:03:02.868
+And a new one, note_at, answers a question:
+
+00:03:02.898 --> 00:03:04.981
+is there a note on this line?
+
+00:03:05.011 --> 00:03:07.033
+We'll need that in a minute.
+
+00:03:09.486 --> 00:03:12.778
+render grows a little, so let's take it in three parts.
+
+00:03:13.374 --> 00:03:14.284
+Part one:
+
+00:03:14.314 --> 00:03:16.539
+which files are on the screen?
+
+00:03:16.569 --> 00:03:21.424
+You can have splits, so we ask for the windows and read every file once.
+
+00:03:22.020 --> 00:03:23.778
+Part two is the heart.
+
+00:03:23.808 --> 00:03:27.673
+For each note, we ask the anchor where its line is now.
+
+00:03:27.703 --> 00:03:31.824
+If it finds nothing, we draw nothing, but we keep the note.
+
+00:03:31.854 --> 00:03:34.570
+Undo the deletion, and it comes back.
+
+00:03:35.166 --> 00:03:36.189
+Part three:
+
+00:03:36.219 --> 00:03:40.712
+when a line has moved or changed, we remember its new surroundings.
+
+00:03:40.742 --> 00:03:45.296
+Each time we find a line, its anchor is updated for the next search.
+
+00:03:47.792 --> 00:03:50.088
+The command gets a bit smarter too.
+
+00:03:50.118 --> 00:03:53.435
+We need a saved file and a line with some text on it.
+
+00:03:53.465 --> 00:03:58.256
+If there's already a note, we open the dialog with the old text, so one key is
+
+00:03:58.286 --> 00:04:00.922
+enough to create a note and to change it.
+
+00:04:01.511 --> 00:04:03.080
+And look at this part.
+
+00:04:03.110 --> 00:04:07.477
+While the dialog is open, our function is paused, but the editor isn't.
+
+00:04:07.507 --> 00:04:12.331
+So we load the list again, and changes to other notes in the meantime are kept.
+
+00:04:15.917 --> 00:04:16.937
+Last piece:
+
+00:04:16.967 --> 00:04:18.295
+when do we draw?
+
+00:04:18.325 --> 00:04:23.668
+Whenever the text changes, a file opens, the windows change or the theme changes.
+
+00:04:23.698 --> 00:04:26.694
+But typing fires an event for every letter.
+
+00:04:26.724 --> 00:04:30.956
+So debounce waits until it's been quiet for fifty milliseconds.
+
+00:04:30.986 --> 00:04:36.267
+And tasks.latest means that if a newer drawing starts, the older one is dropped.
+
+00:04:38.097 --> 00:04:41.257
+Two lines at the top, and the note comes along.
+
+00:04:41.287 --> 00:04:44.688
+I write a comment on the line itself, and it stays.
+
+00:04:44.718 --> 00:04:46.795
+I delete the line, it's gone.
+
+00:04:46.825 --> 00:04:48.360
+Undo, and it's back.
+
+00:04:48.390 --> 00:04:50.467
+That's the behavior I wanted.

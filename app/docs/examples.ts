@@ -12,6 +12,16 @@ import python from "../../examples/markdown-outline/python/plugin.py?highlight=p
 import pythonManifest from "../../examples/markdown-outline/python/red-plugin.toml?highlight=toml";
 import typescript from "../../examples/markdown-outline/typescript/plugin.ts?highlight=typescript";
 import typescriptManifest from "../../examples/markdown-outline/typescript/red-plugin.toml?highlight=toml";
+import marginAnchor from "../../examples/margin-notes/anchor.lua?highlight=lua";
+import marginInit from "../../examples/margin-notes/init.lua?highlight=lua";
+import marginManifest from "../../examples/margin-notes/red-plugin.toml?highlight=toml";
+import marginAnchorTests from "../../examples/margin-notes/tests/anchor.lua?highlight=lua";
+import marginEditorTests from "../../examples/margin-notes/tests/editor.lua?highlight=lua";
+import marginAsk from "../../examples/margin-notes-steps/1-ask.lua?highlight=lua";
+import marginShow from "../../examples/margin-notes-steps/2-show.lua?highlight=lua";
+import marginSave from "../../examples/margin-notes-steps/3-save.lua?highlight=lua";
+import marginFollow from "../../examples/margin-notes-steps/4-follow.lua?highlight=lua";
+import marginReload from "../../examples/margin-notes-steps/5-reload.lua?highlight=lua";
 import type { Highlighted, TokenLine } from "./_components/highlight";
 
 export const outlinePlugin = {
@@ -21,6 +31,16 @@ export const outlinePlugin = {
     typescript: { source: firstTypescript, manifest: firstTypescriptManifest },
     python: { source: firstPython, manifest: firstPythonManifest },
   },
+};
+
+/** The Margin Notes tutorial: the finished plugin, and init.lua as it is after each chapter. */
+export const marginNotes = {
+  init: marginInit,
+  anchor: marginAnchor,
+  manifest: marginManifest,
+  anchorTests: marginAnchorTests,
+  editorTests: marginEditorTests,
+  steps: { ask: marginAsk, show: marginShow, save: marginSave, follow: marginFollow, reload: marginReload },
 };
 
 const indentation = (line: string) => line.length - line.trimStart().length;
@@ -40,25 +60,29 @@ function dedentLine(line: TokenLine, count: number): TokenLine {
 /**
  * One declaration from `source`: the line starting with `start` through the end
  * of its block, or up to (not including) the line starting with `until`.
+ * `END` as `until` takes the rest of the file.
  * Throws during rendering if the source no longer contains it.
  */
+export const END = "\0end of file";
 export function excerpt(source: Highlighted, start: string, until?: string): Highlighted {
   const lines = source.code.split("\n");
   const from = lines.findIndex((line) => line.trimStart().startsWith(start));
   if (from < 0) throw new Error(`Example excerpt not found: ${start}`);
   const base = indentation(lines[from]);
   let to = from;
-  if (until) {
+  if (until === END) {
+    to = lines.length - 1;
+  } else if (until) {
     to = lines.findIndex((line, index) => index > from && line.trimStart().startsWith(until)) - 1;
     if (to < from) throw new Error(`Example excerpt end not found: ${until}`);
   } else {
     for (let index = from + 1; index < lines.length; index += 1) {
       const line = lines[index];
       if (!line.trim()) continue;
-      const closing = /^[)\]}]/.test(line.trimStart());
+      const closing = /^(?:[)\]}]|end\b)/.test(line.trimStart());
       if (indentation(line) < base || (indentation(line) === base && !closing)) break;
       to = index;
-      if (indentation(line) === base && closing) break; // a TypeScript block's closing brace
+      if (indentation(line) === base && closing) break; // a TypeScript block's closing brace or a Lua block's end
     }
   }
   while (to > from && !lines[to].trim()) to -= 1;

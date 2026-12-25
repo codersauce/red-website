@@ -50,6 +50,7 @@ const topics = [
       ["Themes", "/docs/themes"],
       ["Plugins", "/docs/plugins"],
       ["Lua plugins", "/docs/plugins/lua"],
+      ["Tutorial: Margin Notes", "/docs/plugins/margin-notes"],
       ["JSON-RPC plugins", "/docs/plugins/json-rpc"],
       ["Husk", "/docs/husk"],
     ],

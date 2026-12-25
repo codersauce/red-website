@@ -1234,6 +1234,67 @@ img {
   font: 500 .86em var(--font-mono), monospace;
 }
 
+.tutorial-video {
+  overflow: hidden;
+  margin: 0 0 28px;
+  border: 1px solid var(--block-border);
+  border-radius: 9px;
+  background: var(--block-bg);
+}
+
+.tutorial-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #070606;
+}
+
+.docs-content .tutorial-video ol {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  columns: 2;
+  column-gap: 8px;
+}
+
+.docs-content .tutorial-video li {
+  margin: 0;
+  break-inside: avoid;
+  line-height: 1.4;
+}
+
+.docs-body .tutorial-video li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.docs-body .tutorial-video li a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.docs-body .tutorial-video li a[aria-current] {
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 650;
+}
+
+.tutorial-video time {
+  font-variant-numeric: tabular-nums;
+}
+
+.docs-content .tutorial-watch {
+  margin-top: -6px;
+  font-size: 14.5px;
+}
+
 .code-frame {
   overflow: hidden;
   margin: 21px 0;
@@ -2059,6 +2120,10 @@ img {
 }
 
 @media (max-width: 440px) {
+  .docs-content .tutorial-video ol {
+    columns: 1;
+  }
+
   .nav-links > a:not(.github-button) {
     display: none;
   }

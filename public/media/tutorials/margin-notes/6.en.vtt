@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:03.915 --> 00:00:06.015
+I've put the plugin beside our code.
+
+00:00:06.045 --> 00:00:08.501
+Now watch the note while I save the plugin.
+
+00:00:08.531 --> 00:00:10.175
+I haven't changed anything.
+
+00:00:10.773 --> 00:00:11.586
+It's gone.
+
+00:00:11.616 --> 00:00:12.693
+Did we lose it?
+
+00:00:13.279 --> 00:00:15.581
+I type one letter, and it's back.
+
+00:00:15.611 --> 00:00:18.153
+Typing is an event, so we drew again.
+
+00:00:18.183 --> 00:00:20.905
+That means the note was saved all along.
+
+00:00:20.935 --> 00:00:22.998
+It just wasn't on the screen.
+
+00:00:23.028 --> 00:00:23.596
+Why?
+
+00:00:23.626 --> 00:00:25.809
+Have a guess before I tell you.
+
+00:00:28.433 --> 00:00:29.868
+Here's what happens.
+
+00:00:29.898 --> 00:00:34.547
+When I save, Red loads the new version of our plugin and cleans up after the
+
+00:00:34.577 --> 00:00:36.576
+old one, decorations included.
+
+00:00:36.606 --> 00:00:38.944
+That's good, nothing is left behind.
+
+00:00:38.974 --> 00:00:43.679
+But our new version waits for editor:ready, and the editor has been ready for
+
+00:00:43.709 --> 00:00:44.693
+ten minutes.
+
+00:00:44.723 --> 00:00:46.722
+That event isn't coming again.
+
+00:00:47.315 --> 00:00:49.239
+So this line has to go.
+
+00:00:49.269 --> 00:00:54.766
+What we want is "whenever this plugin starts", and that's the activate hook.
+
+00:00:54.796 --> 00:00:58.338
+It runs when Red opens, and after every reload.
+
+00:00:58.930 --> 00:00:59.645
+Save.
+
+00:00:59.675 --> 00:01:01.743
+It blinks, and it's back.
+
+00:01:01.773 --> 00:01:02.826
+Once more.
+
+00:01:02.856 --> 00:01:03.977
+Back again.
+
+00:01:04.007 --> 00:01:08.580
+That blink is the old version leaving and the new one drawing.
+
+00:01:09.172 --> 00:01:11.284
+One more thing while we're here.
+
+00:01:11.314 --> 00:01:16.017
+If I save something broken, like this line with two equals signs, the note is
+
+00:01:16.047 --> 00:01:17.031
+still there.
+
+00:01:17.061 --> 00:01:21.652
+Red checks the new version first, and if it doesn't load, the last good one
+
+00:01:21.682 --> 00:01:22.779
+keeps running.
+
+00:01:22.809 --> 00:01:25.089
+So you can experiment without fear.

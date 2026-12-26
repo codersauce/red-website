@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:03.979 --> 00:00:06.549
+A message that disappears isn't a note.
+
+00:00:06.579 --> 00:00:08.686
+Let's put the text on the line.
+
+00:00:08.716 --> 00:00:13.423
+I'll open the plugin in the same Red, because Red reloads a plugin when its
+
+00:00:13.453 --> 00:00:14.578
+file is saved.
+
+00:00:14.608 --> 00:00:19.257
+Space, Space flips between the plugin and our code, so we see every change
+
+00:00:19.287 --> 00:00:20.239
+right away.
+
+00:00:22.069 --> 00:00:26.635
+First, a name for everything we draw, and a list for our notes.
+
+00:00:26.665 --> 00:00:29.433
+For now the list is just a variable.
+
+00:00:29.463 --> 00:00:33.164
+Next, a small helper that reads the open document.
+
+00:00:33.194 --> 00:00:38.759
+snapshot gives us its path, its text, and a number that identifies the buffer.
+
+00:00:39.355 --> 00:00:41.179
+Notice the two results.
+
+00:00:41.209 --> 00:00:44.695
+If a request fails, Red returns nil and an error.
+
+00:00:44.725 --> 00:00:50.065
+We pass the error along, and if it ever reaches Red, Red shows it to the user.
+
+00:00:50.648 --> 00:00:51.931
+Now the drawing.
+
+00:00:51.961 --> 00:00:56.587
+This function goes through the notes for this file and builds two lists.
+
+00:00:56.617 --> 00:01:00.646
+A decoration is text that's on the screen but not in the file.
+
+00:01:00.676 --> 00:01:03.332
+Its anchor is eol, the end of the line.
+
+00:01:03.362 --> 00:01:08.645
+And a sign is the little mark in the gutter, so you can spot notes while scrolling.
+
+00:01:09.238 --> 00:01:11.145
+I'm not hard-coding a color.
+
+00:01:11.175 --> 00:01:16.215
+I take the theme's warning color, a warm yellow in most themes, like a sticky note.
+
+00:01:16.245 --> 00:01:20.488
+And if a theme doesn't have one, the note uses the normal text color.
+
+00:01:21.086 --> 00:01:23.500
+And the last two calls matter most.
+
+00:01:23.530 --> 00:01:24.930
+They don't append.
+
+00:01:24.960 --> 00:01:27.731
+They replace everything in our namespace.
+
+00:01:27.761 --> 00:01:31.604
+So we never have to remember what was on the screen before.
+
+00:01:31.634 --> 00:01:35.895
+We say what should be there now, and Red works out the difference.
+
+00:01:35.925 --> 00:01:38.576
+That one idea keeps this plugin simple.
+
+00:01:42.447 --> 00:01:47.703
+In the command, we ask for the cursor and the document before opening the dialog.
+
+00:01:47.733 --> 00:01:50.012
+Then we store the note and draw.
+
+00:01:50.042 --> 00:01:52.321
+Editing an old note comes later.
+
+00:01:52.921 --> 00:01:53.891
+One detail:
+
+00:01:53.921 --> 00:01:56.953
+I store the line inside a table called anchor.
+
+00:01:56.983 --> 00:01:59.838
+It looks like overkill for a single number.
+
+00:01:59.868 --> 00:02:02.841
+It's going to earn its place in chapter five.
+
+00:02:03.432 --> 00:02:06.682
+Save, go to the line, Space L.
+
+00:02:08.315 --> 00:02:09.524
+And there it is.
+
+00:02:09.554 --> 00:02:14.422
+The first time you see your own text inside someone else's code is a good moment.

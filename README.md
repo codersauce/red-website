@@ -36,6 +36,8 @@ the applicability of remaining toolchain findings.
 - `public/home.css` and `public/home.js` — landing page layout, navigation, dialogs, and recording controls
 - `public/cursor-preview.js` — an interactive browser approximation of Revide’s cursor effects with a copyable configuration
 - `public/media/launch/` — Revide keycaps, editor screenshot, 42-second launch film, and English captions
+- `public/_video/` — tutorial videos, one file per chapter. `worker/video.ts` serves them at `/video/` with byte ranges, which the host doesn't add and players need for seeking
+- `examples/margin-notes/` and `examples/margin-notes-steps/` — the plugin from the Margin Notes tutorial, finished and after each chapter. The guide cuts its snippets from these files. After a change, run `red plugin test examples/margin-notes`
 - `app/` — documentation, release highlights, layout, global styles, and 404
 - `public/` — static assets: homepage recordings, editor captures, OG image, favicon, and the
   installers (`install.sh`, `install.ps1`, `installers.json`)

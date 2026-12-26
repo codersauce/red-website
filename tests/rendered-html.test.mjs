@@ -217,7 +217,7 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
 });
 
 test("syntax-highlights every documentation example without changing its text", async () => {
-  const docsSource = (await Promise.all(["../app/docs/content.tsx", "../app/docs/_components/ForAgents.tsx", "../app/docs/_components/AgentDocs.tsx", "../app/docs/_components/JsonRpcGuide.tsx", "../app/docs/_components/LanguageGuides.tsx", "../app/docs/page.tsx"].map((path) => readFile(new URL(path, import.meta.url), "utf8")))).join("\n");
+  const docsSource = (await Promise.all(["../app/docs/content.tsx", "../app/docs/_components/ForAgents.tsx", "../app/docs/_components/AgentDocs.tsx", "../app/docs/_components/JsonRpcGuide.tsx", "../app/docs/_components/LanguageGuides.tsx", "../app/docs/_components/MarginNotesTutorial.tsx", "../app/docs/page.tsx"].map((path) => readFile(new URL(path, import.meta.url), "utf8")))).join("\n");
   const guidePaths = docManifest.map((page) => page.href);
   const expectedBlocks = [...docsSource.matchAll(/<CodeBlock language="([^"]+)"/g)];
   const expectedInline = [...docsSource.matchAll(/<InlineCode language="([^"]+)"/g)];

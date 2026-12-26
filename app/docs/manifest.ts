@@ -190,6 +190,15 @@ export const docManifest = [
     "minVersion": "v0.13.0"
   },
   {
+    "id": "margin-notes",
+    "slug": "plugins/margin-notes",
+    "href": "/docs/plugins/margin-notes",
+    "section": "Customize",
+    "title": "Tutorial: build Margin Notes",
+    "description": "Build a complete Lua plugin from an empty folder, with a 17-minute video. Your notes sit beside the code, follow their lines, and never touch the files.",
+    "minVersion": "v0.17.0"
+  },
+  {
     "id": "json-rpc-plugins",
     "slug": "plugins/json-rpc",
     "href": "/docs/plugins/json-rpc",
@@ -302,6 +311,7 @@ export const docNavigation = [
       { ...docMetadata("themes"), label: "Themes" },
       { ...docMetadata("plugins"), label: "Plugins" },
       { ...docMetadata("lua-plugins"), label: "Lua plugins" },
+      { ...docMetadata("margin-notes"), label: "Tutorial: Margin Notes" },
       { ...docMetadata("json-rpc-plugins"), label: "JSON-RPC plugins" },
       { ...docMetadata("husk"), label: "Husk" },
     ],

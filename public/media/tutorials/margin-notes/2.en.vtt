@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:03.911 --> 00:00:07.267
+Red comes with everything you need to write plugins.
+
+00:00:07.297 --> 00:00:10.360
+Lua is built in, so there's nothing to install.
+
+00:00:10.390 --> 00:00:13.162
+red plugin new gives us a working package.
+
+00:00:14.888 --> 00:00:17.925
+There are three things in here that matter.
+
+00:00:17.955 --> 00:00:21.680
+The manifest, red-plugin.toml, says who the plugin is.
+
+00:00:21.710 --> 00:00:23.495
+init.lua is the plugin.
+
+00:00:23.525 --> 00:00:25.498
+And tests holds the tests.
+
+00:00:25.528 --> 00:00:30.818
+The new plugin has one already, for a greeting command we're about to replace,
+
+00:00:30.848 --> 00:00:32.759
+so I'll delete that test.
+
+00:00:32.789 --> 00:00:34.762
+We'll write our own later.
+
+00:00:35.368 --> 00:00:38.392
+In the manifest I need just one more thing:
+
+00:00:38.422 --> 00:00:39.140
+a key.
+
+00:00:39.170 --> 00:00:42.256
+Space, then a small L, for "note this line".
+
+00:00:42.286 --> 00:00:44.001
+That's only a default.
+
+00:00:44.031 --> 00:00:48.863
+Anyone who installs the plugin can change it in their own configuration.
+
+00:00:51.502 --> 00:00:53.201
+Now the plugin itself.
+
+00:00:53.231 --> 00:00:55.857
+Every plugin starts by requiring red.
+
+00:00:55.887 --> 00:00:57.834
+Then we declare a command.
+
+00:00:57.864 --> 00:01:02.960
+It has a name, which is what you type after a colon, a title for the command
+
+00:01:02.990 --> 00:01:05.245
+palette, and a function to run.
+
+00:01:05.835 --> 00:01:08.822
+That function receives ctx, the context.
+
+00:01:08.852 --> 00:01:11.183
+It's our handle on the editor.
+
+00:01:11.213 --> 00:01:13.805
+Here we ask it for a line of text.
+
+00:01:15.636 --> 00:01:17.894
+Look at that call for a moment.
+
+00:01:17.924 --> 00:01:20.738
+The user may take ten seconds to answer.
+
+00:01:20.768 --> 00:01:23.769
+In many editors you'd pass a callback here.
+
+00:01:23.799 --> 00:01:29.025
+In Red, the function simply pauses on this line, the editor keeps working, and
+
+00:01:29.055 --> 00:01:31.561
+when the answer comes, we continue.
+
+00:01:31.591 --> 00:01:35.085
+If the user presses Escape, we get nil, so we stop.
+
+00:01:37.217 --> 00:01:40.101
+To try it, I install the folder by its path.
+
+00:01:40.131 --> 00:01:44.763
+That creates a link, not a copy, so Red loads the plugin straight from my
+
+00:01:44.793 --> 00:01:45.987
+working folder.
+
+00:01:48.710 --> 00:01:49.678
+Space, L.
+
+00:01:49.708 --> 00:01:51.340
+There's our dialog.
+
+00:01:51.370 --> 00:01:53.269
+And there's our answer.
+
+00:01:53.299 --> 00:01:56.394
+That's a working plugin in fifteen lines.

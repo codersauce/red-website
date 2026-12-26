@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:03.911 --> 00:00:05.401
+We tested the anchor.
+
+00:00:05.431 --> 00:00:08.442
+But the bug in chapter six wasn't in the anchor.
+
+00:00:08.472 --> 00:00:11.088
+It was between our plugin and the editor.
+
+00:00:11.118 --> 00:00:12.383
+Can we test that?
+
+00:00:12.413 --> 00:00:13.114
+We can.
+
+00:00:15.190 --> 00:00:18.354
+Here, t:run starts a real Red with no window.
+
+00:00:18.384 --> 00:00:23.615
+We give it a file, a command and the keys to press, and we get back what's on
+
+00:00:23.645 --> 00:00:24.680
+the screen.
+
+00:00:26.701 --> 00:00:30.096
+So the first test types a note and checks two things.
+
+00:00:30.126 --> 00:00:34.217
+The note is on the screen, and the text of the file is unchanged.
+
+00:00:34.247 --> 00:00:38.511
+That's the promise we made in the first minute, and now it's a test.
+
+00:00:40.342 --> 00:00:42.879
+And here's our bug from chapter six.
+
+00:00:42.909 --> 00:00:47.586
+Add a note, reload the plugin, advance the clock by fifty milliseconds.
+
+00:00:47.616 --> 00:00:49.480
+We're not really waiting.
+
+00:00:49.510 --> 00:00:53.882
+The test controls the clock, so our debounce doesn't slow it down.
+
+00:00:57.342 --> 00:01:01.748
+The last three check that a second note replaces the first, that Escape
+
+00:01:01.778 --> 00:01:05.842
+cancels the note, and that the list shows the right file and line.
+
+00:01:09.062 --> 00:01:11.371
+Eleven tests, and they all pass.
+
+00:01:11.401 --> 00:01:14.940
+But would that reload test really catch our mistake?
+
+00:01:14.970 --> 00:01:17.032
+Let's bring it back and see.
+
+00:01:18.862 --> 00:01:20.493
+This is the old line.
+
+00:01:20.523 --> 00:01:24.736
+It waits for editor:ready, and after a reload that never comes.
+
+00:01:27.656 --> 00:01:31.005
+And the test fails, with the name of the problem.
+
+00:01:31.035 --> 00:01:31.681
+Good.
+
+00:01:31.711 --> 00:01:34.875
+A test you've never seen fail is only a guess.
+
+00:01:34.905 --> 00:01:37.271
+So let's put the right line back.
+
+00:01:37.301 --> 00:01:41.386
+activate runs after every reload, so the note is drawn again.
+
+00:01:44.577 --> 00:01:46.537
+And all eleven pass again.

@@ -2,6 +2,7 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import { handleMarkdownRequest } from "./docs-markdown";
+import { handleVideoRequest } from "./video";
 import { handleDocumentationNegotiation } from "./docs-negotiation";
 import { releaseVersion } from "../app/installers.generated";
 import { installMethods, revideDownloads } from "../app/install-methods";
@@ -50,6 +51,9 @@ const worker = {
 
     const markdown = await handleMarkdownRequest(request, env.ASSETS);
     if (markdown) return markdown;
+
+    const video = await handleVideoRequest(request, env.ASSETS);
+    if (video) return video;
 
     const documentation = await handleDocumentationNegotiation(request, env.ASSETS, () => handler.fetch(request, env, ctx));
     if (documentation) return documentation;

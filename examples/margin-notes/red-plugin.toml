@@ -1,0 +1,10 @@
+[plugin]
+id = "margin-notes"
+name = "Margin Notes"
+version = "0.1.0"
+red_api = "^0.23.0"
+entry = "init.lua"
+
+[keymaps.normal]
+"Space l" = "MarginNote"
+"Space L" = "MarginNotes"

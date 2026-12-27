@@ -18,7 +18,7 @@ trimmed cleanly.
 
 ## Automated take
 
-`take.sh` records and exports `public/media/a-images.mp4` in one go. It drives
+`take.sh` records and exports `public/_video/home/a-images.mp4` in one go. It drives
 Red with System Events, so the process running it needs Accessibility and
 Screen Recording permission, and the keyboard and mouse must stay untouched
 for about 30 seconds.
@@ -39,5 +39,5 @@ RED_BIN=/absolute/path/to/red captures/ghostty/take.sh
 | 6 | `Ctrl-d` | The sliding window diagram comes into view. Hold 2 s. |
 
 Export as H.264 MP4 at 1600×900, 30 fps, without audio, then run
-`captures/deflash.py in.mp4 public/media/a-images.mp4` to write the clip and
-its poster.
+`captures/deflash.py in.mp4 public/_video/home/a-images.mp4` to write the clip and
+its poster, and move the poster to `public/media/`.

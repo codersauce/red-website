@@ -1023,14 +1023,6 @@ export const docPages: DocPageDefinition[] = [
         <CodeBlock language="shell">{`red --eject themes/red.json\nred --runtime-files`}</CodeBlock>
         <p>The ejected file is placed in the <code>themes</code> directory under Red's configuration directory. A user file shadows the bundled theme with the same name until you remove it. Use <InlineCode language="shell">--eject-force</InlineCode> only when you intend to replace an existing custom copy.</p>
       </section>
-
-      <section>
-        <h2 id="blood-mode">Blood mode</h2>
-        <Callout title="Warning: flashing red" tone="warning">By default, <code>:blood</code> flashes red quickly over large parts of the window, which can be dangerous for people with photosensitive epilepsy. Set <code>calm_blood = true</code> for a calmer version, or <code>reduced_motion = true</code> under <code>[agent]</code> for no motion. Restart Red after changing <code>calm_blood</code>.</Callout>
-        <CodeBlock language="toml">calm_blood = true</CodeBlock>
-        <p>In Red and Revide v0.18.0 or later, type <kbd>:blood</kbd> and blood runs over your file until the Blood theme is in place. Your text stays readable and never changes. Type <kbd>:blood</kbd> again to end it and return to your theme.</p>
-        <p>Calm blood flashes much less, but it&apos;s still a lot of red and a lot of movement. The first <code>.blood</code> file you open bleeds once by itself, always calmly, and your theme stays. That doesn&apos;t happen when motion is turned off.</p>
-      </section>
     </>,
   },
   {

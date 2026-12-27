@@ -33,7 +33,7 @@ export const releases = [
     {
       "id": "blood",
       "title": "Spill blood over the page",
-      "description": "Type :blood and blood runs over your file until the new Blood theme is in place. From then on, deleted text bleeds away, new errors drip and heal when you fix them, and saving makes the cursor beat. In Revide it's a glossy liquid. Your text stays readable and never changes. Type :blood again to end it. The first .blood file you open bleeds once by itself, calmly, and your theme stays. Warning: by default, :blood flashes red quickly over large parts of the window, which can be dangerous for people with photosensitive epilepsy. Set calm_blood = true for a calmer version, or reduced_motion = true under [agent] for no motion."
+      "description": "Type :blood and blood runs over your file until the new Blood theme is in place. Your text never changes. Type :blood again to end it."
     },
     {
       "id": "revide-cursor",

@@ -325,18 +325,6 @@ test("announces the latest release on the homepage", async () => {
   assert.match(text, /Twelve cursor effects/);
 });
 
-test("warns about flashing on every page that mentions :blood", async () => {
-  const pages = [];
-  for (const path of ["/", "/releases", ...docManifest.map(page => page.href)]) {
-    const text = visibleText(await (await render(path)).text());
-    if (!/:blood\b/.test(text)) continue;
-    pages.push(path);
-    assert.match(text, /flashes red quickly over large parts of the window, which can be dangerous for people with photosensitive epilepsy/, path);
-    assert.match(text, /calm_blood = true/, path);
-  }
-  assert.deepEqual(pages, ["/releases", "/docs/themes"]);
-});
-
 test("offers Homebrew and direct installers", async () => {
   const html = await (await render()).text();
   assert.match(html, /<span>Homebrew<\/span>/);

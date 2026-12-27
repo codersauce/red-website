@@ -204,9 +204,7 @@ function recordings() {
       }
     }
   }, { threshold: [0, 0.4] });
-  // Some scenes show a screenshot instead of a recording.
-  const videos = scenes.map(scene => scene.querySelector("video"));
-  for (const video of videos.filter(Boolean)) {
+  for (const video of document.querySelectorAll(".flare-film,.feature-scene video")) {
     video.addEventListener("pause", () => {
       if (inView.has(video) && !motion.matches) userPaused.add(video);
     });
@@ -217,6 +215,8 @@ function recordings() {
     });
     observer.observe(video);
   }
+  // Some scenes show a screenshot instead of a recording.
+  const videos = scenes.map(scene => scene.querySelector("video"));
   function select(index) {
     scenes.forEach((scene, i) => {
       scene.hidden = index !== i;
@@ -251,6 +251,23 @@ function recordings() {
   });
   select(0);
   route();
+}
+
+// Flare's film has a button below it, so that no controls cover the picture.
+function flareFilm() {
+  const film = $(".flare-film");
+  const toggle = $(".film-toggle");
+  film.removeAttribute("controls");
+  function update() {
+    toggle.querySelector("use").setAttribute("href", film.paused ? "#play" : "#pause");
+    toggle.querySelector("span").textContent = film.paused ? "Play film" : "Pause film";
+  }
+  film.addEventListener("play", update);
+  film.addEventListener("pause", update);
+  toggle.addEventListener("click", () => {
+    if (film.paused) film.play().catch(() => {});
+    else film.pause();
+  });
 }
 
 let notice;
@@ -290,4 +307,5 @@ hints();
 setupDialogs();
 installers();
 recordings();
+flareFilm();
 mountPreview(copyText, motion);

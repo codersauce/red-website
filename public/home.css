@@ -189,9 +189,10 @@ a.line-link:hover .ico { transform:translateX(4px) }
 .film-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:20px }
 .film-sound { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 20px 0 16px; border-radius:99px; background:var(--red); color:#fff; font-size:15px; font-weight:700; letter-spacing:-.016em; transition:transform .22s }
 .film-sound:hover { transform:translateY(-2px) }
-.film-toggle { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--soft); font:500 12px/1.4 var(--mono); letter-spacing:0 }
-.film-toggle:hover { color:var(--hero-accent) }
-html:not(.enhanced) .film-controls { display:none }
+.film-toggle,.film-code { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--soft); font:500 12px/1.4 var(--mono); letter-spacing:0 }
+.film-toggle:hover,.film-code:hover { color:var(--hero-accent) }
+.film-code { text-decoration:underline; text-underline-offset:4px }
+html:not(.enhanced) :is(.film-sound,.film-toggle) { display:none }
 .film-notes { display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(28px,5vw,85px); margin-top:clamp(28px,3vw,44px) }
 /* Both columns share their rows, so that keys, notes and links line up. */
 .film-notes article { display:grid; grid-row:span 5; grid-template-rows:subgrid; justify-items:start; padding-top:22px; border-top:1px solid var(--rule) }

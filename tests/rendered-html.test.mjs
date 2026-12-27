@@ -402,6 +402,18 @@ test("ships every homepage recording and poster in the built assets", async () =
   }
 });
 
+test("offers the code from the Flare film as a ZIP of three files", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /<a class="film-code" href="\/downloads\/fireworks\.zip" download>/);
+  const zip = await readFile(new URL("../dist/client/downloads/fireworks.zip", import.meta.url));
+  // Every entry of a ZIP's central directory starts with this signature.
+  const names = [];
+  for (let at = zip.indexOf("PK\x01\x02", 0, "latin1"); at >= 0; at = zip.indexOf("PK\x01\x02", at + 4, "latin1")) {
+    names.push(zip.toString("utf8", at + 46, at + 46 + zip.readUInt16LE(at + 28)));
+  }
+  assert.deepEqual(names, ["fireworks/README.txt", "fireworks/show.py", "fireworks/sky.py"]);
+});
+
 test("offers the launch film once, in the Revide section", async () => {
   const html = await (await render()).text();
   const revide = html.match(/<section class="revide"[\s\S]*?<\/section>/)?.[0] ?? "";

@@ -25,6 +25,9 @@ loads it only when somebody presses "Play with sound", so replace both files tog
 The music was composed for this film and generated entirely with code; it uses no
 samples or third-party recordings.
 
+`public/downloads/fireworks.zip` holds the program from the film: `show.py`, `sky.py` and
+a short `README.txt`. In `show.py` the rain is still switched on, as at the start of the film.
+
 ## Terminal recordings
 
 The seven silent MP4 loops in the homepage's feature tabs and their posters live in `public/media/`, next to the film `a-flare-terminal`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.

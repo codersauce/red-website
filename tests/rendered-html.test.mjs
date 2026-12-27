@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { docManifest } from "../app/docs/manifest.ts";
+import { releases } from "../app/release-content.ts";
 
 const installerManifest = JSON.parse(await readFile(new URL("../public/installers.json", import.meta.url), "utf8"));
 const publishedVersion = `v${installerManifest.version}`;
@@ -86,7 +87,7 @@ test("preserves direct links to the recordings, cursor effects and guides", asyn
   const names = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   const ids = new Set(names);
   assert.equal(ids.size, names.length, "homepage IDs must be unique");
-  for (const name of ["editing", "markdown", "agent", "helix", "explore", "git", "sessions", "motion", "install"]) {
+  for (const name of ["editing", "markdown", "agent", "terminals", "flare", "helix", "explore", "git", "sessions", "motion", "install"]) {
     assert.ok(ids.has(name), name);
     assert.ok(html.includes(`href="#${name}"`), name);
   }
@@ -134,7 +135,8 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(releases, new RegExp(escapeRegExp(publishedVersion)));
   assert.match(releases, /Available now/i);
   const versions = [...releases.matchAll(/<h2>(v\d+\.\d+\.\d+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(versions, ["v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.deepEqual(versions, ["v0.18.0", "v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.match(releases, /Talk to your editor\. Watch your agent\./);
   assert.match(releases, /Blood is Red/);
   for (const version of versions) {
     assert.match(releases, new RegExp(`id="release-${version.replaceAll(".", "-")}"`));
@@ -315,6 +317,24 @@ test("installation snippets use the canonical origin on every supported host", a
   const untrusted = await (await render("/", "https://attacker.example")).text();
   assert.match(untrusted, /https:\/\/getred\.dev\/install\.sh/);
   assert.doesNotMatch(untrusted, /attacker\.example\/install\.(sh|ps1)/);
+});
+
+test("announces the latest release on the homepage", async () => {
+  const text = visibleText(await (await render()).text());
+  assert.match(text, new RegExp(`New in ${escapeRegExp(publishedVersion)}: ${escapeRegExp(releases[0].headline)}`));
+  assert.match(text, /Twelve cursor effects/);
+});
+
+test("warns about flashing on every page that mentions :blood", async () => {
+  const pages = [];
+  for (const path of ["/", "/releases", ...docManifest.map(page => page.href)]) {
+    const text = visibleText(await (await render(path)).text());
+    if (!/:blood\b/.test(text)) continue;
+    pages.push(path);
+    assert.match(text, /flashes red quickly over large parts of the window, which can be dangerous for people with photosensitive epilepsy/, path);
+    assert.match(text, /calm_blood = true/, path);
+  }
+  assert.deepEqual(pages, ["/releases", "/docs/themes"]);
 });
 
 test("offers Homebrew and direct installers", async () => {

@@ -71,6 +71,7 @@
             <a class="btn signal" data-download href="/docs/getting-started/install#revide"><svg class="ico"><use href="#screen"/></svg>Get Revide</a>
           </div>
           <a class="film-link" data-film href="/media/launch/revide.mp4"><span class="play-icon"><svg class="ico"><use href="#play"/></svg></span>Watch the launch film <span class="clock">0:42</span></a>
+          <a class="release-link" href="/releases#{{releaseId}}"><b>New in {{release}}:</b> {{headline}} <svg class="ico"><use href="#arrow"/></svg></a>
         </div>
         <div class="keys-stage">
           <div class="orbits" aria-hidden="true"></div>
@@ -90,6 +91,8 @@
     <nav class="tape" aria-label="Keyboard shortcuts">
       <div class="ribbon">
         <div class="hints">
+          <a href="#flare"><kbd>Alt-g</kbd> Ask Flare</a>
+          <a href="#terminals"><kbd>Ctrl-w t</kbd> Open a terminal</a>
           <a href="#editing"><kbd>Ctrl-p</kbd> Find files</a>
           <a href="#agent"><kbd>Space A</kbd> Open agent</a>
           <a href="#editing"><kbd>Ctrl-n ×3</kbd> Select three matches</a>
@@ -144,8 +147,8 @@
       <div class="wrap lab">
         <div class="lab-info">
           <div class="eyebrow"><i></i>Revide / Cursor &amp; motion</div>
-          <h2 id="motion-title">Six cursor effects. <em>Mix them.</em></h2>
-          <p>Pick a mix and click anywhere in the code to try it. In Revide, open <b>Settings → Cursor &amp; Motion</b>.</p>
+          <h2 id="motion-title">Twelve cursor effects. <em>Mix them.</em></h2>
+          <p>Try six of them here: pick a mix and click anywhere in the code. Blood, portal, tesla, silk, wake and shatter are new in Revide. Find all twelve in <b>Settings → Cursor &amp; Motion</b>.</p>
           <div class="switches" role="group" aria-label="Choose cursor effects">
             <button type="button" data-effect="railgun" aria-pressed="true">Railgun</button>
             <button type="button" data-effect="torpedo" aria-pressed="false">Torpedo</button>
@@ -188,10 +191,12 @@
           <h2 id="editor-title">Vim keys.<br><em>Agent inside.</em><br>One binary.</h2>
           <p>Use Vim motions or switch to Helix. Explore the recordings to see Red at work, from a quick rename to a full branch diff.</p>
         </div>
-        <nav class="tabs" aria-label="Feature recordings">
+        <nav class="tabs" aria-label="Features">
           <a href="#editing">Editing</a>
           <a href="#markdown">Markdown</a>
           <a href="#agent">Agent</a>
+          <a href="#terminals">Terminals</a>
+          <a href="#flare">Flare</a>
           <a href="#helix">Helix</a>
           <a href="#explore">Explore</a>
           <a href="#git">Git</a>
@@ -200,7 +205,7 @@
         <div class="library">
           <article id="editing" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">01 / 07</span>
+              <span class="count">01 / 09</span>
               <h3>One edit in <em>three places.</em></h3>
               <p>Select the word under your cursor, add its next two matches, and change all three at once. One undo restores the original text.</p>
               <div class="bindings"><span><kbd>Ctrl N</kbd>Add a match</span><span><kbd>c</kbd>Change</span><span><kbd>u</kbd>Undo</span><span><kbd>Ctrl P</kbd>Find files</span></div>
@@ -213,9 +218,10 @@
           </article>
           <article id="markdown" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">02 / 07</span>
+              <span class="count">02 / 09</span>
               <h3>Read the <em>document.</em></h3>
               <p>See images and aligned tables in your buffer. Move onto a line to edit the original Markdown. Open a linked file beside your notes and keep reading.</p>
+              <p>Red also draws 15 kinds of Mermaid diagrams as text, here and in the agent’s conversation.</p>
               <div class="bindings"><span><kbd>gx</kbd>Follow link</span><span><kbd>Ctrl W x</kbd>Open beside</span><span><kbd>gT</kbd>Toggle task</span></div>
               <a class="line-link" href="/docs/editor/markdown">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
             </div>
@@ -226,11 +232,12 @@
           </article>
           <article id="agent" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">03 / 07</span>
+              <span class="count">03 / 09</span>
               <h3>The agent works <em>through</em> your editor.</h3>
               <p>Codex or Claude Code can read your selection, diagnostics, and unsaved changes. Follow edits in the buffer or ask a question about a single line.</p>
+              <p>Paste a screenshot into your message to show what you mean. The pictures appear in the conversation, if your terminal can draw them.</p>
               <p class="footnote">Edits through Red stay undoable. External tools can also write directly to disk.</p>
-              <div class="bindings"><span><kbd>Ctrl-p</kbd>bucket ↵</span><span><kbd>Space A</kbd>Agent</span><span><kbd>Space i</kbd>Inline assist</span></div>
+              <div class="bindings"><span><kbd>Ctrl-p</kbd>bucket ↵</span><span><kbd>Space A</kbd>Agent</span><span><kbd>Space i</kbd>Inline assist</span><span><kbd>Ctrl V</kbd>Paste a picture</span></div>
               <a class="line-link" href="/docs/agent">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
             </div>
             <figure>
@@ -238,9 +245,38 @@
               <figcaption>“Cap tokens at capacity.” · Codex · wait shortened</figcaption>
             </figure>
           </article>
+          <article id="terminals" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">04 / 09</span>
+              <h3>Watch your agent <em>run the tests.</em></h3>
+              <p>Open your shell beside your file. On macOS and Linux, Codex and Claude Code run builds, tests and servers in terminals that you can watch, and you can take over.</p>
+              <p>An agent reads your own shell only when you mention it, and runs commands there only after you hand it over.</p>
+              <p class="footnote">Your Codex rules apply in these terminals, but your Claude Code rules for Bash don’t. Terminals need macOS 13 or later and aren’t in Revide or the Nix package yet.</p>
+              <div class="bindings"><span><kbd>Ctrl W t</kbd>Your shell</span><span><kbd>Ctrl W [</kbd>Search output</span><span><kbd>Ctrl W ↵</kbd>Take over</span></div>
+              <a class="line-link" href="/docs/agent#watch-commands-in-terminals">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <img src="/media/agent-terminal.webp" width="1600" height="979" loading="lazy" alt="Codex fixes a function in Red after a failed test. The terminal below the file says that the tests passed on try 2.">
+              <figcaption>“Run cargo test in a terminal and fix what fails” · Codex</figcaption>
+            </figure>
+          </article>
+          <article id="flare" class="feature-scene">
+            <div class="scene-copy">
+              <span class="count">05 / 09</span>
+              <h3>Say it. <em>Flare does it.</em></h3>
+              <p>Tell the editor what you want: “open a terminal next to my file” or “comment out the main function”. Flare does it, points at it or names the key. It asks before it saves, deletes or quits.</p>
+              <p class="footnote">Flare uses the agent you configured. It never sends what is in your files or terminals.</p>
+              <div class="bindings"><span><kbd>Alt G</kbd>Ask Flare</span><span><kbd>u</kbd>Take it back</span></div>
+              <a class="line-link" href="/docs/agent#ask-flare">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
+            </div>
+            <figure>
+              <img src="/media/flare.webp" width="1600" height="900" loading="lazy" alt="Flare’s prompt over a Rust file, with the request “comment out the wait_time function” typed in.">
+              <figcaption>Flare, ready to send</figcaption>
+            </figure>
+          </article>
           <article id="helix" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">04 / 07</span>
+              <span class="count">06 / 09</span>
               <h3>Prefer Helix? <em>Select first.</em></h3>
               <p>Switch to Helix mode for multiple selections and syntax-aware text objects. Pick a function body, split it into matches, and change every selection.</p>
               <p class="footnote">Set <code>editing_model = "helix"</code>. Vim is the default.</p>
@@ -254,7 +290,7 @@
           </article>
           <article id="explore" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">05 / 07</span>
+              <span class="count">07 / 09</span>
               <h3>Follow a <em>definition.</em></h3>
               <p>Explore the names under your cursor with Red’s local index. Dim a function down to its calls, jump to a definition, and retrace your steps.</p>
               <div class="bindings"><span><kbd>Space e e</kbd>Explore</span><span><kbd>Space e f</kbd>Follow</span><span><kbd>Space e s</kbd>Dim</span><span><kbd>Space e b</kbd>Back</span></div>
@@ -267,7 +303,7 @@
           </article>
           <article id="git" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">06 / 07</span>
+              <span class="count">08 / 09</span>
               <h3>Review the <em>whole diff.</em></h3>
               <p>Compare two revisions side by side or in a unified view. Preview either version, stage individual hunks, and commit from the editor.</p>
               <div class="bindings"><span><kbd>Space G</kbd>Git workspace</span><span><kbd>v</kbd>Change view</span><span><kbd>p</kbd>Preview</span><span><kbd>s</kbd>Stage</span></div>
@@ -280,7 +316,7 @@
           </article>
           <article id="sessions" class="feature-scene">
             <div class="scene-copy">
-              <span class="count">07 / 07</span>
+              <span class="count">09 / 09</span>
               <h3>Close the terminal.<br><em>Keep the work.</em></h3>
               <p>Detach on macOS or Linux and reconnect with your buffers, language servers, and running agents intact. Crash recovery is available on every platform.</p>
               <div class="bindings"><span><kbd>red --detach=work</kbd>Start</span><span><kbd>red --attach work</kbd>Rejoin</span></div>

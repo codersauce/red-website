@@ -6,6 +6,17 @@ and synthetic narration. The English captions match the ree-VYDE cut.
 Keep `revide.mp4`, its poster, and `revide.en.vtt` in sync when replacing it.
 The short pronunciation clip comes from the same voice track.
 
+## Homepage screenshots
+
+`public/media/agent-terminal.webp` is `docs/images/agent-workflow.jpg` from the
+Red repository at v0.18.0, scaled to 1,600 pixels.
+
+`public/media/flare.webp` is a frame recorded with VHS and the published Red
+v0.18.0 binary (macOS arm64) in the `throttle` fixture. It shows a request that
+is typed but not sent. An idle placeholder stood in for the Codex CLI, and the
+take bound the `Guide` action to another key because VHS can't send Alt-g on
+macOS.
+
 ## Terminal recordings
 
 The homepage's seven silent MP4 loops and their posters live in `public/media/`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.

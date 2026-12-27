@@ -1,5 +1,73 @@
 export const releases = [
 {
+  "version": "v0.18.0",
+  "id": "release-v0-18-0",
+  "headline": "Talk to your editor. Watch your agent.",
+  "summary": "Red now has terminal windows. Open your shell beside your file, and watch Codex or Claude Code run builds and tests right there. And with Flare, you tell the editor what you want in your own words, and Red does it.",
+  "highlights": [
+    {
+      "id": "terminals",
+      "title": "Work with terminals, and share them with your agent",
+      "description": "Ctrl-w t opens your shell beside your file, and Ctrl-w [ lets you search and copy its output. On macOS and Linux, Codex and Claude Code run builds, tests and servers in terminals that you can watch. Ctrl-w Enter lets you take over. An agent reads your own shell only when you mention it, and runs commands there only after you hand it over. Your Codex rules apply in these terminals, but your Claude Code rules for Bash don't. Terminals need macOS 13 or later."
+    },
+    {
+      "id": "flare",
+      "title": "Tell the editor what you want with Flare",
+      "description": "Press Alt-g and say \"open a terminal next to my file\" or \"comment out the main function\". Flare does it, points at it or names the key, and u takes it back. It asks before it saves, deletes or quits. It uses the agent you configured and never sends what is in your files or terminals."
+    },
+    {
+      "id": "agent-pictures",
+      "title": "Show pictures to your agent",
+      "description": "Paste a screenshot into a message with Ctrl-V, or paste the path of an image. Pictures that you send and that the agent opens appear in the conversation, if your terminal can draw them."
+    },
+    {
+      "id": "long-answers",
+      "title": "Find your way through long answers",
+      "description": "Your question stays pinned above its answer, and one key takes you to the start or the live end. Drag over text to copy it, and a short notice confirms it."
+    },
+    {
+      "id": "mermaid",
+      "title": "See more Mermaid diagrams",
+      "description": "Red now draws 15 kinds of Mermaid diagrams as text, in Markdown files and in the agent's conversation."
+    },
+    {
+      "id": "blood",
+      "title": "Spill blood over the page",
+      "description": "Type :blood and blood runs over your file until the new Blood theme is in place. From then on, deleted text bleeds away, new errors drip and heal when you fix them, and saving makes the cursor beat. In Revide it's a glossy liquid. Your text stays readable and never changes. Type :blood again to end it. The first .blood file you open bleeds once by itself, calmly, and your theme stays. Warning: by default, :blood flashes red quickly over large parts of the window, which can be dangerous for people with photosensitive epilepsy. Set calm_blood = true for a calmer version, or reduced_motion = true under [agent] for no motion."
+    },
+    {
+      "id": "revide-cursor",
+      "title": "Pick from six new cursor effects in Revide",
+      "description": "Blood, portal, tesla, silk, wake and shatter join the six that were there. They are off by default and only paint, so your text never changes."
+    },
+    {
+      "id": "local-files",
+      "title": "Open projects from others more safely",
+      "description": "Red now picks pictures, repositories and previews only on your computer or on the network share that your project is on. Flare asks before it follows a link to another computer. We recommend this update to everyone who uses Red on Windows."
+    },
+    {
+      "id": "insert-keys",
+      "title": "Use Vim's Insert mode keys",
+      "description": "Ctrl-w deletes a word, Ctrl-u deletes back to the start of the line, Ctrl-r inserts a register and Ctrl-c leaves Insert mode, as in Neovim. Escape now also cancels a number that you started to type."
+    },
+    {
+      "id": "suggestions",
+      "title": "Get suggestions while a project is still loading",
+      "description": "When a language server breaks off a question because a file has changed, Red asks again instead of showing nothing. In large Rust projects, methods after a dot appear much sooner. rust-analyzer uses more memory for that, and the language guide shows how to switch it off."
+    },
+    {
+      "id": "claude-worktrees",
+      "title": "Use Claude Code in Git worktrees",
+      "description": "If you've told Claude Code to trust a repository, Red now also starts it in that repository's worktrees."
+    },
+    {
+      "id": "reliability",
+      "title": "Lose less when something goes wrong",
+      "description": "Red keeps running and keeps your unsaved text in many more cases, such as damaged files, stuck language servers and crashes. :LspRestart replaces a language server that got stuck."
+    }
+  ]
+},
+{
   "version": "v0.17.0",
   "id": "release-v0-17-0",
   "headline": "Blood is Red",

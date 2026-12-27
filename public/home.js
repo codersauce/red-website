@@ -204,8 +204,9 @@ function recordings() {
       }
     }
   }, { threshold: [0, 0.4] });
-  for (const scene of scenes) {
-    const video = scene.querySelector("video");
+  // Some scenes show a screenshot instead of a recording.
+  const videos = scenes.map(scene => scene.querySelector("video"));
+  for (const video of videos.filter(Boolean)) {
     video.addEventListener("pause", () => {
       if (inView.has(video) && !motion.matches) userPaused.add(video);
     });
@@ -220,9 +221,11 @@ function recordings() {
     scenes.forEach((scene, i) => {
       scene.hidden = index !== i;
       if (scene.hidden) {
-        const video = scene.querySelector("video");
-        inView.delete(video);
-        video.pause();
+        const video = videos[i];
+        if (video) {
+          inView.delete(video);
+          video.pause();
+        }
         tabs[i].removeAttribute("aria-current");
       } else tabs[i].setAttribute("aria-current", "true");
     });

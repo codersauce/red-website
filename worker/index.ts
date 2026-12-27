@@ -7,7 +7,6 @@ import { handleDocumentationNegotiation } from "./docs-negotiation";
 import { releaseVersion } from "../app/installers.generated";
 import { installMethods, revideDownloads } from "../app/install-methods";
 import { canonicalOrigin } from "../app/public-origin";
-import { releases } from "../app/release-content";
 import { themeScript } from "../app/theme";
 import homepageTemplate from "./design-a.html?raw";
 
@@ -16,8 +15,6 @@ import homepageTemplate from "./design-a.html?raw";
 const commands = installMethods(canonicalOrigin);
 const homepageValues: Record<string, string> = {
   release: releaseVersion,
-  releaseId: releases[0].id,
-  headline: releases[0].headline,
   theme: themeScript,
   unix: commands.unix.command,
   homebrew: commands.homebrew.command,

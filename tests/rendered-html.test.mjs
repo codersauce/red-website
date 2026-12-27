@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { docManifest } from "../app/docs/manifest.ts";
-import { releases } from "../app/release-content.ts";
 
 const installerManifest = JSON.parse(await readFile(new URL("../public/installers.json", import.meta.url), "utf8"));
 const publishedVersion = `v${installerManifest.version}`;
@@ -319,9 +318,10 @@ test("installation snippets use the canonical origin on every supported host", a
   assert.doesNotMatch(untrusted, /attacker\.example\/install\.(sh|ps1)/);
 });
 
-test("announces the latest release on the homepage", async () => {
-  const text = visibleText(await (await render()).text());
-  assert.match(text, new RegExp(`New in ${escapeRegExp(publishedVersion)}: ${escapeRegExp(releases[0].headline)}`));
+test("leads from the hero to Flare and names all cursor effects", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /<a class="news" href="#flare"><b>New!<\/b>/);
+  const text = visibleText(html);
   assert.match(text, /Twelve cursor effects/);
 });
 

@@ -123,10 +123,13 @@ section { padding-block:var(--space) }
 a.line-link:hover .ico { transform:translateX(4px) }
 .film-link { margin-top:23px; min-height:36px }
 .clock { font-size:12px; opacity:.74; letter-spacing:.015em }
-.release-link { display:block; width:fit-content; margin-top:12px; font-size:16px; line-height:1.4; letter-spacing:-.016em }
-.release-link:hover { text-decoration:underline; text-underline-offset:5px }
-.release-link .ico { display:inline-block; vertical-align:-.25em; margin-left:4px }
-.release-link b { font-weight:710; color:var(--hero-accent) }
+/* The hero's one line of news. The version in the navigation leads to the release notes. */
+.news { display:flex; align-items:center; gap:11px; width:fit-content; margin-top:24px; padding:6px 16px 6px 6px; border:1.5px solid var(--hero-accent); border-radius:99px; font-size:16px; font-weight:650; letter-spacing:-.016em; line-height:1.25; transition:background .2s,transform .22s }
+.news b { flex:none; padding:6px 11px; border-radius:99px; background:var(--red); color:#fff; font-weight:800 }
+.news .ico { transform:rotate(90deg); transition:transform .22s }
+.news:hover { background:#d7182a1c; transform:translateY(-2px) }
+.news:hover .ico { transform:translateY(3px) rotate(90deg) }
+.news + .film-link { margin-top:17px }
 .play-icon { width:27px; height:27px; border-radius:50%; border:1.6px solid currentColor; transition:transform .25s }
 .play-icon .ico { width:14px; height:14px }
 .film-link:hover .play-icon { transform:scale(1.14) }
@@ -430,6 +433,7 @@ dialog p { color:var(--soft) }
   .choices { margin-top:23px; gap:10px }
   .choices .btn { min-width:0; flex:1; padding-inline:8px; min-height:53px; max-width:200px }
   .film-link { margin-top:18px; font-size:15px; justify-self:start }
+  .news { margin-top:20px; font-size:15px; gap:9px; padding-right:13px }
   .tape { height:61px }
   .hints { gap:30px; padding-inline:15px }
   .hints a { font-size:14px }

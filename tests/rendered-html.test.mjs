@@ -329,7 +329,7 @@ test("introduces Flare before the feature tabs, with a film that never autoplays
   const html = await (await render()).text();
   const flare = html.match(/<section class="flare"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(html.indexOf(flare) < html.indexOf('id="editor"'));
-  assert.match(flare, /<video class="flare-film"[^>]*poster="\/media\/a-flare-poster\.jpg"[^>]*muted loop playsinline controls preload="none"/);
+  assert.match(flare, /<video class="flare-film"[^>]*poster="\/media\/a-flare-terminal-poster\.jpg"[^>]*muted loop playsinline controls preload="none"/);
   assert.doesNotMatch(flare, /autoplay/);
   assert.match(flare, /class="film-toggle"/);
   assert.match(flare, /class="film-sound"/);
@@ -390,7 +390,7 @@ test("ships the favicon and social card", async () => {
 });
 
 test("ships every homepage recording and poster in the built assets", async () => {
-  const names = ["a-flare", "a-hero", "a-images", "a-agent", "a-helix", "a-explore", "a-gitdiff", "a-detach"];
+  const names = ["a-flare-terminal", "a-hero", "a-images", "a-agent", "a-helix", "a-explore", "a-gitdiff", "a-detach"];
   for (const name of names) {
     const [video, poster] = await Promise.all([
       readFile(new URL(`../dist/client/media/${name}.mp4`, import.meta.url)),

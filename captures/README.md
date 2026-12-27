@@ -26,7 +26,8 @@ The music was composed for this film and generated entirely with code; it uses n
 samples or third-party recordings.
 
 `public/downloads/fireworks.zip` holds the program from the film: `show.py`, `sky.py` and
-a short `README.txt`. In `show.py` the rain is still switched on, as at the start of the film.
+a short `README.txt`. In `show.py` the rain is still switched on, as at the start of the film. `sky.py` differs from
+the film in one condition, so that a show with only the rain keeps raining.
 
 ## Terminal recordings
 

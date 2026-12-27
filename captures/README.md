@@ -6,9 +6,32 @@ and synthetic narration. The English captions match the ree-VYDE cut.
 Keep `revide.mp4`, its poster, and `revide.en.vtt` in sync when replacing it.
 The short pronunciation clip comes from the same voice track.
 
+## Homepage screenshots
+
+`public/media/agent-terminal.webp` is `docs/images/agent-workflow.jpg` from the
+Red repository at v0.18.0, scaled to 1,600 pixels.
+
+## The Flare and terminal film
+
+`public/media/a-flare-terminal.mp4` is the 29-second silent loop in the homepage's
+"Say it. Watch it run." section, with `a-flare-terminal-poster.jpg` as its poster. A
+small fireworks program runs in a terminal beside its code and restarts whenever the
+file is saved. The film shows three requests to Flare: "open a terminal next to my
+file", "comment out the rain and save it" and "give the terminal the whole screen",
+then `u`. Keep its accessible label in `worker/design-a.html` in sync when replacing it.
+
+`a-flare-terminal-sound.mp4` has the same picture stream plus the music. The page
+loads it only when somebody presses "Play with sound", so replace both files together.
+The music was composed for this film and generated entirely with code; it uses no
+samples or third-party recordings.
+
+`public/downloads/fireworks.zip` holds the program from the film: `show.py`, `sky.py` and
+a short `README.txt`. In `show.py` the rain is still switched on, as at the start of the film. `sky.py` differs from
+the film in one condition, so that a show with only the rain keeps raining.
+
 ## Terminal recordings
 
-The homepage's seven silent MP4 loops and their posters live in `public/media/`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.
+The seven silent MP4 loops in the homepage's feature tabs and their posters live in `public/media/`, next to the film `a-flare-terminal`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.
 The VHS tapes, reset fixture, capture settings, and postprocessor here are the
 editable sources. They were copied from the Red repository's `site/captures/`
 prototype on 2026-09-26. The exact Red binary commit used for those original

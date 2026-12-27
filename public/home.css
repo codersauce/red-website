@@ -42,7 +42,7 @@
   --hero-glow: #de19374a;
   --hero-muted: #eddfe1;
 }
-[data-theme=dark] :is(.mast,.editor,.more,#downloads,#manual-copy) {
+[data-theme=dark] :is(.mast,.flare,.editor,.more,#downloads,#manual-copy) {
   --rule: #fff3ee38;
   --soft: #cec1c1;
   color: var(--paper);
@@ -121,8 +121,14 @@ section { padding-block:var(--space) }
 .line-link:hover,.film-link:hover { text-decoration:underline; text-underline-offset:5px }
 .line-link .ico { transition:transform .22s }
 a.line-link:hover .ico { transform:translateX(4px) }
-.film-link { margin-top:23px; min-height:36px }
+.film-link { min-height:36px }
 .clock { font-size:12px; opacity:.74; letter-spacing:.015em }
+/* The hero's one line of news. The version in the navigation leads to the release notes. */
+.news { display:flex; align-items:center; gap:11px; width:fit-content; margin-top:24px; padding:6px 16px 6px 6px; border:1.5px solid var(--hero-accent); border-radius:99px; font-size:16px; font-weight:650; letter-spacing:-.016em; line-height:1.25; transition:background .2s,transform .22s }
+.news b { flex:none; padding:6px 11px; border-radius:99px; background:var(--red); color:#fff; font-weight:800 }
+.news .ico { transform:rotate(90deg); transition:transform .22s }
+.news:hover { background:#d7182a1c; transform:translateY(-2px) }
+.news:hover .ico { transform:translateY(3px) rotate(90deg) }
 .play-icon { width:27px; height:27px; border-radius:50%; border:1.6px solid currentColor; transition:transform .25s }
 .play-icon .ico { width:14px; height:14px }
 .film-link:hover .play-icon { transform:scale(1.14) }
@@ -175,6 +181,26 @@ a.line-link:hover .ico { transform:translateX(4px) }
 .tape-pause .ico { width:18px; height:18px }
 .tape-pause:hover { color:var(--signal) }
 
+/* Flare */
+.flare { background:var(--hero-base) radial-gradient(ellipse 60% 55% at 50% 58%,var(--hero-glow),transparent) }
+.flare .feature-intro p { text-wrap:pretty }
+.flare .eyebrow i { background:var(--hero-accent) }
+.flare-film { width:100%; aspect-ratio:16/9; margin-top:clamp(34px,4vw,60px); background:#101014; border-radius:15px; box-shadow:0 0 0 1px #fff3ee1f,0 30px 70px #7a1c1038 }
+.film-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:20px }
+.film-sound { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 20px 0 16px; border-radius:99px; background:var(--red); color:#fff; font-size:15px; font-weight:700; letter-spacing:-.016em; transition:transform .22s }
+.film-sound:hover { transform:translateY(-2px) }
+.film-toggle,.film-code { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--soft); font:500 12px/1.4 var(--mono); letter-spacing:0 }
+.film-toggle:hover,.film-code:hover { color:var(--hero-accent) }
+.film-code { text-decoration:underline; text-underline-offset:4px }
+html:not(.enhanced) :is(.film-sound,.film-toggle) { display:none }
+.film-notes { display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(28px,5vw,85px); margin-top:clamp(28px,3vw,44px) }
+/* Both columns share their rows, so that keys, notes and links line up. */
+.film-notes article { display:grid; grid-row:span 5; grid-template-rows:subgrid; justify-items:start; padding-top:22px; border-top:1px solid var(--rule) }
+.film-notes h3 { margin:0 0 12px; font-size:clamp(21px,1.75vw,27px); font-weight:760; letter-spacing:-.035em; line-height:1.15 }
+.film-notes p { max-width:52ch; margin:0; color:var(--soft); font-size:17px; line-height:1.5; text-wrap:pretty }
+.film-notes .bindings { margin:20px 0 }
+.film-notes .note { margin-bottom:18px; font-size:15px }
+
 /* Desktop introduction */
 .revide,.install-section { --hero-accent:var(--paper); background:var(--red); color:var(--ink) }
 :is(.revide,.install-section) :is(.eyebrow,.line-link,.platforms,p,.os > span,footer nav,footer > span) { color:var(--paper) }
@@ -197,7 +223,7 @@ html:not(.enhanced) .desktop-actions a[href="#motion"] { display:none }
 .app-window img { width:100%; height:auto }
 .traffic { background:#282835; position:relative; padding:10px 66px; font:500 clamp(10px,.8vw,13px)/1.2 var(--mono); text-align:center; color:var(--paper) }
 .traffic span { width:10px; height:10px; border-radius:50%; position:absolute; top:50%; transform:translateY(-50%); left:15px; box-shadow:17px 0 #ffc147,34px 0 #3bcf62; background:#fb585a }
-.desktop-art .film-link { position:relative; margin-top:0; border-radius:50px; padding:12px 20px 12px 14px; background:var(--paper); box-shadow:0 7px 22px #49101836; transform:translateY(50%); transition:transform .2s }
+.desktop-art .film-link { position:relative; border-radius:50px; padding:12px 20px 12px 14px; background:var(--paper); box-shadow:0 7px 22px #49101836; transform:translateY(50%); transition:transform .2s }
 .desktop-art:hover .film-link { transform:translateY(44%) }
 .desktop-art:hover .play-icon { transform:scale(1.1) }
 .desktop-art .play-icon { background:var(--ink); color:var(--chalk); width:33px; height:33px }
@@ -261,7 +287,9 @@ html:not(.enhanced) .desktop-actions a[href="#motion"] { display:none }
 .bindings span { display:inline-flex; align-items:center; gap:8px; font-size:14px }
 .bindings kbd { font-size: 12px; border-color: #9b897c }
 .feature-scene figure { min-width: 0 }
-.feature-scene video { width: 100%; aspect-ratio:16/9; background: #111; border-radius: 12px; box-shadow: 0 14px 32px #38140b24 }
+.feature-scene :is(video,img) { width: 100%; background: #111; border-radius: 12px; box-shadow: 0 14px 32px #38140b24 }
+.feature-scene video { aspect-ratio:16/9 }
+.feature-scene img { height: auto }
 .feature-scene figcaption { color: var(--soft); margin-top:20px; font: 500 12px/1.4 var(--mono); letter-spacing:0 }
 .more { background: var(--paper); border-top: 1px solid var(--rule) }
 .more h2 { margin: 29px 0 61px }
@@ -275,7 +303,7 @@ html:not(.enhanced) .desktop-actions a[href="#motion"] { display:none }
 .index a:hover .ico { transform:translate(2px,-2px) }
 [data-theme=dark] .editor { background:var(--hero-base) }
 [data-theme=dark] .more { background:#1a171c }
-[data-theme=dark] :is(.editor,.more) em,[data-theme=dark] .scene-copy .count,[data-theme=dark] .index a:hover b { color:var(--signal) }
+[data-theme=dark] :is(.flare,.editor,.more) em,[data-theme=dark] .scene-copy .count,[data-theme=dark] .index a:hover b { color:var(--signal) }
 [data-theme=dark] .tabs a:hover { background:#3d3036 }
 [data-theme=dark] .tabs a[aria-current] { background:var(--paper); color:var(--ink) }
 
@@ -409,11 +437,15 @@ dialog p { color:var(--soft) }
   .lead { font-size:17px; line-height:1.43; margin-top:15px; max-width:39ch }
   .choices { margin-top:23px; gap:10px }
   .choices .btn { min-width:0; flex:1; padding-inline:8px; min-height:53px; max-width:200px }
-  .film-link { margin-top:18px; font-size:15px; justify-self:start }
+  .film-link { font-size:15px }
+  .news { margin-top:20px; font-size:15px; gap:9px; padding-right:13px }
   .tape { height:61px }
   .hints { gap:30px; padding-inline:15px }
   .hints a { font-size:14px }
-  .desktop-layout,.install-grid,.feature-scene { grid-template-columns:1fr }
+  .desktop-layout,.install-grid,.feature-scene,.film-notes { grid-template-columns:1fr }
+  .flare-film { border-radius:10px }
+  .film-notes { row-gap:44px }
+  .film-notes article { grid-template-rows:none; grid-row:auto }
   .desktop-layout { gap:38px }
   .desktop-head { font-size:clamp(33px,7.6vw,46px) }
   .revide-word { font-size:clamp(58px,17vw,105px); margin-top:33px }
@@ -422,7 +454,7 @@ dialog p { color:var(--soft) }
   .app-window { border-radius:10px; transform:rotate(-1.4deg) }
   .traffic { padding:8px 45px; font-size:9px }
   .traffic span { left:10px; width:6px; height:6px; box-shadow:10px 0 #ffc147,20px 0 #3bcf62 }
-  .desktop-art .film-link { transform:translateY(-22%); margin-top:0 }
+  .desktop-art .film-link { transform:translateY(-22%) }
   .desktop-art:hover .film-link { transform:translateY(-25%) }
   .platforms { margin-top:20px }
   h2,.lab-info h2,.feature-intro h2 { font-size:clamp(46px,10.4vw,69px) }

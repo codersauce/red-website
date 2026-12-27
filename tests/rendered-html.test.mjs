@@ -86,7 +86,7 @@ test("preserves direct links to the recordings, cursor effects and guides", asyn
   const names = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   const ids = new Set(names);
   assert.equal(ids.size, names.length, "homepage IDs must be unique");
-  for (const name of ["editing", "markdown", "agent", "helix", "explore", "git", "sessions", "motion", "install"]) {
+  for (const name of ["editing", "markdown", "agent", "terminals", "flare", "helix", "explore", "git", "sessions", "motion", "install"]) {
     assert.ok(ids.has(name), name);
     assert.ok(html.includes(`href="#${name}"`), name);
   }
@@ -134,7 +134,8 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(releases, new RegExp(escapeRegExp(publishedVersion)));
   assert.match(releases, /Available now/i);
   const versions = [...releases.matchAll(/<h2>(v\d+\.\d+\.\d+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(versions, ["v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.deepEqual(versions, ["v0.18.0", "v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.match(releases, /Talk to your editor\. Watch your agent\./);
   assert.match(releases, /Blood is Red/);
   for (const version of versions) {
     assert.match(releases, new RegExp(`id="release-${version.replaceAll(".", "-")}"`));
@@ -317,6 +318,27 @@ test("installation snippets use the canonical origin on every supported host", a
   assert.doesNotMatch(untrusted, /attacker\.example\/install\.(sh|ps1)/);
 });
 
+test("leads from the hero to Flare and names all cursor effects", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /<a class="news" href="#flare"><b>New!<\/b>/);
+  const text = visibleText(html);
+  assert.match(text, /Twelve cursor effects/);
+});
+
+test("introduces Flare before the feature tabs, with a film that never autoplays from markup", async () => {
+  const html = await (await render()).text();
+  const flare = html.match(/<section class="flare"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(html.indexOf(flare) < html.indexOf('id="editor"'));
+  assert.match(flare, /<video class="flare-film"[^>]*poster="\/media\/a-flare-terminal-poster\.jpg"[^>]*muted loop playsinline controls preload="none"/);
+  assert.doesNotMatch(flare, /autoplay/);
+  assert.match(flare, /class="film-toggle"/);
+  assert.match(flare, /class="film-sound"/);
+  const sound = flare.match(/data-sound="([^"]+)"/)?.[1];
+  await access(new URL(`../public${sound}`, import.meta.url));
+  assert.match(visibleText(flare), /Say it\. Watch it run\./);
+  for (const guide of ["/docs/agent#ask-flare", "/docs/editor/windows#open-a-terminal"]) assert.ok(flare.includes(`href="${guide}"`));
+});
+
 test("offers Homebrew and direct installers", async () => {
   const html = await (await render()).text();
   assert.match(html, /<span>Homebrew<\/span>/);
@@ -368,7 +390,7 @@ test("ships the favicon and social card", async () => {
 });
 
 test("ships every homepage recording and poster in the built assets", async () => {
-  const names = ["a-hero", "a-images", "a-agent", "a-helix", "a-explore", "a-gitdiff", "a-detach"];
+  const names = ["a-flare-terminal", "a-hero", "a-images", "a-agent", "a-helix", "a-explore", "a-gitdiff", "a-detach"];
   for (const name of names) {
     const [video, poster] = await Promise.all([
       readFile(new URL(`../dist/client/media/${name}.mp4`, import.meta.url)),
@@ -378,6 +400,26 @@ test("ships every homepage recording and poster in the built assets", async () =
     assert.ok(video.byteLength > 100_000, name);
     assert.ok(poster.byteLength > 5_000, name);
   }
+});
+
+test("offers the code from the Flare film as a ZIP of three files", async () => {
+  const html = await (await render()).text();
+  assert.match(html, /<a class="film-code" href="\/downloads\/fireworks\.zip" download>/);
+  const zip = await readFile(new URL("../dist/client/downloads/fireworks.zip", import.meta.url));
+  // Every entry of a ZIP's central directory starts with this signature.
+  const names = [];
+  for (let at = zip.indexOf("PK\x01\x02", 0, "latin1"); at >= 0; at = zip.indexOf("PK\x01\x02", at + 4, "latin1")) {
+    names.push(zip.toString("utf8", at + 46, at + 46 + zip.readUInt16LE(at + 28)));
+  }
+  assert.deepEqual(names, ["fireworks/README.txt", "fireworks/show.py", "fireworks/sky.py"]);
+});
+
+test("offers the launch film once, in the Revide section", async () => {
+  const html = await (await render()).text();
+  const revide = html.match(/<section class="revide"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal(html.match(/<a [^>]*data-film/g)?.length, 1);
+  assert.match(revide, /<a [^>]*data-film/);
+  assert.match(visibleText(revide), /Meet Revide 0:42/);
 });
 
 test("ships the launch film with on-demand playback, captions and local artwork", async () => {

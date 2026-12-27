@@ -35,7 +35,7 @@ export const docPages: DocPageDefinition[] = [
         <ul>
           <li>macOS · <a className="text-link" href={desktop.appleSilicon}>Apple Silicon</a> or <a className="text-link" href={desktop.macIntel}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
           <li><a className="text-link" href={desktop.windowsX64}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
-          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.16.3 build requires glibc 2.43 or later. Extract it and run <code>sh install-linux.sh</code> for automatic updates. Add <code>~/.local/bin</code> to your PATH. For a portable copy, run <code>./usr/bin/revide --chooser</code> directly.</li>
+          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.18.0 build requires glibc 2.43 or later. Extract it and run <code>sh install-linux.sh</code> for automatic updates. Add <code>~/.local/bin</code> to your PATH. For a portable copy, run <code>./usr/bin/revide --chooser</code> directly.</li>
         </ul>
         <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. If you have an earlier version, install Revide 0.16.3 manually once. See <Link href="/docs/getting-started/updating#update-revide">Update Revide</Link> for future releases.</p>
       </section>
@@ -370,6 +370,19 @@ export const docPages: DocPageDefinition[] = [
       </section>
 
       <section>
+        <h2 id="open-a-terminal">Open a terminal</h2>
+        <Callout title="Available in Red v0.18.0 and later">Terminals need macOS 13 or later on a Mac. They aren't in Revide or the Nix package yet.</Callout>
+        <p>Press <kbd>Ctrl-w t</kbd> to open your shell in a window, and again to jump between it and your file. With Helix keys, press <kbd>Ctrl-w T</kbd>. To run one command and keep its output, use <InlineCode language="red-command">:terminal cargo test</InlineCode>.</p>
+        <div className="docs-key-grid">
+          <div><kbd>Ctrl-w h/j/k/l</kbd><span>Move to another window</span></div>
+          <div><kbd>Ctrl-w [</kbd><span>Freeze the output to search and copy it</span></div>
+          <div><kbd>i</kbd><span>Return from frozen output to the program</span></div>
+          <div><kbd>Ctrl-w Ctrl-w</kbd><span>Send Ctrl-w to the program</span></div>
+        </div>
+        <p><kbd>:q</kbd> hides a terminal and leaves its program running. <kbd>:bd!</kbd> ends the program. Programs in terminals end when you quit Red. To let an agent run commands in terminals or read yours, see <Link href="/docs/agent#watch-commands-in-terminals">Watch commands in terminals</Link>.</p>
+      </section>
+
+      <section>
         <h2 id="handle-a-file-changed-on-disk">Handle a file changed on disk</h2>
         <p>Red reloads a clean buffer when another program changes its file. If the buffer has unsaved edits, Red keeps your text and marks the conflict instead of overwriting either version.</p>
         <div className="docs-key-grid">
@@ -428,11 +441,12 @@ export const docPages: DocPageDefinition[] = [
         <div className="docs-table-wrap"><table>
           <thead><tr><th>Source</th><th>What you see</th><th>Setting and command</th></tr></thead>
           <tbody>
-            <tr><td>A <code>mermaid</code> fence</td><td>A text diagram for flowcharts and sequence, class, state, and pie charts</td><td><code>markdown_mermaid = true</code>, <kbd>:markdown-mermaid</kbd></td></tr>
+            <tr><td>A <code>mermaid</code> fence</td><td>A text diagram, for the kinds listed below</td><td><code>markdown_mermaid = true</code>, <kbd>:markdown-mermaid</kbd></td></tr>
             <tr><td>Leading <code>---</code> YAML</td><td>A key and value table, when the block is flat pairs</td><td><code>markdown_frontmatter = true</code>, <kbd>:markdown-frontmatter</kbd></td></tr>
             <tr><td><code>$...$</code> and <code>$$...$$</code></td><td>Unicode math, so <code>$E = mc^2$</code> shows <code>E = mc²</code></td><td><code>markdown_math = false</code>, <kbd>:markdown-math</kbd></td></tr>
           </tbody>
         </table></div>
+        <p>From v0.18.0, Red draws 15 kinds of Mermaid diagrams, also in the agent&apos;s conversation: flowcharts, sequence, class, state, entity relationship, block, C4 and architecture diagrams, Gantt charts, Git graphs, mind maps, timelines, user journeys, pie charts and XY charts. Other kinds stay as source. If a diagram doesn&apos;t fit the window, Red lists its contents as text.</p>
         <p>Math is off by default because dollar signs are common in prose and shell snippets. A price such as <code>$5</code> or an unknown command stays as source. A Mermaid fence that can&apos;t be parsed stays on screen with one muted error line.</p>
       </section>
 
@@ -521,6 +535,13 @@ export const docPages: DocPageDefinition[] = [
       <section>
         <h2 id="python">Python and filetype detection</h2>
         <p>Red and Revide use filenames, paths and file contents to identify filetypes. Python scripts and type stubs have built-in highlighting and indentation from v0.15.0. Install Pyright and put <code>pyright-langserver</code> on your PATH for completion and diagnostics. Run <kbd>:languages reload</kbd> to pick it up. Black formatting is opt-in.</p>
+      </section>
+
+      <section>
+        <h2 id="rust">Rust in large projects</h2>
+        <p>After loading a project, rust-analyzer prepares its data so that the first hover and completion come quickly. In a large project this takes several gigabytes of memory. To save them and wait for the first answer instead, switch the preparation off in <code>config.toml</code>:</p>
+        <CodeBlock language="toml">{`[lsp.servers.rust]\ncommand = "rust-analyzer"\nargs = ["-v"]\nlanguage_id = "rust"\nfile_extensions = ["rs"]\nroot_markers = ["Cargo.toml", ".git"]\n\n[lsp.servers.rust.initialization_options.cachePriming]\nenable = false`}</CodeBlock>
+        <p>If a language server gets stuck, run <kbd>:LspRestart</kbd>, available from Red v0.18.0. It restarts every server of the current file and leaves your buffers unchanged.</p>
       </section>
 
       <section>
@@ -751,6 +772,7 @@ export const docPages: DocPageDefinition[] = [
             <tr><td>Agent pane</td><td>Yes, the default</td><td>Yes, with <InlineCode language="toml">backend = &quot;claude&quot;</InlineCode></td></tr>
             <tr><td>Inline assist (<kbd>Space i</kbd>)</td><td>Yes</td><td>No, uses Codex</td></tr>
             <tr><td>Git commit messages</td><td>Yes</td><td>No, uses Codex</td></tr>
+            <tr><td><a className="text-link" href="#ask-flare">Flare</a> (<kbd>Alt-g</kbd>)</td><td>Yes</td><td>Yes</td></tr>
           </tbody>
         </table></div>
         <p>The Claude Code pane works without Codex installed. Inline assist and generated commit messages still need Codex.</p>
@@ -785,6 +807,42 @@ export const docPages: DocPageDefinition[] = [
         <p>Press <kbd>Alt+m</kbd> in the Agent pane or run <kbd>:AgentModel</kbd> to choose the model and reasoning effort for that conversation. This works with both providers. With Codex, it doesn't change your global Codex settings.</p>
         <p>The pane docks on the left, between the file tree and the editor, and sizes itself to the terminal. On a terminal too narrow to share, it covers the screen while you use it. With the pane focused, <kbd>Ctrl-w L</kbd> moves it to the right; Red remembers the side for each workspace. The row under the composer lists <kbd>Alt-s</kbd> sessions, <kbd>Alt-n</kbd> new, and <kbd>Alt-c</kbd> clear.</p>
         <p>When the agent uses Red’s editor tools to edit a file you've changed but not saved, Red asks before saving your changes. With Claude Code, you can apply the edit without saving, apply and save, or decline it. Edits through Red change only the lines they need, so your cursor stays on its text, and one <kbd>u</kbd> undoes the whole edit.</p>
+      </section>
+
+      <section>
+        <h2 id="ask-flare">Ask Flare</h2>
+        <Callout title="Available in Red v0.18.0 and later">Flare uses the agent you configured, Codex or Claude Code.</Callout>
+        <p>Press <kbd>Alt-g</kbd> and tell the editor what you want in your own words, such as "open a terminal next to my file", "comment out the main function" or "where is the status line?". Flare does it, points at it or names the key.</p>
+        <div className="docs-key-grid">
+          <div><kbd>Enter</kbd><span>Ask</span></div>
+          <div><kbd>u</kbd><span>Take back what the last request did</span></div>
+          <div><kbd>Tab</kbd><span>Continue in the Agent pane</span></div>
+          <div><kbd>Esc</kbd><span>Close Flare</span></div>
+        </div>
+        <p>Flare asks before it saves, deletes, quits or follows a link out of Red. It never sends what is in your files or terminals. It does send names of files and terminals, your window layout, the available commands and a few settings. <a className="text-link" href="https://github.com/codersauce/red/blob/v0.18.0/docs/GETTING_STARTED.md#asking-the-editor" target="_blank" rel="noreferrer">See everything Flare sends</a>.</p>
+        <p>To choose its model, set <code>flare_model</code> under <code>[agent]</code> and restart Red. <code>disable_ai = true</code> turns Flare off.</p>
+      </section>
+
+      <section>
+        <h2 id="watch-commands-in-terminals">Watch commands in terminals</h2>
+        <Callout title="Available in Red v0.18.0 and later">Agents run commands in Red's terminals on macOS 13 or later and on Linux. This isn't available on Windows, in Revide or in the Nix package yet.</Callout>
+        <p>Codex and Claude Code can run builds, tests and servers in terminals that you can watch. Turn on Follow with <kbd>Alt-f</kbd> in the Agent pane, and a new terminal opens in a split below your file once its command has run for a moment.</p>
+        <div className="docs-key-grid">
+          <div><kbd>Alt-t</kbd><span>Go from the Agent pane to the latest terminal</span></div>
+          <div><kbd>Ctrl-w Enter</kbd><span>Take control of the terminal, or return it</span></div>
+          <div><kbd>Ctrl-w Tab</kbd><span>Show the next terminal</span></div>
+          <div><kbd>Ctrl-w [</kbd><span>Freeze the output to search and copy it</span></div>
+        </div>
+        <Callout title="Your Claude Code rules for Bash don't apply here" tone="warning">Codex commands stay in Codex's sandbox and follow your Codex rules. Claude Code commands run without a sandbox, and Red asks once for each exact command and directory in a conversation.</Callout>
+        <p>Your <Link href="/docs/editor/windows#open-a-terminal">own terminals</Link> stay private until you share them. Mention one by name, as in "why did this fail in @shell?", and the agent can read it, earlier output included. It runs commands there only after you choose <strong>Hand over</strong>. Those commands run as you, without a sandbox. <kbd>Ctrl-w Enter</kbd> takes the terminal back, and pressing it again stops the agent from reading it.</p>
+        <p><a className="text-link" href="https://github.com/codersauce/red/blob/v0.18.0/docs/AGENT_WORKFLOW.md#commands-in-reds-terminals" target="_blank" rel="noreferrer">Read the complete terminal and sharing rules</a>.</p>
+      </section>
+
+      <section>
+        <h2 id="show-pictures">Show pictures to your agent</h2>
+        <Callout title="Available in Red v0.18.0 and later">Your terminal needs image support to draw the pictures. Otherwise, Red shows their names.</Callout>
+        <p>In Insert mode, press <kbd>Ctrl-v</kbd> to attach the picture on your clipboard, or paste the path of a PNG, JPEG or GIF file. The draft names each picture, such as <code>[Image #1]</code>. Delete the name to remove the picture. Pictures that you send and that the agent opens appear in the conversation.</p>
+        <p><kbd>Ctrl-v</kbd> reads the clipboard of the computer that runs Red. Over SSH or in a detached session, attach a file by its path.</p>
       </section>
 
       <section>
@@ -1319,6 +1377,7 @@ export const docPages: DocPageDefinition[] = [
           <tbody>
             <tr><td>Modes</td><td>Normal, Insert, Visual, Visual Line, Visual Block, and Command</td></tr>
             <tr><td>Motions</td><td>Basic, word, line, paragraph, sentence, find/till, screen-line, matching-bracket, and structural motions</td></tr>
+            <tr><td>Insert mode</td><td>From v0.18.0, <kbd>Ctrl-w</kbd> deletes a word, <kbd>Ctrl-u</kbd> deletes back to the start of the line, <kbd>Ctrl-r</kbd> inserts a register, and <kbd>Ctrl-c</kbd> leaves Insert mode</td></tr>
             <tr><td>Operators</td><td>Delete, change, and yank with supported motions and text objects</td></tr>
             <tr><td>Text objects</td><td>Words, sentences, paragraphs, delimiters, quotes, calls, functions, classes, and comments</td></tr>
             <tr><td>Repeat</td><td>Counts, dot-repeat, macro recording and playback, undo branches, and jump lists</td></tr>
@@ -1335,7 +1394,7 @@ export const docPages: DocPageDefinition[] = [
           <li>Search and substitution use Rust regular-expression syntax rather than Vim's regex dialect.</li>
           <li>Red implements a documented Ex subset and doesn't run Vimscript.</li>
           <li><kbd>Ctrl-e</kbd> opens the file tree, and <kbd>gW</kbd> toggles wrapping.</li>
-          <li>Interactive named text-register selection such as <kbd>&quot;a</kbd> isn't implemented, though named registers work for macros.</li>
+          <li>From v0.18.0, a prefix such as <kbd>&quot;a</kbd> selects the register for a yank, delete, change, or paste. Read-only registers such as <kbd>&quot;%</kbd> aren't available.</li>
           <li>A confirmed substitute is one undoable transaction but doesn't become a dot-repeat recipe.</li>
           <li>Shell commands are non-interactive. <InlineCode language="red-command">:read !</InlineCode>, <InlineCode language="red-command">:write !</InlineCode>, and Normal-mode filter operators aren't supported.</li>
         </ul>

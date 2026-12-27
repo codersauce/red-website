@@ -70,7 +70,7 @@
             <a class="btn solid" href="#install"><svg class="ico"><use href="#terminal"/></svg>Install Red</a>
             <a class="btn signal" data-download href="/docs/getting-started/install#revide"><svg class="ico"><use href="#screen"/></svg>Get Revide</a>
           </div>
-          <a class="news" href="#flare"><b>New!</b><span>Talk to your editor: meet Flare</span><svg class="ico"><use href="#arrow"/></svg></a>
+          <a class="news" href="#flare"><b>New!</b><span>Say it. Watch it run</span><svg class="ico"><use href="#arrow"/></svg></a>
           <a class="film-link" data-film href="/media/launch/revide.mp4"><span class="play-icon"><svg class="ico"><use href="#play"/></svg></span>Watch the launch film <span class="clock">0:42</span></a>
         </div>
         <div class="keys-stage">
@@ -92,7 +92,7 @@
       <div class="ribbon">
         <div class="hints">
           <a href="#flare"><kbd>Alt-g</kbd> Ask Flare</a>
-          <a href="#terminals"><kbd>Ctrl-w t</kbd> Open a terminal</a>
+          <a href="#flare"><kbd>Ctrl-w t</kbd> Open a terminal</a>
           <a href="#editing"><kbd>Ctrl-p</kbd> Find files</a>
           <a href="#agent"><kbd>Space A</kbd> Open agent</a>
           <a href="#editing"><kbd>Ctrl-n ×3</kbd> Select three matches</a>
@@ -119,28 +119,31 @@
 
     <section class="flare" id="flare" aria-labelledby="flare-title">
       <div class="wrap">
-        <div class="eyebrow"><i></i>Meet Flare</div>
+        <div class="eyebrow"><i></i>Flare + Terminal</div>
         <div class="feature-intro">
-          <h2 id="flare-title">Talk to <em>your editor.</em></h2>
-          <p>Press Alt-g and say what you want in your own words. Flare does it, points at it or names the key. It asks before it saves, deletes or quits.</p>
+          <h2 id="flare-title">Say it. <em>Watch it run.</em></h2>
+          <p>Press Alt-g and tell Flare what you want in your own words. Your shell sits beside your code, so you can watch it run.</p>
         </div>
         <video class="flare-film" src="/media/a-flare.mp4" data-sound="/media/a-flare-sound.mp4" poster="/media/a-flare-poster.jpg" muted loop playsinline controls preload="none" aria-label="A small fireworks program is open in Red. Flare opens a terminal next to the file, comments out the rain that spoils the show, asks before it saves, and gives the terminal the whole screen for the fireworks. Then u puts the windows back."></video>
         <div class="film-controls">
           <button class="film-sound" type="button"><svg class="ico"><use href="#sound"/></svg><span>Play with sound</span></button>
           <button class="film-toggle" type="button"><svg class="ico"><use href="#play"/></svg><span>Play film</span></button>
         </div>
-        <div class="flare-more">
-          <ul class="requests" aria-label="Things to ask Flare">
-            <li>open a terminal next to my file</li>
-            <li>comment out the main function</li>
-            <li>where is the status line?</li>
-            <li>how do I search the project?</li>
-          </ul>
-          <div>
+        <div class="film-notes">
+          <article>
+            <h3>Flare: say what you want.</h3>
+            <p>Try “open a terminal next to my file” or “where is the status line?” Flare does it, points at it or names the key. It asks before it saves, deletes or quits.</p>
             <div class="bindings"><span><kbd>Alt G</kbd>Ask Flare</span><span><kbd>u</kbd>Take it back</span></div>
-            <p>Flare uses the agent you configured. It never sends what is in your files or terminals.</p>
-            <a class="line-link" href="/docs/agent#ask-flare">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
-          </div>
+            <p class="note">Flare uses the agent you configured. It never sends what is in your files or terminals.</p>
+            <a class="line-link" href="/docs/agent#ask-flare">Read the Flare guide <svg class="ico"><use href="#arrow"/></svg></a>
+          </article>
+          <article>
+            <h3>Terminal: your shell beside your code.</h3>
+            <p>Run your tests, a server or a whole show next to the file you’re editing. Give it the whole screen when you want to watch, and freeze the output to search and copy it.</p>
+            <div class="bindings"><span><kbd>Ctrl W t</kbd>Open</span><span><kbd>Ctrl W z</kbd>Whole screen</span><span><kbd>Ctrl W [</kbd>Search output</span></div>
+            <p class="note">Terminals aren’t in Revide yet.</p>
+            <a class="line-link" href="/docs/editor/windows#open-a-terminal">Read the terminal guide <svg class="ico"><use href="#arrow"/></svg></a>
+          </article>
         </div>
       </div>
     </section>
@@ -276,10 +279,9 @@
             <div class="scene-copy">
               <span class="count">04 / 08</span>
               <h3>Watch your agent <em>run the tests.</em></h3>
-              <p>Open your shell beside your file. On macOS and Linux, Codex and Claude Code run builds, tests and servers in terminals that you can watch.</p>
+              <p>On macOS and Linux, Codex and Claude Code run builds, tests and servers in terminals that you can watch.</p>
               <p>An agent reads your own shell only when you mention it, and runs commands there only after you hand it over.</p>
-              <p class="footnote">Terminals aren’t in Revide yet.</p>
-              <div class="bindings"><span><kbd>Ctrl W t</kbd>Your shell</span><span><kbd>Ctrl W [</kbd>Search output</span><span><kbd>Ctrl W ↵</kbd>Take over</span></div>
+              <div class="bindings"><span><kbd>Ctrl W ↵</kbd>Take over</span></div>
               <a class="line-link" href="/docs/agent#watch-commands-in-terminals">Read the guide <svg class="ico"><use href="#arrow"/></svg></a>
             </div>
             <figure>

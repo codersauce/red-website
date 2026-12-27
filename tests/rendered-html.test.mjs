@@ -335,7 +335,8 @@ test("introduces Flare before the feature tabs, with a film that never autoplays
   assert.match(flare, /class="film-sound"/);
   const sound = flare.match(/data-sound="([^"]+)"/)?.[1];
   await access(new URL(`../public${sound}`, import.meta.url));
-  assert.match(visibleText(flare), /Talk to your editor\./);
+  assert.match(visibleText(flare), /Say it\. Watch it run\./);
+  for (const guide of ["/docs/agent#ask-flare", "/docs/editor/windows#open-a-terminal"]) assert.ok(flare.includes(`href="${guide}"`));
 });
 
 test("offers Homebrew and direct installers", async () => {

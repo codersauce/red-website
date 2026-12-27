@@ -402,6 +402,14 @@ test("ships every homepage recording and poster in the built assets", async () =
   }
 });
 
+test("offers the launch film once, in the Revide section", async () => {
+  const html = await (await render()).text();
+  const revide = html.match(/<section class="revide"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal(html.match(/<a [^>]*data-film/g)?.length, 1);
+  assert.match(revide, /<a [^>]*data-film/);
+  assert.match(visibleText(revide), /Watch the launch film 0:42/);
+});
+
 test("ships the launch film with on-demand playback, captions and local artwork", async () => {
   const html = await (await render()).text();
   const film = html.match(/<dialog id="film"[\s\S]*?<\/dialog>/)?.[0] ?? "";

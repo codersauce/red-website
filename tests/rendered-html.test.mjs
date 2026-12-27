@@ -332,6 +332,9 @@ test("introduces Flare before the feature tabs, with a film that never autoplays
   assert.match(flare, /<video class="flare-film"[^>]*poster="\/media\/a-flare-poster\.jpg"[^>]*muted loop playsinline controls preload="none"/);
   assert.doesNotMatch(flare, /autoplay/);
   assert.match(flare, /class="film-toggle"/);
+  assert.match(flare, /class="film-sound"/);
+  const sound = flare.match(/data-sound="([^"]+)"/)?.[1];
+  await access(new URL(`../public${sound}`, import.meta.url));
   assert.match(visibleText(flare), /Talk to your editor\./);
 });
 

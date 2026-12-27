@@ -186,9 +186,12 @@ a.line-link:hover .ico { transform:translateX(4px) }
 .flare { background:var(--hero-base) radial-gradient(ellipse 60% 55% at 50% 58%,var(--hero-glow),transparent) }
 .flare .eyebrow i { background:var(--hero-accent) }
 .flare-film { width:100%; aspect-ratio:16/9; margin-top:clamp(34px,4vw,60px); background:#101014; border-radius:15px; box-shadow:0 0 0 1px #fff3ee1f,0 30px 70px #7a1c1038 }
-.film-toggle { display:flex; align-items:center; gap:8px; margin-top:14px; min-height:32px; color:var(--soft); font:500 12px/1.4 var(--mono); letter-spacing:0 }
+.film-controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin-top:20px }
+.film-sound { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 20px 0 16px; border-radius:99px; background:var(--red); color:#fff; font-size:15px; font-weight:700; letter-spacing:-.016em; transition:transform .22s }
+.film-sound:hover { transform:translateY(-2px) }
+.film-toggle { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--soft); font:500 12px/1.4 var(--mono); letter-spacing:0 }
 .film-toggle:hover { color:var(--hero-accent) }
-html:not(.enhanced) .film-toggle { display:none }
+html:not(.enhanced) .film-controls { display:none }
 .flare-more { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,4fr); gap:clamp(28px,5vw,85px); align-items:start; margin-top:clamp(20px,2vw,30px) }
 .requests { display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(24px,3vw,48px); margin:0; padding:0; list-style:none; border-top:1px solid var(--rule) }
 .requests li { padding:17px 0; border-bottom:1px solid var(--rule); font:500 clamp(14px,1.1vw,16px)/1.4 var(--mono); letter-spacing:-.02em }

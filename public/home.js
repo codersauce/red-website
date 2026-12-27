@@ -253,17 +253,35 @@ function recordings() {
   route();
 }
 
-// Flare's film has a button below it, so that no controls cover the picture.
+// Flare's film has its buttons below it, so that no controls cover the picture.
+// It starts silent. The version with music loads only when somebody asks for it.
 function flareFilm() {
   const film = $(".flare-film");
   const toggle = $(".film-toggle");
+  const sound = $(".film-sound");
+  const silentFilm = film.getAttribute("src");
   film.removeAttribute("controls");
   function update() {
     toggle.querySelector("use").setAttribute("href", film.paused ? "#play" : "#pause");
     toggle.querySelector("span").textContent = film.paused ? "Play film" : "Pause film";
+    sound.querySelector("span").textContent = film.muted ? "Play with sound" : "Turn sound off";
   }
-  film.addEventListener("play", update);
-  film.addEventListener("pause", update);
+  function show(source) {
+    if (film.getAttribute("src") !== source) film.src = source;
+    film.currentTime = 0;
+    film.play().catch(() => {});
+  }
+  for (const event of ["play", "pause", "volumechange"]) film.addEventListener(event, update);
+  film.addEventListener("error", () => {
+    if (film.getAttribute("src") === silentFilm) return;
+    film.muted = true;
+    show(silentFilm);
+  });
+  sound.addEventListener("click", () => {
+    film.muted = !film.muted;
+    // The music tells the story from its beginning.
+    if (!film.muted) show(film.dataset.sound);
+  });
   toggle.addEventListener("click", () => {
     if (film.paused) film.play().catch(() => {});
     else film.pause();

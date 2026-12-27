@@ -19,6 +19,11 @@ fireworks program: "open a terminal next to my file", "comment out the rain and 
 it" and "give the terminal the whole screen", then `u`. Keep its accessible label
 in `worker/design-a.html` in sync when replacing it.
 
+`a-flare-sound.mp4` has the same picture stream plus the music. The page loads it
+only when somebody presses "Play with sound", so replace both files together. The
+music was composed for this film and generated entirely with code; it uses no samples
+or third-party recordings.
+
 ## Terminal recordings
 
 The seven silent MP4 loops in the homepage's feature tabs and their posters live in `public/media/`, next to Flare's film `a-flare`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.

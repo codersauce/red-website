@@ -124,8 +124,11 @@
           <h2 id="flare-title">Talk to <em>your editor.</em></h2>
           <p>Press Alt-g and say what you want in your own words. Flare does it, points at it or names the key. It asks before it saves, deletes or quits.</p>
         </div>
-        <video class="flare-film" src="/media/a-flare.mp4" poster="/media/a-flare-poster.jpg" muted loop playsinline controls preload="none" aria-label="A small fireworks program is open in Red. Flare opens a terminal next to the file, comments out the rain that spoils the show, asks before it saves, and gives the terminal the whole screen for the fireworks. Then u puts the windows back."></video>
-        <button class="film-toggle" type="button"><svg class="ico"><use href="#play"/></svg><span>Play film</span></button>
+        <video class="flare-film" src="/media/a-flare.mp4" data-sound="/media/a-flare-sound.mp4" poster="/media/a-flare-poster.jpg" muted loop playsinline controls preload="none" aria-label="A small fireworks program is open in Red. Flare opens a terminal next to the file, comments out the rain that spoils the show, asks before it saves, and gives the terminal the whole screen for the fireworks. Then u puts the windows back."></video>
+        <div class="film-controls">
+          <button class="film-sound" type="button"><svg class="ico"><use href="#sound"/></svg><span>Play with sound</span></button>
+          <button class="film-toggle" type="button"><svg class="ico"><use href="#play"/></svg><span>Play film</span></button>
+        </div>
         <div class="flare-more">
           <ul class="requests" aria-label="Things to ask Flare">
             <li>open a terminal next to my file</li>

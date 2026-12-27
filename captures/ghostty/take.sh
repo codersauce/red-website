@@ -1,12 +1,13 @@
 #!/bin/sh
-# Record public/media/a-images.mp4 without touching the keyboard: open the
+# Record public/_video/home/a-images.mp4 without touching the keyboard: open the
 # capture window, drive Red with System Events, record the window, and export.
 # The process running this script needs Accessibility (keystrokes) and Screen
 # Recording permission. Keep hands off the keyboard and mouse for ~30 s.
 # Usage: RED_BIN=/absolute/path/to/red captures/ghostty/take.sh
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-OUT="$HERE/../../public/media"
+OUT="$HERE/../../public/_video/home"
+POSTERS="$HERE/../../public/media"
 TMP="$(mktemp -d)"
 "$HERE/record-images.sh" docs/design.md
 for _ in 1 2 3 4 5 6 7 8 9 10; do
@@ -58,4 +59,5 @@ ffmpeg -loglevel error -y -ss 2.3 -to 23.9 -i "$TMP/take.mov" -an \
   -vf "fps=30,scale=1600:-2:flags=lanczos,crop=1600:900:0:2,format=yuv420p" \
   -c:v libx264 -crf 20 -preset slow -movflags +faststart "$TMP/a-images.mp4"
 "$HERE/../deflash.py" "$TMP/a-images.mp4" "$OUT/a-images.mp4"
+mv "$OUT/a-images-poster.jpg" "$POSTERS/"
 rm -rf "$TMP"

@@ -1,6 +1,6 @@
 # Red and Revide recordings
 
-The 42-second Revide film in `public/media/launch/` uses a scripted sample project
+The 42-second Revide film in `public/_video/launch/` uses a scripted sample project
 in the native renderer, Windows and Linux desktop footage, an original score,
 and synthetic narration. The English captions match the ree-VYDE cut.
 Keep `revide.mp4`, its poster, and `revide.en.vtt` in sync when replacing it.
@@ -13,8 +13,8 @@ Red repository at v0.18.0, scaled to 1,600 pixels.
 
 ## The Flare and terminal film
 
-`public/media/a-flare-terminal.mp4` is the 29-second silent loop in the homepage's
-"Say it. Watch it run." section, with `a-flare-terminal-poster.jpg` as its poster. A
+`public/_video/home/a-flare-terminal.mp4` is the 29-second silent loop in the homepage's
+"Say it. Watch it run." section, with `public/media/a-flare-terminal-poster.jpg` as its poster. A
 small fireworks program runs in a terminal beside its code and restarts whenever the
 file is saved. The film shows three requests to Flare: "open a terminal next to my
 file", "comment out the rain and save it" and "give the terminal the whole screen",
@@ -31,7 +31,7 @@ the film in one condition, so that a show with only the rain keeps raining.
 
 ## Terminal recordings
 
-The seven silent MP4 loops in the homepage's feature tabs and their posters live in `public/media/`, next to the film `a-flare-terminal`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.
+The seven silent MP4 loops in the homepage's feature tabs live in `public/_video/home/`, next to the film `a-flare-terminal`, and their posters in `public/media/`. `a-images` is recorded in Ghostty (see `ghostty/README.md`), the rest with VHS. `a-markdown` is not on the homepage; it is footage for videos and the Markdown docs.
 The VHS tapes, reset fixture, capture settings, and postprocessor here are the
 editable sources. They were copied from the Red repository's `site/captures/`
 prototype on 2026-09-26. The exact Red binary commit used for those original

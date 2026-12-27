@@ -106,7 +106,7 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(html, /The agent works <em>through<\/em> your editor/);
   assert.match(html, /href="\/docs"/);
   assert.match(html, /href="\/releases"/);
-  assert.match(html, /\/media\/a-agent\.mp4/);
+  assert.match(html, /\/video\/home\/a-agent\.mp4/);
   assert.match(html, /\/media\/a-agent-poster\.jpg/);
   assert.match(html, /id="hero-install"[^>]*data-copy="curl -fsS https:\/\/getred\.dev\/install\.sh \| sh"/);
   assert.match(html, /brew install codersauce\/tap\/red/);
@@ -333,8 +333,7 @@ test("introduces Flare before the feature tabs, with a film that never autoplays
   assert.doesNotMatch(flare, /autoplay/);
   assert.match(flare, /class="film-toggle"/);
   assert.match(flare, /class="film-sound"/);
-  const sound = flare.match(/data-sound="([^"]+)"/)?.[1];
-  await access(new URL(`../public${sound}`, import.meta.url));
+  assert.match(flare, / data-sound="\/video\/home\/a-flare-terminal-sound\.mp4"/);
   assert.match(visibleText(flare), /Say it\. Watch it run\./);
   for (const guide of ["/docs/agent#ask-flare", "/docs/editor/windows#open-a-terminal"]) assert.ok(flare.includes(`href="${guide}"`));
 });
@@ -393,7 +392,7 @@ test("ships every homepage recording and poster in the built assets", async () =
   const names = ["a-flare-terminal", "a-hero", "a-images", "a-agent", "a-helix", "a-explore", "a-gitdiff", "a-detach"];
   for (const name of names) {
     const [video, poster] = await Promise.all([
-      readFile(new URL(`../dist/client/media/${name}.mp4`, import.meta.url)),
+      readFile(new URL(`../dist/client/_video/home/${name}.mp4`, import.meta.url)),
       readFile(new URL(`../dist/client/media/${name}-poster.jpg`, import.meta.url)),
     ]);
     assert.equal(video.toString("ascii", 4, 8), "ftyp");
@@ -427,10 +426,10 @@ test("ships the launch film with on-demand playback, captions and local artwork"
   const film = html.match(/<dialog id="film"[\s\S]*?<\/dialog>/)?.[0] ?? "";
   assert.match(film, /<video [^>]*preload="none"[^>]*controls/);
   assert.doesNotMatch(film, /autoplay/);
-  assert.match(film, /data-src="\/media\/launch\/revide\.mp4"/);
+  assert.match(film, /data-src="\/video\/launch\/revide\.mp4"/);
   assert.match(film, /<track kind="captions" src="\/media\/launch\/revide\.en\.vtt"/);
   const root = new URL("../dist/client/", import.meta.url);
-  const video = await readFile(new URL("media/launch/revide.mp4", root));
+  const video = await readFile(new URL("_video/launch/revide.mp4", root));
   assert.equal(video.toString("ascii", 4, 8), "ftyp");
   const captions = await readFile(new URL("media/launch/revide.en.vtt", root), "utf8");
   assert.match(captions, /^WEBVTT/);

@@ -7,7 +7,14 @@ import type { DocumentationAssets } from "./docs-markdown";
  * under the 25 MiB limit for one asset.
  */
 export async function handleVideoRequest(request: Request, assets: DocumentationAssets): Promise<Response | null> {
-  const file = /^\/video\/([\w-]+\/[\w-]+\.mp4)$/.exec(new URL(request.url).pathname)?.[1];
+  const { pathname } = new URL(request.url);
+  // The homepage films used to be plain assets under /media/.
+  const moved = /^\/media\/(launch\/)?([\w-]+\.mp4)$/.exec(pathname);
+  if (moved) {
+    return new Response(null, { status: 301, headers: { Location: `/video/${moved[1] ?? "home/"}${moved[2]}` } });
+  }
+
+  const file = /^\/video\/([\w-]+\/[\w-]+\.mp4)$/.exec(pathname)?.[1];
   if (!file) return null;
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });

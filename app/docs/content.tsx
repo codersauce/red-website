@@ -35,7 +35,7 @@ export const docPages: DocPageDefinition[] = [
         <ul>
           <li>macOS · <a className="text-link" href={desktop.appleSilicon}>Apple Silicon</a> or <a className="text-link" href={desktop.macIntel}>Intel</a>. Unzip the signed, notarized app and move it to Applications.</li>
           <li><a className="text-link" href={desktop.windowsX64}>Windows x64 installer</a>. The installer has no Authenticode signature.</li>
-          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. The v0.18.0 build requires glibc 2.43 or later. Extract it and run <code>sh install-linux.sh</code> for automatic updates. Add <code>~/.local/bin</code> to your PATH. For a portable copy, run <code>./usr/bin/revide --chooser</code> directly.</li>
+          <li><a className="text-link" href={desktop.linuxX64}>Linux x86_64 archive</a>. From v0.18.1, Revide needs glibc 2.34 or later; v0.18.0 needs 2.43. Extract it and run <code>sh install-linux.sh</code> for automatic updates. Add <code>~/.local/bin</code> to your PATH. For a portable copy, run <code>./usr/bin/revide --chooser</code> directly.</li>
         </ul>
         <p>Verify the download against the signed checksums on the <a className="text-link" href={`https://github.com/codersauce/red/releases/tag/${releaseVersion}`}>release page</a>. Launch Revide from the desktop to choose a recent project or drop a folder onto the window. If you have an earlier version, install Revide 0.16.3 manually once. See <Link href="/docs/getting-started/updating#update-revide">Update Revide</Link> for future releases.</p>
       </section>
@@ -833,8 +833,9 @@ export const docPages: DocPageDefinition[] = [
           <div><kbd>Ctrl-w Tab</kbd><span>Show the next terminal</span></div>
           <div><kbd>Ctrl-w [</kbd><span>Freeze the output to search and copy it</span></div>
         </div>
-        <Callout title="Your Claude Code rules for Bash don't apply here" tone="warning">Codex commands stay in Codex's sandbox and follow your Codex rules. Claude Code commands run without a sandbox, and Red asks once for each exact command and directory in a conversation.</Callout>
-        <p>Your <Link href="/docs/editor/windows#open-a-terminal">own terminals</Link> stay private until you share them. Mention one by name, as in "why did this fail in @shell?", and the agent can read it, earlier output included. It runs commands there only after you choose <strong>Hand over</strong>. Those commands run as you, without a sandbox. <kbd>Ctrl-w Enter</kbd> takes the terminal back, and pressing it again stops the agent from reading it.</p>
+        <p>Codex commands stay in Codex's sandbox and follow your Codex rules. Claude Code commands run without a sandbox, and Red asks once for each exact command and directory in a conversation.</p>
+        <p>From v0.18.1, Claude Code commands also follow your <code>Bash</code> permission rules here. A <code>deny</code> rule stops the whole line, also when only one part of it matches. An <code>ask</code> rule makes Red ask every time, and <code>allow</code> rules don't save a question. When Red can't compare a command with your rules, for example because of variables, <code>sudo</code> or a <code>PreToolUse</code> hook for <code>Bash</code>, it asks. As in Claude Code, a rule doesn't see what a script or <code>make</code> runs. In v0.18.0, these rules don't apply in Red's terminals.</p>
+        <p>Your <Link href="/docs/editor/windows#open-a-terminal">own terminals</Link> stay private until you share them. Mention one by name, as in "why did this fail in @shell?", and the agent can read it, earlier output included. It runs commands there only after you choose <strong>Hand over</strong>. Those commands run as you, without a sandbox. <kbd>Ctrl-w Enter</kbd> takes the terminal back, and pressing it again stops the agent from reading it. From v0.18.1, a message that waits in the queue shares a terminal only when it is sent, and until then <kbd>Ctrl-w Enter</kbd> in that terminal takes it back.</p>
         <p><a className="text-link" href="https://github.com/codersauce/red/blob/v0.18.0/docs/AGENT_WORKFLOW.md#commands-in-reds-terminals" target="_blank" rel="noreferrer">Read the complete terminal and sharing rules</a>.</p>
       </section>
 
@@ -1247,6 +1248,7 @@ export const docPages: DocPageDefinition[] = [
         <CodeBlock language="shell">red --detach=refactor src/main.rs</CodeBlock>
         <p>The terminal attaches immediately. Press <kbd>Ctrl-\</kbd> to leave the TUI while the editor, unsaved buffers, plugins, language servers, running shell jobs, and the Agent process stay alive.</p>
         <CodeBlock language="shell">{`red --attach refactor\nred --stop refactor`}</CodeBlock>
+        <p>From v0.18.1, <InlineCode language="shell">red --stop</InlineCode> returns once the session has saved its work and ended, so you can use the name again right away. If that takes more than 10 seconds, it says so and fails.</p>
         <p>Only one TUI can attach at a time. Sessions are local to the current OS user and use a private Unix socket rather than a TCP port. Windows supports recovery but not detach and attach.</p>
       </section>
 
@@ -1271,6 +1273,7 @@ export const docPages: DocPageDefinition[] = [
         <h2 id="restore-after-a-crash">Restore after a crash</h2>
         <CodeBlock language="shell">red --resume</CodeBlock>
         <p>Recovery is available on every supported platform. Red restores the newest valid snapshot, including dirty buffers, window layout, cursors, registers, marks, undo history, and Agent conversation state. Restored dirty text stays in memory; Red doesn't write it to disk until you save.</p>
+        <p>When v0.18.1 or later crashes, the next normal start tells you about unsaved text that <InlineCode language="shell">red --resume</InlineCode> can bring back. In Revide, that is <InlineCode language="shell">revide --resume</InlineCode>. The message returns at each start until you've resumed the text. If you don't need it, resume it and quit with <kbd>:qa!</kbd>.</p>
         <Callout title="Don't resume a running editor" tone="warning">Interactive owners don't currently hold an exclusive recovery lock. Use <InlineCode language="shell">--attach</InlineCode> for a live detached owner and <InlineCode language="shell">--resume</InlineCode> only after the owner has stopped.</Callout>
       </section>
 

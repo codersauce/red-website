@@ -1,5 +1,43 @@
 export const releases = [
 {
+  "version": "v0.18.1",
+  "id": "release-v0-18-1",
+  "headline": "Your rules apply, and your unsaved text comes back",
+  "summary": "Claude Code now follows your Bash rules in Red's terminals too. After a crash, Red tells you that it still has your unsaved text. This release also fixes a folder listing that locked the keyboard, and Revide starts on more Linux systems.",
+  "highlights": [
+    {
+      "id": "claude-bash-rules",
+      "title": "Use your Claude Code rules in Red's terminals",
+      "description": "Your deny and ask rules for Bash now also apply to the commands that Claude Code runs in Red's terminals, including a shell that you handed over. Red refuses a command that you denied and names the rule when it asks. If it can't tell whether a rule matches, it asks. As in Claude Code, a rule can't see what a script runs. Agents run commands in Red's terminals on macOS and Linux."
+    },
+    {
+      "id": "crash-recovery",
+      "title": "Get your unsaved text back after a crash",
+      "description": "After a crash, the next start says that red --resume can bring back unsaved text. In Revide it's revide --resume. The command now also finds that text if you started Red normally in between, and it no longer loses scratchpads that you kept from an earlier session."
+    },
+    {
+      "id": "revide-linux",
+      "title": "Start Revide on more Linux systems",
+      "description": "Revide 0.18.0 didn't start on Debian 12, Debian 13 or Ubuntu 24.04. Revide for Linux now starts on systems with glibc 2.34 or newer, like Red itself."
+    },
+    {
+      "id": "folder-listing",
+      "title": "Keep typing in a folder listing",
+      "description": "Pressing d, y, c or > in a folder listing no longer locks the keyboard. And when Red finds no definition, it now also shows the problem that the language server reported."
+    },
+    {
+      "id": "shared-terminals",
+      "title": "Decide when the agent sees your terminal",
+      "description": "If a message that names your terminal has to wait, the agent can read the terminal only once the message is sent. Until then, Ctrl-w Enter in that terminal takes it back. On a very busy computer, the agent no longer misses the last output of a command. If you gave Ctrl-w Tab a command of your own, it now works in terminals that you don't share."
+    },
+    {
+      "id": "detached-sessions",
+      "title": "End a detached session cleanly",
+      "description": "Quitting in an attached terminal, for example with :wq, no longer reports \"Broken pipe\". red --stop now waits until the session has ended, so you can start it again right away. Detached sessions need macOS or Linux."
+    }
+  ]
+},
+{
   "version": "v0.18.0",
   "id": "release-v0-18-0",
   "headline": "Talk to your editor. Watch your agent.",

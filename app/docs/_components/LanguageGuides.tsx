@@ -63,7 +63,7 @@ printf 'greet = "Hi"\\n' | red language detect --json --name Greeting.elm -`}</C
 
     <section>
       <h2 id="built-in-highlighting">Built-in highlighting</h2>
-      <p>Red v0.18.0 includes these highlighters. To force an ID for the current buffer, run a command such as <kbd>:syntax python</kbd>. Syntax colors work without a language server. A dash means Red has no default server for that row.</p>
+      <p>Red v0.18.1 includes these highlighters. To force an ID for the current buffer, run a command such as <kbd>:syntax python</kbd>. Syntax colors work without a language server. A dash means Red has no default server for that row.</p>
       <div className="docs-table-wrap"><table>
         <thead><tr><th>Language</th><th>Highlighter IDs</th><th>Default server</th></tr></thead>
         <tbody>

@@ -57,6 +57,11 @@ async function render(path = "/", origin = "https://getred.dev", method = "GET")
   );
 }
 
+test("names the glibc version that the linked Revide for Linux needs", async () => {
+  const html = await (await render()).text();
+  assert.ok(visibleText(html).includes("x86_64 · glibc 2.34+ · tar.gz"));
+});
+
 test("offers the same Revide downloads on the homepage and in the install guide", async () => {
   const html = await (await render()).text();
   const guide = await (await render("/docs/getting-started/install")).text();
@@ -134,7 +139,7 @@ test("serves the terminal and desktop homepage and keeps docs and releases", asy
   assert.match(releases, new RegExp(escapeRegExp(publishedVersion)));
   assert.match(releases, /Available now/i);
   const versions = [...releases.matchAll(/<h2>(v\d+\.\d+\.\d+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(versions, ["v0.18.0", "v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
+  assert.deepEqual(versions, ["v0.18.1", "v0.18.0", "v0.17.0", "v0.16.3", "v0.16.2", "v0.16.1", "v0.16.0", "v0.15.1", "v0.15.0", "v0.14.0", "v0.13.1", "v0.13.0", "v0.12.0", "v0.11.1", "v0.11.0", "v0.10.0", "v0.9.1", "v0.9.0", "v0.8.2", "v0.8.1", "v0.8.0"]);
   assert.match(releases, /Talk to your editor\. Watch your agent\./);
   assert.match(releases, /Blood is Red/);
   for (const version of versions) {

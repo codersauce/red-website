@@ -59,9 +59,7 @@ async function render(path = "/", origin = "https://getred.dev", method = "GET")
 
 test("names the glibc version that the linked Revide for Linux needs", async () => {
   const html = await (await render()).text();
-  // Revide 0.18.0 is the last release that needs more than glibc 2.34.
-  const glibc = publishedVersion === "v0.18.0" ? "2.43" : "2.34";
-  assert.ok(visibleText(html).includes(`x86_64 · glibc ${glibc}+ · tar.gz`));
+  assert.ok(visibleText(html).includes("x86_64 · glibc 2.34+ · tar.gz"));
 });
 
 test("offers the same Revide downloads on the homepage and in the install guide", async () => {
